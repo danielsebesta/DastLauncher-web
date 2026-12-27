@@ -33,9 +33,27 @@ const eager = isFirst ? 4 : 0;
     gap: 8px;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .grid li {
+        animation: pop linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.7;
+      translate: 0 40px;
+    }
+  }
+
   .tile {
     display: block;
-    border-radius: 20px;
+    border-radius: 32px;
     color: #fff;
     isolation: isolate;
   }
@@ -45,7 +63,7 @@ const eager = isFirst ? 4 : 0;
     position: absolute;
     inset: 1px;
     z-index: -1;
-    border-radius: 19px;
+    border-radius: 31px;
     background: var(--seed);
   }
 
@@ -68,16 +86,28 @@ const eager = isFirst ? 4 : 0;
 
   .tile,
   .tile :global(img) {
-    transition: border-radius var(--spring-standard-fast-spatial-duration)
-      var(--spring-standard-fast-spatial);
+    transition:
+      border-radius var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial),
+      translate var(--spring-standard-fast-spatial-duration) var(--spring-standard-fast-spatial);
   }
 
   .tile :global(img) {
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 9 / 20;
-    border-radius: 20px;
+    border-radius: 32px;
     object-fit: cover;
+  }
+
+  @media (hover: hover) {
+    .tile:hover {
+      translate: 0 -4px;
+      border-radius: 16px;
+    }
+
+    .tile:hover :global(img) {
+      border-radius: 16px;
+    }
   }
 
   .tile:active,

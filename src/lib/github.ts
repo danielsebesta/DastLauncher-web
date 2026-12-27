@@ -1,6 +1,8 @@
 const REPOSITORY_API = 'https://api.github.com/repos/danielsebesta/DastLauncher';
 
 interface Release {
+  tag_name: string;
+  prerelease: boolean;
   assets: { name: string; download_count: number }[];
 }
 
@@ -17,20 +19,22 @@ async function read<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-async function downloads() {
-  let total = 0;
+async function releases() {
+  const all: Release[] = [];
   for (let page = 1; ; page++) {
-    const releases = await read<Release[]>(`/releases?per_page=100&page=${page}`);
-    for (const release of releases) {
-      for (const asset of release.assets) if (asset.name.endsWith('.apk')) total += asset.download_count;
-    }
-    if (releases.length < 100) return total;
+    const batch = await read<Release[]>(`/releases?per_page=100&page=${page}`);
+    all.push(...batch);
+    if (batch.length < 100) return all;
   }
 }
 
 async function load() {
-  const [repository, total] = await Promise.all([read<{ stargazers_count: number }>(''), downloads()]);
-  return { stars: repository.stargazers_count, downloads: total };
+  const [repository, published] = await Promise.all([read<{ stargazers_count: number }>(''), releases()]);
+  const downloads = published
+    .flatMap((release) => release.assets)
+    .reduce((total, asset) => total + (asset.name.endsWith('.apk') ? asset.download_count : 0), 0);
+  const version = published.find((release) => !release.prerelease)?.tag_name.replace(/^v/, '');
+  return { stars: repository.stargazers_count, downloads, version };
 }
 
 export const popularity = load().catch((error: Error) => {

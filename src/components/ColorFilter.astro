@@ -60,7 +60,7 @@ const options = [
   @media (min-width: 600px) {
     fieldset {
       flex-wrap: wrap;
-      row-gap: 0;
+      row-gap: 8px;
     }
   }
 
@@ -85,10 +85,11 @@ const options = [
     display: flex;
     align-items: center;
     gap: 4px;
-    min-block-size: 40px;
+    min-block-size: var(--target);
     padding-block: 8px;
-    padding-inline: 8px 10px;
-    border-radius: 20px;
+    padding-inline: 14px 18px;
+    border-radius: 24px;
+    transition: border-radius var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial);
     background: var(--md-surface-container-high);
     color: var(--md-on-surface-variant);
     font: var(--label-large);
@@ -117,8 +118,9 @@ const options = [
   }
 
   input:checked + .chip {
-    background: var(--md-secondary-container);
-    color: var(--md-on-secondary-container);
+    border-radius: 12px;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
   }
 
   input:checked + .chip .mark::before {

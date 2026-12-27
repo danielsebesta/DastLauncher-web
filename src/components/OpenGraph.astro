@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../lib/locale';
 import { absoluteFile } from '../lib/links';
+import { LOCALES } from '../lib/locales.mjs';
 
 interface Props {
   locale: Locale;
@@ -12,7 +13,10 @@ interface Props {
 }
 
 const { locale, siteName, title, description, url, image } = Astro.props;
-const { language, region } = new Intl.Locale(locale.lang).maximize();
+const territory = (lang: string) => {
+  const { language, region } = new Intl.Locale(lang).maximize();
+  return `${language}_${region}`;
+};
 ---
 
 <meta property="og:type" content="website" />
@@ -20,9 +24,16 @@ const { language, region } = new Intl.Locale(locale.lang).maximize();
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
-<meta property="og:locale" content={`${language}_${region}`} />
+<meta property="og:locale" content={territory(locale.lang)} />
+{
+  LOCALES.filter((other) => other.path !== locale.path).map((other) => (
+    <meta property="og:locale:alternate" content={territory(other.lang)} />
+  ))
+}
 <meta property="og:image" content={absoluteFile(image.src)} />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={image.alt} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="robots" content="max-image-preview:large" />

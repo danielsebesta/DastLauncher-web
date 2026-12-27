@@ -5,8 +5,9 @@ import HowTo from '../../../components/HowTo.astro';
 import Icon from '../../../components/Icon.astro';
 import Preview from '../../../components/Preview.astro';
 import Switch from '../../../components/Switch.astro';
+import StructuredData from '../../../components/StructuredData.astro';
 import Page from '../../../layouts/Page.astro';
-import { pageLink } from '../../../lib/links';
+import { absoluteFile, absolutePage, pageLink } from '../../../lib/links';
 import { localePaths, type Locale } from '../../../lib/locale';
 import { stringsFor } from '../../../lib/strings';
 import { nameIn, variantsOf, wallpapers, type Wallpaper } from '../../../lib/wallpapers';
@@ -51,6 +52,20 @@ const shared = await getImage({
   seed={wallpaper.seed}
   source={wallpaper.source}
 >
+  <StructuredData
+    slot="head"
+    data={{
+      '@type': 'ImageObject',
+      name,
+      description: alt,
+      url: absolutePage(locale, wallpaper.slug),
+      contentUrl: absoluteFile(shared.src),
+      inLanguage: locale.lang,
+      license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      acquireLicensePage: absolutePage(locale, wallpaper.slug),
+      ...(typeof wallpaper.source === 'object' && { creditText: wallpaper.source.text }),
+    }}
+  />
   <a
     slot="bar"
     class="back icon-button state"
@@ -172,7 +187,8 @@ const shared = await getImage({
       inline-size: auto;
       min-block-size: 0;
       padding-block: 0;
-      font: var(--headline-large);
+      font: var(--display-section);
+      letter-spacing: -0.025em;
     }
   }
 </style>

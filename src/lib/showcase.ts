@@ -5,12 +5,13 @@ const SHOWN = ['great-wave', 'blue-morpho', 'poppies', 'fern', 'sunflower'];
 
 export const showcase = SHOWN.flatMap((slug) => wallpapers.find((wallpaper) => wallpaper.slug === slug) ?? []);
 
-export const showcaseCss = () =>
-  showcase
-    .map(({ slug, seed, tone }) => {
-      const roles = Object.entries(schemeFrom(seed, tone === 'dark'))
-        .map(([role, hex]) => `--md-${role}:${hex}`)
-        .join(';');
-      return `:root:has(#look-${slug}:checked){${roles};color-scheme:${tone}}`;
-    })
-    .join('');
+const roles = (seed: string, isDark: boolean) =>
+  Object.entries(schemeFrom(seed, isDark))
+    .map(([role, hex]) => `--md-${role}:${hex}`)
+    .join(';');
+
+export function showcaseCss() {
+  const rules = (isDark: boolean) =>
+    showcase.map(({ slug, seed }) => `:root:has(#look-${slug}:checked){${roles(seed, isDark)}}`).join('');
+  return `${rules(false)}@media(prefers-color-scheme:dark){${rules(true)}}`;
+}

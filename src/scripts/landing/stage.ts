@@ -3,6 +3,7 @@ import {
   DirectionalLight,
   Group,
   Mesh,
+  Object3D,
   PerspectiveCamera,
   PMREMGenerator,
   Scene,
@@ -10,129 +11,148 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { between, TALL, WIDE, type Pose } from './poses';
+import { createControls } from './controls';
+import { createFinish } from './finish';
+import { ENTRANCES, POSES } from './poses';
 import { createScreen } from './screen';
+import { createSpring } from './spring';
 
 const DISTANCE = 9;
-const FOV = 24;
-const FAN = 2;
+const FOV = 20;
+const PHONE_HEIGHT = 2.36;
+const FAN = [0, -1, 1, -2, 2];
 
-const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-stage]');
-const sections = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
+const main = document.querySelector<HTMLElement>('main[data-model]')!;
+const slots = [...main.querySelectorAll<HTMLElement>('[data-phone]')];
+const inputs = [...document.querySelectorAll<HTMLInputElement>('input[name=look]')];
+const look = () => inputs.find((input) => input.checked)!.value;
+const media = (wallpaper: string, file: string) => `${main.dataset['media']}${wallpaper}/${file}`;
 
-const mediaRoot = canvas?.dataset['media'] ?? '';
-const look = () => document.querySelector<HTMLInputElement>('input[name=look]:checked')!.value;
-const media = (wallpaper: string, file: string) => `${mediaRoot}${wallpaper}/${file}`;
+const tick = (milliseconds: number) => {
+  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(milliseconds);
+};
 
-async function start(target: HTMLCanvasElement) {
-  const renderer = new WebGLRenderer({ canvas: target, antialias: true, alpha: true, powerPreference: 'high-performance' });
+function createPhone(model: Object3D, url: string) {
+  const body = model.clone(true);
+  const screen = createScreen(url);
+  const display = body.getObjectByName('screen') as Mesh;
+  display.material = screen.material;
+  display.position.z += 0.006;
+  const tint = createFinish(body);
+  const group = new Group();
+  group.add(body);
+  return { group, screen, tint };
+}
+
+async function start() {
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.setScissorTest(true);
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 4, 16);
   camera.position.z = DISTANCE;
-  const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
+  scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.02).texture;
   const key = new DirectionalLight(0xffffff, 1.6);
   key.position.set(-3, 4, 5);
   const rim = new DirectionalLight(0xffffff, 1.1);
   rim.position.set(4, 1, -3);
   scene.add(key, rim);
 
-  const { scene: model } = await new GLTFLoader().loadAsync(target.dataset['model']!);
-
-  const looks = [...document.querySelectorAll<HTMLInputElement>('input[name=look]')].map((input) => input.value);
-  const phones = [...Array(1 + FAN * 2)].map((_, index) => {
-    const body = model.clone(true);
-    const screen = createScreen(media(look(), 'home.webp'));
-    const display = body.getObjectByName('screen') as Mesh;
-    display.material = screen.material;
-    display.position.z += 0.006;
-    const group = new Group();
-    group.add(body);
-    group.visible = index === 0;
-    scene.add(group);
-    return { group, screen };
-  });
-  const [lead, ...others] = phones;
-
-  const view = { width: 1, height: 1 };
-  const resize = () => {
-    const { clientWidth: width, clientHeight: height } = target;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    view.height = 2 * DISTANCE * Math.tan((FOV * Math.PI) / 360);
-    view.width = view.height * camera.aspect;
-  };
-  new ResizeObserver(resize).observe(target);
-  resize();
-
-  const pointer = { x: 0, y: 0 };
-  addEventListener('pointermove', (event) => {
-    pointer.x = event.clientX / innerWidth - 0.5;
-    pointer.y = event.clientY / innerHeight - 0.5;
+  const { scene: model } = await new GLTFLoader().loadAsync(main.dataset['model']!);
+  const views = slots.map((slot) => {
+    const name = slot.dataset['phone']!;
+    const canvas = slot.querySelector('canvas')!;
+    const count = name === 'looks' ? FAN.length : 1;
+    const phones = [...Array(count)].map(() => createPhone(model, media(look(), slot.dataset['screen']!)));
+    for (const phone of phones) scene.add(phone.group);
+    const control = createControls(slot);
+    const side = slot.closest('.flip') ? -1 : 1;
+    const appear = createSpring();
+    return { slot, canvas, context: canvas.getContext('2d')!, name, phones, control, side, appear, width: 0, height: 0, visible: false };
   });
 
-  const where = () => {
-    const middle = innerHeight / 2;
-    const centers = sections.map((section) => {
-      const box = section.getBoundingClientRect();
-      return box.top + box.height / 2;
-    });
-    const next = centers.findIndex((center) => center > middle);
-    if (next === 0) return { from: 0, to: 0, t: 0 };
-    if (next < 0) return { from: sections.length - 1, to: sections.length - 1, t: 0 };
-    return { from: next - 1, to: next, t: (middle - centers[next - 1]!) / (centers[next]! - centers[next - 1]!) };
+  const size = { width: 0, height: 0 };
+  const measure = () => {
+    const ratio = Math.min(devicePixelRatio, 2);
+    for (const view of views) {
+      view.width = Math.round(view.canvas.clientWidth * ratio);
+      view.height = Math.round(view.canvas.clientHeight * ratio);
+      view.canvas.width = view.width;
+      view.canvas.height = view.height;
+    }
+    size.width = Math.max(1, ...views.map((view) => view.width));
+    size.height = Math.max(1, ...views.map((view) => view.height));
+    renderer.setSize(size.width, size.height, false);
   };
+  const resizing = new ResizeObserver(measure);
+  for (const view of views) resizing.observe(view.canvas);
 
-  let shown: Pose | undefined;
+  const seeing = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const view = views.find((candidate) => candidate.slot === entry.target)!;
+        const visible = entry.intersectionRatio > 0.35;
+        if (visible === view.visible) continue;
+        view.visible = visible;
+        if (visible) tick(8);
+        for (const phone of view.phones) visible ? phone.screen.play() : phone.screen.pause();
+      }
+    },
+    { threshold: [0, 0.35, 0.6] },
+  );
+  for (const view of views) seeing.observe(view.slot);
+
+  addEventListener('change', (event) => {
+    if ((event.target as Element).matches('input[name=look]')) tick(15);
+  });
+
   let last = performance.now();
-  const mirrored = document.documentElement.dir === 'rtl' ? -1 : 1;
-
-  const frame = (now: number) => {
+  renderer.setAnimationLoop((now) => {
     const seconds = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const tall = innerWidth < 860;
-    const table = tall ? TALL : WIDE;
-    const { from, to, t } = where();
-    const goal = between(table[sections[from]!.dataset['scene']!]!, table[sections[to]!.dataset['scene']!]!, t);
-    const follow = 1 - Math.exp(-seconds * 9);
-    shown ??= { ...goal };
-    for (const name of Object.keys(goal) as (keyof Pose)[]) shown[name] += (goal[name] - shown[name]) * follow;
-
-    const active = sections[t < 0.5 ? from : to]!;
-    lead!.screen.show(media(look(), active.dataset['screen']!));
-    const rest = looks.filter((name) => name !== look());
-    others.forEach((phone, index) => phone.screen.show(media(rest[index]!, 'home.webp')));
-
-    const unit = view.height * 0.3;
-    const fit = shown.scale * unit;
-    const bob = Math.sin(now / 1400) * 0.02;
-    lead!.group.position.set(shown.x * view.width * mirrored, -shown.y * view.height + bob, 0);
-    lead!.group.scale.setScalar(fit);
-    lead!.group.rotation.set(shown.rx + pointer.y * 0.12, shown.ry * mirrored + pointer.x * 0.22, shown.rz * mirrored);
-
-    others.forEach((phone, index) => {
-      const side = index % 2 ? 1 : -1;
-      const rank = Math.floor(index / 2) + 1;
-      const spread = shown!.spread;
-      phone.group.visible = spread > 0.02;
-      const gap = Math.min(view.width * 0.205, fit * 1.22);
-      phone.group.position.set(
-        lead!.group.position.x + side * rank * gap * spread,
-        lead!.group.position.y - rank * 0.14 * spread + bob * (rank % 2 ? -1 : 1),
-        -rank * (0.5 + 0.4 * spread),
-      );
-      phone.group.scale.setScalar(fit * (0.6 + 0.4 * spread));
-      phone.group.rotation.set(0.02 + pointer.y * 0.08, -side * rank * 0.2 * spread + pointer.x * 0.15, -side * rank * 0.035);
-    });
-
-    for (const phone of phones) phone.screen.step(seconds);
-    renderer.render(scene, camera);
-  };
-
-  renderer.setAnimationLoop(frame);
+    const current = look();
+    const rest = inputs.map((input) => input.value).filter((value) => value !== current);
+    for (const view of views) {
+      const box = view.slot.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight || !view.width) {
+        view.appear = createSpring();
+        continue;
+      }
+      const entered = view.appear(box.top < innerHeight * 0.8 ? 1 : 0, seconds);
+      const away = 1 - entered;
+      const from = ENTRANCES[view.name] ?? {};
+      const travel = Math.max(-1, Math.min(1, (box.top + box.height / 2 - innerHeight / 2) / innerHeight));
+      const pose = POSES[view.name]!;
+      const aspect = view.width / view.height;
+      const tall = 2 * DISTANCE * Math.tan((FOV * Math.PI) / 360);
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      const user = view.control(seconds);
+      view.slot.toggleAttribute('data-zoomed', user.zoom > 1.04);
+      const room = view.slot.clientHeight / view.canvas.clientHeight;
+      const fit = ((tall * 0.9) / PHONE_HEIGHT) * pose.scale * user.zoom * room;
+      for (const other of views) for (const phone of other.phones) phone.group.visible = other === view;
+      view.phones.forEach((phone, index) => {
+        const rank = FAN[index]!;
+        const wallpaper = rank === 0 ? current : rest[index - 1]!;
+        const narrow = view.phones.length > 1 ? Math.min(1, aspect * 0.95) : 1;
+        const scale = fit * narrow * (1 - Math.abs(rank) * 0.1) * (1 + away * (from.scale ?? 0));
+        const gap = Math.min(tall * aspect * 0.2, fit * narrow * 0.92);
+        phone.tint(wallpaper);
+        phone.screen.show(media(wallpaper, rank === 0 ? view.slot.dataset['screen']! : 'home.webp'));
+        phone.screen.step(seconds);
+        phone.group.position.set(rank * gap * entered * (1 - travel * travel * 0.4), pose.y * tall * room - Math.abs(rank) * 0.12 + away * (from.y ?? 0) * tall, -Math.abs(rank) * 0.7);
+        phone.group.scale.setScalar(scale);
+        phone.group.rotation.set(pose.rx + travel * 0.12 + user.pitch, pose.ry + travel * 0.55 - rank * 0.16 + user.yaw + away * view.side * (from.ry ?? 0), pose.rz + away * view.side * (from.rz ?? 0));
+      });
+      renderer.setViewport(0, 0, view.width, view.height);
+      renderer.setScissor(0, 0, view.width, view.height);
+      renderer.render(scene, camera);
+      view.context.clearRect(0, 0, view.width, view.height);
+      view.context.drawImage(renderer.domElement, 0, size.height - view.height, view.width, view.height, 0, 0, view.width, view.height);
+      view.slot.dataset['drawn'] = '';
+    }
+  });
 }
 
-if (canvas) void start(canvas).catch(() => delete document.documentElement.dataset['stage']);
+void start().catch(() => delete document.documentElement.dataset['stage']);

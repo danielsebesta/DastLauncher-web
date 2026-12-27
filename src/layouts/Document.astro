@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/transitions.css';
+import '../styles/expressive.css';
 import { fontCss, textFontUrl } from '../lib/fonts';
 import { file } from '../lib/links';
 import { DEFAULT_SEED, schemeCss, schemeFrom } from '../lib/scheme';
@@ -48,6 +49,7 @@ const textFont = textFontUrl(lang);
       media="(prefers-color-scheme: dark)"
     />
     <link rel="icon" href={file('icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={file('apple-touch-icon.png')} />
     {textFont && <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />}
     <slot name="head" />
   </head>

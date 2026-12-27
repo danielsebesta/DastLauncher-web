@@ -1,0 +1,85 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: var(--target);
+  padding-inline: 8px;
+  border-radius: 16px;
+  color: var(--md-on-surface);
+  font: var(--title-large);
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 10px;
+}
+
+.places {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.places a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target);
+  padding-inline: 16px;
+  border-radius: 24px;
+  color: var(--md-on-surface-variant);
+  font: var(--title-medium);
+  text-decoration: none;
+}
+
+.places a[aria-current] {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.places + .icon-button {
+  margin-inline: 0 -12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 56px;
+  padding: 8px 28px;
+  border-radius: 28px;
+  font: var(--title-medium);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    border-radius var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial),
+    transform var(--spring-standard-fast-spatial-duration) var(--spring-standard-fast-spatial);
+}
+
+.button.primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.button.secondary {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border-radius: 18px;
+    transform: translateY(-2px);
+  }
+}
+
+.button:active {
+  border-radius: 12px;
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+}

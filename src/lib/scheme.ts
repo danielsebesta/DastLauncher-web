@@ -14,6 +14,8 @@ const USED_ROLES = {
   primary: roles.primary(),
   'on-primary': roles.onPrimary(),
   secondary: roles.secondary(),
+  'primary-container': roles.primaryContainer(),
+  'on-primary-container': roles.onPrimaryContainer(),
   'secondary-container': roles.secondaryContainer(),
   'on-secondary-container': roles.onSecondaryContainer(),
   surface: roles.surface(),

@@ -1,0 +1,23 @@
+---
+import { file, pageLink, type Section } from '../lib/links';
+import type { Locale } from '../lib/locale';
+import type { Translator } from '../lib/strings';
+
+interface Props {
+  locale: Locale;
+  strings: Translator;
+  section: Section;
+}
+
+const { locale, strings, section } = Astro.props;
+---
+
+<a class="brand state" href={pageLink(locale, '', 'launcher')} aria-label="DastLauncher">
+  <img src={file('icon.svg')} alt="" width="36" height="36" />
+  <span>DastLauncher</span>
+</a>
+<nav class="places" aria-label="DastLauncher">
+  <a class="state" href={pageLink(locale)} aria-current={section === 'wallpapers' ? 'page' : undefined}>
+    {strings.text('launcher.wallpapersNav')}
+  </a>
+</nav>
