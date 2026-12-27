@@ -36,6 +36,17 @@
   color: var(--md-on-secondary-container);
 }
 
+.places .get {
+  gap: 6px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.places .get .icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
 .places + .icon-button {
   margin-inline: 0 -12px;
 }
@@ -85,7 +96,7 @@
 }
 
 @media (max-width: 479px) {
-  .brand > span {
+  .bar .brand > span {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

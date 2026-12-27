@@ -1,5 +1,6 @@
 ---
-import { file, pageLink, type Section } from '../lib/links';
+import Icon from './Icon.astro';
+import { RELEASES, file, pageLink, type Section } from '../lib/links';
 import type { Locale } from '../lib/locale';
 import type { Translator } from '../lib/strings';
 
@@ -19,5 +20,9 @@ const { locale, strings, section } = Astro.props;
 <nav class="places" aria-label="DastLauncher">
   <a class="state" href={pageLink(locale)} aria-current={section === 'wallpapers' ? 'page' : undefined}>
     {strings.text('launcher.wallpapersNav')}
+  </a>
+  <a class="get state" href={RELEASES} aria-label={`${strings.text('launcher.primary')} (APK)`}>
+    <Icon name="download" />
+    <span>APK</span>
   </a>
 </nav>

@@ -4,6 +4,7 @@ import DownloadButton from '../../../components/DownloadButton.astro';
 import HowTo from '../../../components/HowTo.astro';
 import Icon from '../../../components/Icon.astro';
 import Preview from '../../../components/Preview.astro';
+import SiteBar from '../../../components/SiteBar.astro';
 import Switch from '../../../components/Switch.astro';
 import StructuredData from '../../../components/StructuredData.astro';
 import Page from '../../../layouts/Page.astro';
@@ -66,17 +67,14 @@ const shared = await getImage({
       ...(typeof wallpaper.source === 'object' && { creditText: wallpaper.source.text }),
     }}
   />
-  <a
-    slot="bar"
-    class="back icon-button state"
-    href={pageLink(locale)}
-    aria-label={strings.text('detail.back')}
-    data-back
-  >
-    <Icon name="back" />
-  </a>
+  <SiteBar slot="bar" locale={locale} strings={strings} section="wallpapers" />
   <main id="top">
-    <h1>{name}</h1>
+    <div class="title">
+      <a class="back icon-button state" href={pageLink(locale)} aria-label={strings.text('detail.back')} data-back>
+        <Icon name="back" />
+      </a>
+      <h1>{name}</h1>
+    </div>
     <Preview locale={locale} strings={strings} wallpaper={wallpaper} />
     <div class="actions">
       {
@@ -115,30 +113,32 @@ const shared = await getImage({
 </Page>
 
 <style>
-  :root {
+  main {
     --page: 800px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    max-inline-size: calc(var(--page, 1200px) + 2 * var(--margin));
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    inline-size: 100%;
+    max-inline-size: 360px;
+    padding-block: 8px;
   }
 
   .back {
     margin-inline-start: -12px;
   }
 
-  main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    max-inline-size: calc(var(--page, 1200px) + 2 * var(--margin));
-    margin-block-start: calc(-1 * var(--bar));
-    margin-inline: auto;
-    padding-inline: var(--margin);
-  }
-
   h1 {
-    display: flex;
-    align-items: center;
-    inline-size: calc(100% - 88px);
-    min-block-size: var(--bar);
-    padding-block: 8px;
+    min-inline-size: 0;
     font: var(--title-large);
   }
 
@@ -175,18 +175,20 @@ const shared = await getImage({
       grid-area: 1 / 1 / -1;
     }
 
-    h1,
+    .title,
     .actions,
     main > :global(section) {
       grid-column: 2;
       max-inline-size: none;
     }
 
-    h1 {
+    .title {
       align-self: end;
-      inline-size: auto;
-      min-block-size: 0;
+      gap: 8px;
       padding-block: 0;
+    }
+
+    h1 {
       font: var(--display-section);
       letter-spacing: -0.025em;
     }

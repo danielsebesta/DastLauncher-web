@@ -13,35 +13,33 @@ interface Props {
 }
 
 const { locale, strings, source, section = 'wallpapers' } = Astro.props;
-const links =
-  section === 'launcher'
-    ? [
-        { href: LAUNCHER, text: strings.text('footer.source') },
-        { href: pageLink(locale), text: strings.text('gallery.heading') },
-        { href: REPOSITORY, text: strings.text('footer.website') },
-        { href: file('fonts/allo-OFL.txt'), text: strings.text('footer.font') },
-      ]
-    : [
-        { href: pageLink(locale, '', 'launcher'), text: strings.text('footer.launcher') },
-        { href: REPOSITORY, text: strings.text('footer.source') },
-        { href: file('fonts/allo-OFL.txt'), text: strings.text('footer.font') },
-      ];
+const links = [
+  { href: pageLink(locale), text: strings.text('launcher.wallpapersNav') },
+  { href: LAUNCHER, text: strings.text('footer.source') },
+  { href: REPOSITORY, text: strings.text('footer.website') },
+  { href: file('fonts/allo-OFL.txt'), text: strings.text('footer.font') },
+];
 ---
 
 <footer>
-  <p>
-    {
-      section === 'launcher'
-        ? strings.text('launcher.footer')
-        : source
-          ? <Origin strings={strings} source={source} />
-          : strings.text('footer.origin')
-    }
-    {section === 'wallpapers' && strings.text('footer.licence')}
-  </p>
-  <ul>
-    {links.map(({ href, text }) => <li><a href={href}>{text}</a></li>)}
-  </ul>
+  {
+    section === 'wallpapers' && (
+      <p class="credit">
+        {source ? <Origin strings={strings} source={source} /> : strings.text('footer.origin')}{' '}
+        {strings.text('footer.licence')}
+      </p>
+    )
+  }
+  <div class="row">
+    <a class="brand state" href={pageLink(locale, '', 'launcher')}>
+      <img src={file('icon.svg')} alt="" width="36" height="36" />
+      DastLauncher
+    </a>
+    <ul>
+      {links.map(({ href, text }) => <li><a href={href}>{text}</a></li>)}
+    </ul>
+  </div>
+  <p>{strings.text('launcher.footer')}</p>
 </footer>
 
 <style>
@@ -53,11 +51,28 @@ const links =
     font: var(--body-medium);
   }
 
+  .credit {
+    margin-block-end: 24px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 16px;
+    border-block-start: 1px solid var(--md-outline-variant);
+  }
+
+  .brand {
+    margin-inline-start: -8px;
+  }
+
   ul {
     display: flex;
     flex-wrap: wrap;
     column-gap: 24px;
-    margin-block-start: 4px;
   }
 
   li a {

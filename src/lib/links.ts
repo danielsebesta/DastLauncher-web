@@ -3,7 +3,7 @@ import { LOCALES } from './locales.mjs';
 
 export type Section = 'launcher' | 'wallpapers';
 
-export const REPOSITORY = 'https://github.com/danielsebesta/DastLauncher-wallpapers';
+export const REPOSITORY = 'https://github.com/danielsebesta/DastLauncher-web';
 export const LAUNCHER = 'https://github.com/danielsebesta/DastLauncher';
 export const RELEASES = `${LAUNCHER}/releases/latest`;
 export const OBTAINIUM = `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/${LAUNCHER}`;
