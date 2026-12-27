@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Starry Night VIII",
+    "ar": "الليلة المرصعة بالنجوم VIII",
+    "cs": "Hvězdná noc VIII",
+    "de": "Die Sternennacht VIII",
+    "es": "La noche estrellada VIII",
+    "fr": "La Nuit étoilée VIII",
+    "he": "לילה זרוע כוכבים VIII",
+    "hu": "Csillagos éj VIII",
+    "it": "La notte stellata VIII",
+    "nl": "De sterrennacht VIII",
+    "pl": "Gwiaździsta noc VIII",
+    "pt-BR": "A noite estrelada VIII",
+    "sk": "Hviezdna noc VIII",
+    "tr": "Yıldızlı Gece VIII",
+    "uk": "Зоряна ніч VIII"
+  },
+  "collection": "macro",
+  "color": "yellow",
+  "seed": "#1d2e61",
+  "tone": "dark",
+  "source": {
+    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

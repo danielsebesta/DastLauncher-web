@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Enclosed Field II",
+    "ar": "الحقل المسوّر II",
+    "cs": "Ohrazené pole II",
+    "de": "Umfriedetes Feld II",
+    "es": "Campo cercado II",
+    "fr": "Champ clos II",
+    "he": "שדה מגודר II",
+    "hu": "Elkerített szántó II",
+    "it": "Campo recintato II",
+    "nl": "Omheind veld II",
+    "pl": "Ogrodzone pole II",
+    "pt-BR": "Campo cercado II",
+    "sk": "Ohradené pole II",
+    "tr": "Çevrili Tarla II",
+    "uk": "Огороджене поле II"
+  },
+  "collection": "macro",
+  "color": "orange",
+  "seed": "#bb8736",
+  "tone": "dark",
+  "source": {
+    "text": "Vincent van Gogh, Landscape at Saint-Rémy (Enclosed Field with Peasant), 1889; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Gogh,_Vincent_van_-_Landscape_at_Saint-R%C3%A9my_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

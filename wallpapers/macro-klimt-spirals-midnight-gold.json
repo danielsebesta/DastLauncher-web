@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Expectation III",
+    "ar": "الترقّب III",
+    "cs": "Očekávání III",
+    "de": "Die Erwartung III",
+    "es": "La espera III",
+    "fr": "L’Attente III",
+    "he": "ציפייה III",
+    "hu": "Várakozás III",
+    "it": "L’attesa III",
+    "nl": "De verwachting III",
+    "pl": "Oczekiwanie III",
+    "pt-BR": "A expectativa III",
+    "sk": "Očakávanie III",
+    "tr": "Bekleyiş III",
+    "uk": "Очікування III"
+  },
+  "collection": "macro",
+  "color": "yellow",
+  "seed": "#edc976",
+  "tone": "dark",
+  "source": {
+    "text": "Gustav Klimt, Expectation, c. 1908–1909; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Klimt_-_Expectation.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

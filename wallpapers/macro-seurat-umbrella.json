@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "La Grande Jatte I",
+    "ar": "لا غراند جات I",
+    "cs": "Ostrov La Grande Jatte I",
+    "de": "Die Insel La Grande Jatte I",
+    "es": "La Grande Jatte I",
+    "fr": "La Grande Jatte I",
+    "he": "לה גראנד ז׳אט I",
+    "hu": "La Grande Jatte szigete I",
+    "it": "La Grande Jatte I",
+    "nl": "La Grande Jatte I",
+    "pl": "Wyspa La Grande Jatte I",
+    "pt-BR": "La Grande Jatte I",
+    "sk": "Ostrov La Grande Jatte I",
+    "tr": "La Grande Jatte I",
+    "uk": "Острів Ґранд-Жатт I"
+  },
+  "collection": "macro",
+  "color": "green",
+  "seed": "#817c46",
+  "tone": "dark",
+  "source": {
+    "text": "Georges Seurat, A Sunday on La Grande Jatte, 1884–1886; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

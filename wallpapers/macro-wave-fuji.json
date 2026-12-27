@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Great Wave II",
+    "ar": "الموجة العظيمة II",
+    "cs": "Velká vlna II",
+    "de": "Die große Welle II",
+    "es": "La gran ola II",
+    "fr": "La Grande Vague II",
+    "he": "הגל הגדול II",
+    "hu": "A nagy hullám II",
+    "it": "La grande onda II",
+    "nl": "De grote golf II",
+    "pl": "Wielka fala II",
+    "pt-BR": "A grande onda II",
+    "sk": "Veľká vlna II",
+    "tr": "Büyük Dalga II",
+    "uk": "Велика хвиля II"
+  },
+  "collection": "macro",
+  "color": "blue",
+  "seed": "#dadabd",
+  "tone": "light",
+  "source": {
+    "text": "Katsushika Hokusai, The Great Wave off Kanagawa, c. 1830–1832; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Starry Night XIV",
+    "ar": "الليلة المرصعة بالنجوم XIV",
+    "cs": "Hvězdná noc XIV",
+    "de": "Die Sternennacht XIV",
+    "es": "La noche estrellada XIV",
+    "fr": "La Nuit étoilée XIV",
+    "he": "לילה זרוע כוכבים XIV",
+    "hu": "Csillagos éj XIV",
+    "it": "La notte stellata XIV",
+    "nl": "De sterrennacht XIV",
+    "pl": "Gwiaździsta noc XIV",
+    "pt-BR": "A noite estrelada XIV",
+    "sk": "Hviezdna noc XIV",
+    "tr": "Yıldızlı Gece XIV",
+    "uk": "Зоряна ніч XIV"
+  },
+  "collection": "macro",
+  "color": "orange",
+  "seed": "#832615",
+  "tone": "dark",
+  "source": {
+    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

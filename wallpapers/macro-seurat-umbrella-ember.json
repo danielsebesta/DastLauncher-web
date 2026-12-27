@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "La Grande Jatte III",
+    "ar": "لا غراند جات III",
+    "cs": "Ostrov La Grande Jatte III",
+    "de": "Die Insel La Grande Jatte III",
+    "es": "La Grande Jatte III",
+    "fr": "La Grande Jatte III",
+    "he": "לה גראנד ז׳אט III",
+    "hu": "La Grande Jatte szigete III",
+    "it": "La Grande Jatte III",
+    "nl": "La Grande Jatte III",
+    "pl": "Wyspa La Grande Jatte III",
+    "pt-BR": "La Grande Jatte III",
+    "sk": "Ostrov La Grande Jatte III",
+    "tr": "La Grande Jatte III",
+    "uk": "Острів Ґранд-Жатт III"
+  },
+  "collection": "macro",
+  "color": "orange",
+  "seed": "#a23518",
+  "tone": "dark",
+  "source": {
+    "text": "Georges Seurat, A Sunday on La Grande Jatte, 1884–1886; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

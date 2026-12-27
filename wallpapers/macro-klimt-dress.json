@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Expectation I",
+    "ar": "الترقّب I",
+    "cs": "Očekávání I",
+    "de": "Die Erwartung I",
+    "es": "La espera I",
+    "fr": "L’Attente I",
+    "he": "ציפייה I",
+    "hu": "Várakozás I",
+    "it": "L’attesa I",
+    "nl": "De verwachting I",
+    "pl": "Oczekiwanie I",
+    "pt-BR": "A expectativa I",
+    "sk": "Očakávanie I",
+    "tr": "Bekleyiş I",
+    "uk": "Очікування I"
+  },
+  "collection": "macro",
+  "color": "yellow",
+  "seed": "#d2ab58",
+  "tone": "light",
+  "source": {
+    "text": "Gustav Klimt, Expectation, c. 1908–1909; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Klimt_-_Expectation.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

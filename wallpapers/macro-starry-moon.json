@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Starry Night I",
+    "ar": "الليلة المرصعة بالنجوم I",
+    "cs": "Hvězdná noc I",
+    "de": "Die Sternennacht I",
+    "es": "La noche estrellada I",
+    "fr": "La Nuit étoilée I",
+    "he": "לילה זרוע כוכבים I",
+    "hu": "Csillagos éj I",
+    "it": "La notte stellata I",
+    "nl": "De sterrennacht I",
+    "pl": "Gwiaździsta noc I",
+    "pt-BR": "A noite estrelada I",
+    "sk": "Hviezdna noc I",
+    "tr": "Yıldızlı Gece I",
+    "uk": "Зоряна ніч I"
+  },
+  "collection": "macro",
+  "color": "blue",
+  "seed": "#4078dc",
+  "tone": "light",
+  "source": {
+    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

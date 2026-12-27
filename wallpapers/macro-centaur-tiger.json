@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Roman mosaic I",
+    "ar": "فسيفساء رومانية I",
+    "cs": "Římská mozaika I",
+    "de": "Römisches Mosaik I",
+    "es": "Mosaico romano I",
+    "fr": "Mosaïque romaine I",
+    "he": "פסיפס רומי I",
+    "hu": "Római mozaik I",
+    "it": "Mosaico romano I",
+    "nl": "Romeins mozaïek I",
+    "pl": "Rzymska mozaika I",
+    "pt-BR": "Mosaico romano I",
+    "sk": "Rímska mozaika I",
+    "tr": "Roma mozaiği I",
+    "uk": "Римська мозаїка I"
+  },
+  "collection": "macro",
+  "color": "orange",
+  "seed": "#b76617",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown Roman artist, Centaur mosaic from Hadrian’s Villa, 2nd century; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Centaur_mosaic_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

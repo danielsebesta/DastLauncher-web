@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Starry Night VII",
+    "ar": "الليلة المرصعة بالنجوم VII",
+    "cs": "Hvězdná noc VII",
+    "de": "Die Sternennacht VII",
+    "es": "La noche estrellada VII",
+    "fr": "La Nuit étoilée VII",
+    "he": "לילה זרוע כוכבים VII",
+    "hu": "Csillagos éj VII",
+    "it": "La notte stellata VII",
+    "nl": "De sterrennacht VII",
+    "pl": "Gwiaździsta noc VII",
+    "pt-BR": "A noite estrelada VII",
+    "sk": "Hviezdna noc VII",
+    "tr": "Yıldızlı Gece VII",
+    "uk": "Зоряна ніч VII"
+  },
+  "collection": "macro",
+  "color": "blue",
+  "seed": "#2a4e8e",
+  "tone": "dark",
+  "source": {
+    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

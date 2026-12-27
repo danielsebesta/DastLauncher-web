@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Starry Night XII",
+    "ar": "الليلة المرصعة بالنجوم XII",
+    "cs": "Hvězdná noc XII",
+    "de": "Die Sternennacht XII",
+    "es": "La noche estrellada XII",
+    "fr": "La Nuit étoilée XII",
+    "he": "לילה זרוע כוכבים XII",
+    "hu": "Csillagos éj XII",
+    "it": "La notte stellata XII",
+    "nl": "De sterrennacht XII",
+    "pl": "Gwiaździsta noc XII",
+    "pt-BR": "A noite estrelada XII",
+    "sk": "Hviezdna noc XII",
+    "tr": "Yıldızlı Gece XII",
+    "uk": "Зоряна ніч XII"
+  },
+  "collection": "macro",
+  "color": "white",
+  "seed": "#806d56",
+  "tone": "dark",
+  "source": {
+    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

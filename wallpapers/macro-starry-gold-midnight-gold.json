@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Starry Night XIII",
+    "ar": "الليلة المرصعة بالنجوم XIII",
+    "cs": "Hvězdná noc XIII",
+    "de": "Die Sternennacht XIII",
+    "es": "La noche estrellada XIII",
+    "fr": "La Nuit étoilée XIII",
+    "he": "לילה זרוע כוכבים XIII",
+    "hu": "Csillagos éj XIII",
+    "it": "La notte stellata XIII",
+    "nl": "De sterrennacht XIII",
+    "pl": "Gwiaździsta noc XIII",
+    "pt-BR": "A noite estrelada XIII",
+    "sk": "Hviezdna noc XIII",
+    "tr": "Yıldızlı Gece XIII",
+    "uk": "Зоряна ніч XIII"
+  },
+  "collection": "macro",
+  "color": "yellow",
+  "seed": "#1c2d61",
+  "tone": "dark",
+  "source": {
+    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "The Great Wave III",
+    "ar": "الموجة العظيمة III",
+    "cs": "Velká vlna III",
+    "de": "Die große Welle III",
+    "es": "La gran ola III",
+    "fr": "La Grande Vague III",
+    "he": "הגל הגדול III",
+    "hu": "A nagy hullám III",
+    "it": "La grande onda III",
+    "nl": "De grote golf III",
+    "pl": "Wielka fala III",
+    "pt-BR": "A grande onda III",
+    "sk": "Veľká vlna III",
+    "tr": "Büyük Dalga III",
+    "uk": "Велика хвиля III"
+  },
+  "collection": "macro",
+  "color": "orange",
+  "seed": "#f3a24c",
+  "tone": "dark",
+  "source": {
+    "text": "Katsushika Hokusai, The Great Wave off Kanagawa, c. 1830–1832; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

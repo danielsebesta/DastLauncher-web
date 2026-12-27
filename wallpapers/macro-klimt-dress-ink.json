@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Expectation IV",
+    "ar": "الترقّب IV",
+    "cs": "Očekávání IV",
+    "de": "Die Erwartung IV",
+    "es": "La espera IV",
+    "fr": "L’Attente IV",
+    "he": "ציפייה IV",
+    "hu": "Várakozás IV",
+    "it": "L’attesa IV",
+    "nl": "De verwachting IV",
+    "pl": "Oczekiwanie IV",
+    "pt-BR": "A expectativa IV",
+    "sk": "Očakávanie IV",
+    "tr": "Bekleyiş IV",
+    "uk": "Очікування IV"
+  },
+  "collection": "macro",
+  "color": "white",
+  "seed": "#35343a",
+  "tone": "dark",
+  "source": {
+    "text": "Gustav Klimt, Expectation, c. 1908–1909; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Klimt_-_Expectation.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

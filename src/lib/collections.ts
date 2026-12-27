@@ -1,4 +1,5 @@
 export const COLLECTIONS = [
+  'macro',
   'space',
   'koson',
   'waves',

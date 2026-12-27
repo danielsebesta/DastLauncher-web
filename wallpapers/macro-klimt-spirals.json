@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Expectation II",
+    "ar": "الترقّب II",
+    "cs": "Očekávání II",
+    "de": "Die Erwartung II",
+    "es": "La espera II",
+    "fr": "L’Attente II",
+    "he": "ציפייה II",
+    "hu": "Várakozás II",
+    "it": "L’attesa II",
+    "nl": "De verwachting II",
+    "pl": "Oczekiwanie II",
+    "pt-BR": "A expectativa II",
+    "sk": "Očakávanie II",
+    "tr": "Bekleyiş II",
+    "uk": "Очікування II"
+  },
+  "collection": "macro",
+  "color": "yellow",
+  "seed": "#e6b971",
+  "tone": "light",
+  "source": {
+    "text": "Gustav Klimt, Expectation, c. 1908–1909; detail, digitally rendered as a relief and recoloured",
+    "url": "https://commons.wikimedia.org/wiki/File:Klimt_-_Expectation.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}
