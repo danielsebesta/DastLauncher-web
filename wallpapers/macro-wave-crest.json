@@ -18,10 +18,10 @@
   },
   "collection": "macro",
   "color": "blue",
-  "seed": "#d8d9bc",
+  "seed": "#d9dabd",
   "tone": "dark",
   "source": {
-    "text": "Katsushika Hokusai, The Great Wave off Kanagawa, c. 1830–1832; detail, digitally rendered as a relief and recoloured",
+    "text": "Katsushika Hokusai, The Great Wave off Kanagawa, c. 1830–1832; detail, digitally cropped",
     "url": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg",
     "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
   }

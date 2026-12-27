@@ -18,10 +18,10 @@
   },
   "collection": "macro",
   "color": "yellow",
-  "seed": "#e6b971",
+  "seed": "#ab844b",
   "tone": "light",
   "source": {
-    "text": "Gustav Klimt, Expectation, c. 1908–1909; detail, digitally rendered as a relief and recoloured",
+    "text": "Gustav Klimt, Expectation, c. 1908–1909; detail, digitally cropped",
     "url": "https://commons.wikimedia.org/wiki/File:Klimt_-_Expectation.jpg",
     "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
   }

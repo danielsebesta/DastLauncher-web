@@ -18,10 +18,10 @@
   },
   "collection": "macro",
   "color": "orange",
-  "seed": "#976134",
+  "seed": "#724c21",
   "tone": "dark",
   "source": {
-    "text": "Unknown Roman artist, Centaur mosaic from Hadrian’s Villa, 2nd century; detail, digitally rendered as a relief and recoloured",
+    "text": "Unknown Roman artist, Centaur mosaic from Hadrian’s Villa, 2nd century; detail, digitally cropped",
     "url": "https://commons.wikimedia.org/wiki/File:Centaur_mosaic_-_Google_Art_Project.jpg",
     "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
   }

@@ -18,10 +18,10 @@
   },
   "collection": "macro",
   "color": "orange",
-  "seed": "#7a2013",
+  "seed": "#bd4913",
   "tone": "dark",
   "source": {
-    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally rendered as a relief and recoloured",
+    "text": "Vincent van Gogh, The Starry Night, 1889; detail, digitally cropped and recoloured",
     "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
     "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
   }

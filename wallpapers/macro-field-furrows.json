@@ -18,10 +18,10 @@
   },
   "collection": "macro",
   "color": "orange",
-  "seed": "#bb8736",
-  "tone": "dark",
+  "seed": "#907432",
+  "tone": "light",
   "source": {
-    "text": "Vincent van Gogh, Landscape at Saint-Rémy (Enclosed Field with Peasant), 1889; detail, digitally rendered as a relief and recoloured",
+    "text": "Vincent van Gogh, Landscape at Saint-Rémy (Enclosed Field with Peasant), 1889; detail, digitally cropped",
     "url": "https://commons.wikimedia.org/wiki/File:Gogh,_Vincent_van_-_Landscape_at_Saint-R%C3%A9my_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg",
     "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
   }
