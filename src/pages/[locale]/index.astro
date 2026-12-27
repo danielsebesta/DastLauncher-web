@@ -1,13 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
-import homeImage from '../../assets/launcher/home-portrait.png';
-import listImage from '../../assets/launcher/home-list.png';
-import searchImage from '../../assets/launcher/search.png';
-import galleryImage from '../../../docs/wallpapers.webp';
-import { LAUNCHER, file, pageLink } from '../../lib/links';
+import { popularity } from '../../lib/github';
+import { LAUNCHER, OBTAINIUM, RELEASES, file, pageLink } from '../../lib/links';
 import { localePaths, type Locale } from '../../lib/locale';
-import { stringsFor } from '../../lib/strings';
+import { showcase, showcaseCss } from '../../lib/showcase';
+import { stringsFor, type StringKey } from '../../lib/strings';
 import { wallpapers } from '../../lib/wallpapers';
 
 export const getStaticPaths = localePaths;
@@ -19,6 +17,30 @@ interface Props {
 const { locale } = Astro.props;
 const strings = stringsFor(locale);
 const title = strings.text('launcher.title');
+const media = `${file('landing/media/')}`;
+const first = showcase[0]!;
+const counts = await popularity;
+const number = new Intl.NumberFormat(locale.lang);
+const counted = counts && [
+  strings.text('launcher.downloads').replace('{n}', number.format(counts.downloads)),
+  strings.text('launcher.stars').replace('{n}', number.format(counts.stars)),
+];
+
+interface Scene {
+  id: string;
+  screen: string;
+  title: StringKey;
+  body: StringKey;
+  alt: StringKey;
+}
+
+const scenes: Scene[] = [
+  { id: 'rail', screen: 'rail.mp4', title: 'launcher.railTitle', body: 'launcher.railBody', alt: 'launcher.listAlt' },
+  { id: 'popup', screen: 'popup.mp4', title: 'launcher.popupTitle', body: 'launcher.popupBody', alt: 'launcher.popupAlt' },
+  { id: 'search', screen: 'search.mp4', title: 'launcher.searchTitle', body: 'launcher.searchBody', alt: 'launcher.searchAlt' },
+  { id: 'day', screen: 'day.webp', title: 'launcher.dayTitle', body: 'launcher.dayBody', alt: 'launcher.dayAlt' },
+];
+const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4', '.webp')}`;
 ---
 
 <Page
@@ -29,134 +51,141 @@ const title = strings.text('launcher.title');
   image={{ src: file('og/launcher.jpg'), alt: strings.text('launcher.homeAlt') }}
   section="launcher"
 >
-  <a
-    slot="bar"
-    class="brand state"
-    href={pageLink(locale, '', 'launcher')}
-    aria-label="DastLauncher"
-  >
+  <style is:inline slot="head" set:html={showcaseCss()}></style>
+  <a slot="bar" class="brand state" href={pageLink(locale, '', 'launcher')} aria-label="DastLauncher">
     <img src={file('icon.svg')} alt="" width="32" height="32" />
     <span>DastLauncher</span>
   </a>
+  <canvas data-stage data-model={file('landing/phone.glb')} data-media={media} aria-hidden="true"></canvas>
   <main id="top">
-    <section class="hero" data-enter aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
+    <section class="scene hero" data-scene="hero" data-screen="home.webp" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="copy">
           <h1 id="hero-title">{strings.text('launcher.heading')}</h1>
           <p class="lead">{strings.text('launcher.intro')}</p>
-          <p class="fact">{strings.text('launcher.fact')}</p>
           <div class="actions">
-            <a class="button primary" href={LAUNCHER}>{strings.text('launcher.primary')}</a>
-            <a class="button secondary" href={pageLink(locale)}>{strings.text('launcher.secondary')}</a>
+            <a class="button primary" href={RELEASES}>{strings.text('launcher.primary')}</a>
+            <a class="button secondary" href={LAUNCHER}>{strings.text('footer.source')}</a>
           </div>
+          <p class="fact">{strings.text('launcher.fact')}</p>
+          {
+            counted && (
+              <ul class="counts">
+                {counted.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+            )
+          }
+          <fieldset class="looks">
+            <legend>{strings.text('launcher.looksLabel')}</legend>
+            {
+              showcase.map((wallpaper, index) => (
+                <label>
+                  <input type="radio" name="look" id={`look-${wallpaper.slug}`} value={wallpaper.slug} checked={index === 0} />
+                  <Image src={wallpaper.image} alt="" widths={[96]} sizes="48px" format="webp" />
+                  <span class="name">{wallpaper.name[locale.path] ?? wallpaper.name.en}</span>
+                </label>
+              ))
+            }
+          </fieldset>
         </div>
-        <div class="hero-media">
-          <Image
-            src={homeImage}
-            alt={strings.text('launcher.homeAlt')}
-            widths={[240, 360, 540]}
-            sizes="(min-width: 800px) 320px, calc(100vw - 48px)"
-            format="webp"
-            loading="eager"
-          />
+        <img class="still" src={poster('home.webp')} alt={strings.text('launcher.homeAlt')} width="720" height="1600" loading="lazy" />
+      </div>
+    </section>
+
+    {
+      scenes.map((scene, index) => (
+        <section id={scene.id} class:list={['scene', { flip: index % 2 === 0 }]} data-scene={scene.id} data-screen={scene.screen} aria-labelledby={`${scene.id}-title`}>
+          <div class="wrap">
+            <div class="copy">
+              <h2 id={`${scene.id}-title`}>{strings.text(scene.title)}</h2>
+              <p class="lead">{strings.text(scene.body)}</p>
+            </div>
+            <img class="still" src={poster(scene.screen)} alt={strings.text(scene.alt)} width="720" height="1600" loading="lazy" />
+          </div>
+        </section>
+      ))
+    }
+
+    <section id="privacy" class="scene flip private" data-scene="private" data-screen="home.webp" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <div class="copy">
+          <p class="zero" aria-hidden="true">0</p>
+          <h2 id="privacy-title"><span class="sr">0 </span>{strings.text('launcher.privacyLabel')}</h2>
+          <p class="lead">{strings.text('launcher.privacyBody')}</p>
         </div>
       </div>
     </section>
 
-    <section id="features" class="features" aria-labelledby="features-title">
+    <section id="wallpapers" class="scene gallery" data-scene="looks" data-screen="home.webp" aria-labelledby="wallpapers-title">
       <div class="wrap">
-        <h2 id="features-title">{strings.text('launcher.featuresTitle')}</h2>
-        <div class="feature-row">
-          <p class="lead">{strings.text('launcher.featuresBody')}</p>
-          <div class="screen-frame">
-            <Image
-              src={listImage}
-              alt={strings.text('launcher.listAlt')}
-              widths={[240, 360, 540]}
-              sizes="(min-width: 800px) 320px, calc(100vw - 48px)"
-              format="webp"
-              loading="lazy"
-            />
+        <div class="copy">
+          <h2 id="wallpapers-title">{strings.text('launcher.wallpapersTitle')}</h2>
+          <p class="lead">{strings.text('launcher.wallpapersBody')}</p>
+          <div class="picks" aria-hidden="true">
+            {
+              showcase.map((wallpaper) => (
+                <label for={`look-${wallpaper.slug}`} data-look={wallpaper.slug}>
+                  <Image src={wallpaper.image} alt="" widths={[96]} sizes="48px" format="webp" />
+                </label>
+              ))
+            }
           </div>
-        </div>
-        <div class="feature-row">
-          <div>
-            <h3>{strings.text('launcher.searchTitle')}</h3>
-            <p class="lead">{strings.text('launcher.searchBody')}</p>
-          </div>
-          <div class="screen-frame">
-            <Image
-              src={searchImage}
-              alt={strings.text('launcher.searchAlt')}
-              widths={[240, 360, 540]}
-              sizes="(min-width: 800px) 320px, calc(100vw - 48px)"
-              format="webp"
-              loading="lazy"
-            />
-          </div>
+          <a class="button secondary" href={pageLink(locale)}>
+            {strings.text('launcher.secondary')} · {strings.count(wallpapers.length)}
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+    <section id="install" class="scene get" data-scene="get" data-screen="home.webp" aria-labelledby="install-title">
       <div class="wrap">
-        <h2 id="privacy-title">{strings.text('launcher.privacyTitle')}</h2>
-        <div class="privacy-grid">
-          <p class="zero">0</p>
-          <div>
-            <p class="privacy-label">{strings.text('launcher.privacyLabel')}</p>
-            <p class="lead">{strings.text('launcher.privacyBody')}</p>
+        <div class="copy">
+          <h2 id="install-title">{strings.text('launcher.installTitle')}</h2>
+          <p class="lead">{strings.text('launcher.installBody')}</p>
+          <p class="fact">{strings.text('launcher.more')}</p>
+          <div class="actions">
+            <a class="button primary" href={RELEASES}>{strings.text('launcher.installAction')}</a>
+            <a class="button secondary" href={OBTAINIUM}>{strings.text('launcher.obtainium')}</a>
           </div>
+          {
+            counted && (
+              <ul class="counts">
+                {counted.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+            )
+          }
         </div>
-      </div>
-    </section>
-
-    <section id="install" class="install" aria-labelledby="install-title">
-      <div class="wrap">
-        <h2 id="install-title">{strings.text('launcher.installTitle')}</h2>
-        <div class="install-grid">
-          <img class="install-icon" src={file('icon.svg')} alt="" width="96" height="96" />
-          <div class="install-copy">
-            <p class="lead">{strings.text('launcher.installBody')}</p>
-            <pre dir="ltr"><code>{strings.text('launcher.installCommand')}</code></pre>
-            <a class="button primary" href={`${LAUNCHER}#install`}>
-              {strings.text('launcher.installAction')}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="wallpapers" class="wallpapers" aria-labelledby="wallpapers-title">
-      <div class="wrap">
-        <div class="gallery-head">
-          <div>
-            <h2 id="wallpapers-title">{strings.text('launcher.wallpapersTitle')}</h2>
-            <p class="lead">{strings.text('launcher.wallpapersBody')}</p>
-            <p class="fact">{strings.count(wallpapers.length)} · CC0 · 1440 × 3200</p>
-          </div>
-          <a class="button secondary" href={pageLink(locale)}>{strings.text('launcher.secondary')}</a>
-        </div>
-        <a
-          class="gallery-frame state"
-          href={pageLink(locale)}
-          aria-label={strings.text('launcher.secondary')}
-        >
-          <Image
-            src={galleryImage}
-            alt={strings.text('launcher.wallpapersAlt')}
-            widths={[480, 960, 1580]}
-            sizes="(min-width: 1248px) 1200px, calc(100vw - 48px)"
-            format="webp"
-            loading="lazy"
-          />
-        </a>
       </div>
     </section>
   </main>
 </Page>
 
+<script>
+  const canvas = document.querySelector('canvas[data-stage]');
+  if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'WebGL2RenderingContext' in window) {
+    document.documentElement.dataset['stage'] = 'live';
+    import('../../scripts/landing/stage').catch(() => delete document.documentElement.dataset['stage']);
+  }
+</script>
+
 <style>
+  :global(body) {
+    transition:
+      background-color var(--spring-default-effects-duration) var(--spring-default-effects),
+      color var(--spring-default-effects-duration) var(--spring-default-effects);
+    overflow-x: clip;
+  }
+
+  :global(footer) {
+    position: relative;
+    z-index: 1;
+    background: var(--md-surface);
+  }
+
   .brand {
     display: flex;
     align-items: center;
@@ -173,19 +202,75 @@ const title = strings.text('launcher.title');
     border-radius: 8px;
   }
 
-  section {
-    padding-block: 64px;
+  canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    inline-size: 100%;
+    block-size: 100lvh;
+    display: none;
+    pointer-events: none;
+  }
+
+  :global([data-stage]) canvas {
+    display: block;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .scene {
+    display: grid;
+    align-items: center;
+    min-block-size: 100svh;
+    padding-block: 48px;
   }
 
   .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    inline-size: 100%;
     max-inline-size: calc(1200px + 2 * var(--margin));
     margin-inline: auto;
     padding-inline: var(--margin);
   }
 
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+    max-inline-size: 34rem;
+  }
+
+  .flip .copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .flip .still {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .still {
+    justify-self: center;
+    inline-size: min(100%, 300px);
+    block-size: auto;
+    border: 8px solid #0b0b0d;
+    border-radius: 40px;
+  }
+
+  :global([data-stage]) .still {
+    display: none;
+  }
+
   h1,
-  h2,
-  h3 {
+  h2 {
+    margin: 0;
     text-wrap: balance;
   }
 
@@ -200,13 +285,12 @@ const title = strings.text('launcher.title');
     letter-spacing: -0.025em;
   }
 
-  h3 {
-    margin-block-end: 12px;
-    font: var(--headline-large);
+  .lead,
+  .fact {
+    margin: 0;
   }
 
   .lead {
-    max-inline-size: 38rem;
     font: var(--body-landing);
   }
 
@@ -215,25 +299,30 @@ const title = strings.text('launcher.title');
     font: var(--label-large);
   }
 
-  .hero {
-    display: grid;
-    align-items: center;
-    min-block-size: calc(100svh - var(--bar));
-    padding-block: 48px 64px;
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: var(--title-medium);
+    font-variant-numeric: tabular-nums;
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 48px;
-    inline-size: 100%;
+  .zero {
+    margin: 0;
+    color: var(--md-primary);
+    font: var(--display-stat);
+    letter-spacing: -0.05em;
   }
 
-  .hero-copy {
-    display: grid;
-    justify-items: start;
-    gap: 24px;
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .actions {
@@ -252,9 +341,7 @@ const title = strings.text('launcher.title');
     font: var(--title-medium);
     text-align: center;
     text-decoration: none;
-    transition:
-      transform var(--spring-standard-fast-spatial-duration) var(--spring-standard-fast-spatial),
-      background-color var(--spring-default-effects-duration) var(--spring-default-effects);
+    transition: transform var(--spring-standard-fast-spatial-duration) var(--spring-standard-fast-spatial);
   }
 
   .primary {
@@ -275,229 +362,146 @@ const title = strings.text('launcher.title');
     transform: translateY(1px) scale(0.985);
   }
 
-  .hero-media,
-  .screen-frame {
-    inline-size: min(100%, 320px);
-    overflow: hidden;
-    border: 1px solid var(--md-outline-variant);
-    border-radius: 28px;
-    background: var(--md-surface-container-high);
-  }
-
-  .hero-media {
-    justify-self: end;
-  }
-
-  .hero-media :global(img),
-  .screen-frame :global(img) {
-    inline-size: 100%;
-    block-size: auto;
-  }
-
-  [data-enter] .hero-copy {
-    animation: hero-copy 700ms var(--spring-standard-default-spatial) both;
-  }
-
-  [data-enter] .hero-media {
-    animation: hero-media 900ms var(--spring-standard-default-spatial) both;
-  }
-
-  .features .wrap {
-    display: grid;
-    gap: 48px;
-  }
-
-  .feature-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 48px;
-    min-block-size: 70svh;
-  }
-
-  .feature-row .screen-frame {
-    justify-self: end;
-  }
-
-  .privacy {
-    background: var(--md-surface-container-high);
-  }
-
-  .privacy .wrap {
-    display: grid;
-    gap: 48px;
-  }
-
-  .privacy-grid {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 48px;
-    min-block-size: 48svh;
-  }
-
-  .zero {
-    color: var(--md-primary);
-    font: var(--display-stat);
-    letter-spacing: -0.05em;
-  }
-
-  .privacy-label {
-    margin-block-end: 16px;
-    font: var(--headline-large);
-  }
-
-  .install .wrap {
-    display: grid;
-    gap: 48px;
-  }
-
-  .install-grid {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 32px;
-    min-block-size: 42svh;
-  }
-
-  .install-icon {
-    border-radius: 24px;
-  }
-
-  .install-copy {
-    display: grid;
-    justify-items: start;
-    gap: 24px;
-    max-inline-size: 46rem;
-  }
-
-  pre {
-    max-inline-size: 100%;
+  fieldset {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
     margin: 0;
-    padding: 16px 20px;
-    border-radius: 16px;
-    background: var(--md-surface-container-high);
-    color: var(--md-on-surface);
-    font: var(--body-code);
-    overflow: auto;
+    padding: 0;
+    border: 0;
   }
 
-  .gallery-head {
+  :global([data-stage]) fieldset {
     display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 32px;
-    margin-block-end: 32px;
   }
 
-  .gallery-head > div {
-    display: grid;
+  legend {
+    margin-block-end: 8px;
+    padding: 0;
+    font: var(--label-large);
+  }
+
+  .looks label,
+  .picks label {
+    position: relative;
+    display: block;
+    inline-size: var(--target);
+    block-size: var(--target);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform var(--spring-standard-fast-spatial-duration) var(--spring-standard-fast-spatial);
+  }
+
+  .looks input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .looks :global(img),
+  .picks :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .looks label:hover,
+  .picks label:hover {
+    transform: scale(1.08);
+  }
+
+  .looks input:checked + :global(img) {
+    outline: 3px solid var(--md-primary);
+    outline-offset: 3px;
+  }
+
+  .looks input:focus-visible + :global(img) {
+    outline: 3px solid var(--md-on-surface);
+    outline-offset: 3px;
+  }
+
+  .name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .picks {
+    display: none;
     gap: 16px;
   }
 
-  .gallery-head .button {
-    flex: none;
+  :global([data-stage]) .picks {
+    display: flex;
   }
 
-  .gallery-frame {
-    display: block;
-    overflow: hidden;
-    border-radius: 28px;
-    background: var(--md-surface-container-high);
-    transition: transform var(--spring-standard-fast-spatial-duration)
-      var(--spring-standard-fast-spatial);
+  .gallery {
+    align-items: start;
   }
 
-  .gallery-frame :global(img) {
-    inline-size: 100%;
-    block-size: auto;
-    transition: transform 600ms var(--spring-standard-default-spatial);
+  .gallery .wrap {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .gallery-frame:hover {
-    transform: translateY(-2px);
+  .gallery .copy {
+    justify-self: center;
+    justify-items: center;
+    text-align: center;
   }
 
-  .gallery-frame:hover :global(img) {
-    transform: scale(1.02);
-  }
-
-  @keyframes hero-copy {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-  }
-
-  @keyframes hero-media {
-    from {
-      transform: scale(0.98);
-    }
-  }
-
-  @media (max-width: 799px) {
-    .hero-grid,
-    .feature-row {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 859px) {
+    .scene {
+      align-items: end;
+      padding-block: 24px 12px;
     }
 
-    .hero-media,
-    .feature-row .screen-frame {
-      justify-self: center;
-    }
-
-    .feature-row {
-      min-block-size: 0;
-    }
-
-    .gallery-head {
-      align-items: start;
-      flex-direction: column;
-    }
-  }
-
-  @media (max-width: 520px) {
-    section {
-      padding-block: 48px;
-    }
-
-    .hero {
-      padding-block: 32px 48px;
-    }
-
-    .hero-grid,
-    .features .wrap,
-    .privacy .wrap,
-    .install .wrap {
-      gap: 32px;
-    }
-
-    .actions,
-    .button {
-      inline-size: 100%;
-    }
-
-    .privacy-grid,
-    .install-grid {
+    .wrap {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
 
-    .zero {
-      font: var(--display-stat-small);
+    .copy,
+    .flip .copy {
+      grid-column: 1;
+      grid-row: 2;
+      gap: 16px;
+    }
+
+    .still,
+    .flip .still {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .gallery {
+      align-items: end;
+    }
+
+    :global([data-stage]) .copy {
+      inline-size: 100%;
+      max-inline-size: none;
+      padding: 24px 20px;
+      border-radius: 28px;
+      background: var(--md-surface-container-low);
+      box-shadow: 0 8px 32px rgb(0 0 0 / 14%);
+    }
+
+    :global([data-stage]) .wrap {
+      padding-inline: 12px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-enter] .hero-copy,
-    [data-enter] .hero-media {
-      animation: none;
-    }
-
     .button:hover,
     .button:active,
-    .gallery-frame:hover,
-    .gallery-frame:hover :global(img) {
+    .looks label:hover,
+    .picks label:hover {
       transform: none;
     }
   }

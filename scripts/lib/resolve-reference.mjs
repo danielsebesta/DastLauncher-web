@@ -1,6 +1,7 @@
 import { BASE, ORIGIN } from './site.mjs';
 
 const LINK_HOST = 'github.com';
+const OBTAINIUM_HOST = 'apps.obtainium.imranr.dev';
 
 export function problemWithReference({ kind, address }, from, files, sources) {
   if (address === '' && kind !== 'link') return 'An address is empty.';
@@ -25,7 +26,7 @@ export function problemWithReference({ kind, address }, from, files, sources) {
 
 function problemWithForeignAddress(kind, address, url, sources) {
   if (kind !== 'link') return `"${address}" loads from another origin.`;
-  const isAllowedLink = sources.has(address) || (url.protocol === 'https:' && url.hostname === LINK_HOST);
+  const isAllowedLink = sources.has(address) || (url.protocol === 'https:' && [LINK_HOST, OBTAINIUM_HOST].includes(url.hostname));
   return isAllowedLink
     ? null
     : `The link "${address}" leads neither to ${LINK_HOST} nor to the source of a wallpaper.`;

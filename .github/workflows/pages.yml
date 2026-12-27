@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions: {}
 
@@ -42,6 +44,8 @@ jobs:
 
       - name: Check, build and test
         run: npm test
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Upload the built site
         if: github.event_name != 'pull_request'

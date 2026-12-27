@@ -5,6 +5,8 @@ export type Section = 'launcher' | 'wallpapers';
 
 export const REPOSITORY = 'https://github.com/danielsebesta/DastLauncher-wallpapers';
 export const LAUNCHER = 'https://github.com/danielsebesta/DastLauncher';
+export const RELEASES = `${LAUNCHER}/releases/latest`;
+export const OBTAINIUM = `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/${LAUNCHER}`;
 
 export const file = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 export const pageLink = (locale: Locale, slug = '', section: Section = 'wallpapers') => {
