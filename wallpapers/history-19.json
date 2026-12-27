@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile VII",
+    "ar": "نسيج VII",
+    "cs": "Látka VII",
+    "de": "Stoff VII",
+    "es": "Tejido VII",
+    "fr": "Tissu VII",
+    "he": "אריג VII",
+    "hu": "Textil VII",
+    "it": "Tessuto VII",
+    "nl": "Textiel VII",
+    "pl": "Tkanina VII",
+    "pt-BR": "Tecido VII",
+    "sk": "Látka VII",
+    "tr": "Kumaş VII",
+    "uk": "Тканина VII"
+  },
+  "collection": "historic",
+  "color": "red",
+  "seed": "#a63132",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown, Fragment of printed cotton, late 18th century. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/237873",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

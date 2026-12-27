@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile VIII",
+    "ar": "نسيج VIII",
+    "cs": "Látka VIII",
+    "de": "Stoff VIII",
+    "es": "Tejido VIII",
+    "fr": "Tissu VIII",
+    "he": "אריג VIII",
+    "hu": "Textil VIII",
+    "it": "Tessuto VIII",
+    "nl": "Textiel VIII",
+    "pl": "Tkanina VIII",
+    "pt-BR": "Tecido VIII",
+    "sk": "Látka VIII",
+    "tr": "Kumaş VIII",
+    "uk": "Тканина VIII"
+  },
+  "collection": "historic",
+  "color": "white",
+  "seed": "#bdb9a0",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown, Sarong, mid-1800s. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1917.26",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

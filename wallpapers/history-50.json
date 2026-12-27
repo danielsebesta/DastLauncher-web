@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Katagami VII",
+    "ar": "Katagami VII",
+    "cs": "Katagami VII",
+    "de": "Katagami VII",
+    "es": "Katagami VII",
+    "fr": "Katagami VII",
+    "he": "Katagami VII",
+    "hu": "Katagami VII",
+    "it": "Katagami VII",
+    "nl": "Katagami VII",
+    "pl": "Katagami VII",
+    "pt-BR": "Katagami VII",
+    "sk": "Katagami VII",
+    "tr": "Katagami VII",
+    "uk": "Katagami VII"
+  },
+  "collection": "historic",
+  "color": "yellow",
+  "seed": "#856814",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Stencil, 19th century. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/70700",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

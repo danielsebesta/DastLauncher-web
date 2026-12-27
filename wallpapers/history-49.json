@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Katagami VI",
+    "ar": "Katagami VI",
+    "cs": "Katagami VI",
+    "de": "Katagami VI",
+    "es": "Katagami VI",
+    "fr": "Katagami VI",
+    "he": "Katagami VI",
+    "hu": "Katagami VI",
+    "it": "Katagami VI",
+    "nl": "Katagami VI",
+    "pl": "Katagami VI",
+    "pt-BR": "Katagami VI",
+    "sk": "Katagami VI",
+    "tr": "Katagami VI",
+    "uk": "Katagami VI"
+  },
+  "collection": "historic",
+  "color": "green",
+  "seed": "#4b5822",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Stencil, 19th century. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/69403",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

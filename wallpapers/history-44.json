@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Katagami I",
+    "ar": "Katagami I",
+    "cs": "Katagami I",
+    "de": "Katagami I",
+    "es": "Katagami I",
+    "fr": "Katagami I",
+    "he": "Katagami I",
+    "hu": "Katagami I",
+    "it": "Katagami I",
+    "nl": "Katagami I",
+    "pl": "Katagami I",
+    "pt-BR": "Katagami I",
+    "sk": "Katagami I",
+    "tr": "Katagami I",
+    "uk": "Katagami I"
+  },
+  "collection": "historic",
+  "color": "blue",
+  "seed": "#395991",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Stencil, early 19th century. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/69111",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

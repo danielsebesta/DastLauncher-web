@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris I",
+    "ar": "William Morris I",
+    "cs": "William Morris I",
+    "de": "William Morris I",
+    "es": "William Morris I",
+    "fr": "William Morris I",
+    "he": "William Morris I",
+    "hu": "William Morris I",
+    "it": "William Morris I",
+    "nl": "William Morris I",
+    "pl": "William Morris I",
+    "pt-BR": "William Morris I",
+    "sk": "William Morris I",
+    "tr": "William Morris I",
+    "uk": "William Morris I"
+  },
+  "collection": "historic",
+  "color": "blue",
+  "seed": "#1e313c",
+  "tone": "dark",
+  "source": {
+    "text": "William Morris (British, 1834–1896), Snakeshead, Early 20th century. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1937.695",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

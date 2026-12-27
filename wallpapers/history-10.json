@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile III",
+    "ar": "نسيج III",
+    "cs": "Látka III",
+    "de": "Stoff III",
+    "es": "Tejido III",
+    "fr": "Tissu III",
+    "he": "אריג III",
+    "hu": "Textil III",
+    "it": "Tessuto III",
+    "nl": "Textiel III",
+    "pl": "Tkanina III",
+    "pt-BR": "Tecido III",
+    "sk": "Látka III",
+    "tr": "Kumaş III",
+    "uk": "Тканина III"
+  },
+  "collection": "historic",
+  "color": "white",
+  "seed": "#b4ac9a",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown, Wall Hanging, 1850–1899. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1940.602",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

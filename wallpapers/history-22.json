@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris V",
+    "ar": "William Morris V",
+    "cs": "William Morris V",
+    "de": "William Morris V",
+    "es": "William Morris V",
+    "fr": "William Morris V",
+    "he": "William Morris V",
+    "hu": "William Morris V",
+    "it": "William Morris V",
+    "nl": "William Morris V",
+    "pl": "William Morris V",
+    "pt-BR": "William Morris V",
+    "sk": "William Morris V",
+    "tr": "William Morris V",
+    "uk": "William Morris V"
+  },
+  "collection": "historic",
+  "color": "orange",
+  "seed": "#bb7a4a",
+  "tone": "light",
+  "source": {
+    "text": "William Morris, Wild Tulip, 1884. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/375808",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

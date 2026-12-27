@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile II",
+    "ar": "نسيج II",
+    "cs": "Látka II",
+    "de": "Stoff II",
+    "es": "Tejido II",
+    "fr": "Tissu II",
+    "he": "אריג II",
+    "hu": "Textil II",
+    "it": "Tessuto II",
+    "nl": "Textiel II",
+    "pl": "Tkanina II",
+    "pt-BR": "Tecido II",
+    "sk": "Látka II",
+    "tr": "Kumaş II",
+    "uk": "Тканина II"
+  },
+  "collection": "historic",
+  "color": "orange",
+  "seed": "#4a321a",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown, Fragment, 1200s–1300s. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1929.845",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

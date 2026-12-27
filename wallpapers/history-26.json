@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris IX",
+    "ar": "William Morris IX",
+    "cs": "William Morris IX",
+    "de": "William Morris IX",
+    "es": "William Morris IX",
+    "fr": "William Morris IX",
+    "he": "William Morris IX",
+    "hu": "William Morris IX",
+    "it": "William Morris IX",
+    "nl": "William Morris IX",
+    "pl": "William Morris IX",
+    "pt-BR": "William Morris IX",
+    "sk": "William Morris IX",
+    "tr": "William Morris IX",
+    "uk": "William Morris IX"
+  },
+  "collection": "historic",
+  "color": "green",
+  "seed": "#acba87",
+  "tone": "light",
+  "source": {
+    "text": "William Morris, Willow Bough, 1887. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/384022",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

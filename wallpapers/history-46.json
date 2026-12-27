@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Katagami III",
+    "ar": "Katagami III",
+    "cs": "Katagami III",
+    "de": "Katagami III",
+    "es": "Katagami III",
+    "fr": "Katagami III",
+    "he": "Katagami III",
+    "hu": "Katagami III",
+    "it": "Katagami III",
+    "nl": "Katagami III",
+    "pl": "Katagami III",
+    "pt-BR": "Katagami III",
+    "sk": "Katagami III",
+    "tr": "Katagami III",
+    "uk": "Katagami III"
+  },
+  "collection": "historic",
+  "color": "green",
+  "seed": "#476d29",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Stencil, 19th century. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/69312",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

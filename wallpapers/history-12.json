@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile IV",
+    "ar": "نسيج IV",
+    "cs": "Látka IV",
+    "de": "Stoff IV",
+    "es": "Tejido IV",
+    "fr": "Tissu IV",
+    "he": "אריג IV",
+    "hu": "Textil IV",
+    "it": "Tessuto IV",
+    "nl": "Textiel IV",
+    "pl": "Tkanina IV",
+    "pt-BR": "Tecido IV",
+    "sk": "Látka IV",
+    "tr": "Kumaş IV",
+    "uk": "Тканина IV"
+  },
+  "collection": "historic",
+  "color": "pink",
+  "seed": "#950d2b",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown, Wall Hanging (pardah), 1800–1850. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/2006.150",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

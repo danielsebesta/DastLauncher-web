@@ -1,5 +1,8 @@
 export const COLLECTIONS = [
   'macro',
+  'historic',
+  'shapes',
+  'minimal',
   'space',
   'koson',
   'waves',

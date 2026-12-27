@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile VI",
+    "ar": "نسيج VI",
+    "cs": "Látka VI",
+    "de": "Stoff VI",
+    "es": "Tejido VI",
+    "fr": "Tissu VI",
+    "he": "אריג VI",
+    "hu": "Textil VI",
+    "it": "Tessuto VI",
+    "nl": "Textiel VI",
+    "pl": "Tkanina VI",
+    "pt-BR": "Tecido VI",
+    "sk": "Látka VI",
+    "tr": "Kumaş VI",
+    "uk": "Тканина VI"
+  },
+  "collection": "historic",
+  "color": "pink",
+  "seed": "#823546",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Wall hanging (pardah), 1850–75. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/2006.152",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

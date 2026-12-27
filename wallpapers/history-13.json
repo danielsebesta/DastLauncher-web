@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile V",
+    "ar": "نسيج V",
+    "cs": "Látka V",
+    "de": "Stoff V",
+    "es": "Tejido V",
+    "fr": "Tissu V",
+    "he": "אריג V",
+    "hu": "Textil V",
+    "it": "Tessuto V",
+    "nl": "Textiel V",
+    "pl": "Tkanina V",
+    "pt-BR": "Tecido V",
+    "sk": "Látka V",
+    "tr": "Kumaş V",
+    "uk": "Тканина V"
+  },
+  "collection": "historic",
+  "color": "pink",
+  "seed": "#722d3e",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown, Wall hanging (pardah), 1800–1850. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/2006.151",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

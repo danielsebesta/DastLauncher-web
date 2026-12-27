@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Wallpaper design I",
+    "ar": "تصميم ورق جدران I",
+    "cs": "Návrh tapety I",
+    "de": "Tapetenentwurf I",
+    "es": "Diseño de papel pintado I",
+    "fr": "Projet de papier peint I",
+    "he": "עיצוב טפט I",
+    "hu": "Tapétaterv I",
+    "it": "Disegno per carta da parati I",
+    "nl": "Behangontwerp I",
+    "pl": "Projekt tapety I",
+    "pt-BR": "Desenho de papel de parede I",
+    "sk": "Návrh tapety I",
+    "tr": "Duvar kâğıdı deseni I",
+    "uk": "Ескіз шпалер I"
+  },
+  "collection": "historic",
+  "color": "red",
+  "seed": "#9a4745",
+  "tone": "dark",
+  "source": {
+    "text": "Jules-Edmond-Charles Lachaise, Design for wallpaper featuring flowers and latticework, 1830–97. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/384889",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

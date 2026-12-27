@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris II",
+    "ar": "William Morris II",
+    "cs": "William Morris II",
+    "de": "William Morris II",
+    "es": "William Morris II",
+    "fr": "William Morris II",
+    "he": "William Morris II",
+    "hu": "William Morris II",
+    "it": "William Morris II",
+    "nl": "William Morris II",
+    "pl": "William Morris II",
+    "pt-BR": "William Morris II",
+    "sk": "William Morris II",
+    "tr": "William Morris II",
+    "uk": "William Morris II"
+  },
+  "collection": "historic",
+  "color": "blue",
+  "seed": "#3d596d",
+  "tone": "dark",
+  "source": {
+    "text": "William Morris (British, 1834–1896), Strawberry Thief, c 1936. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1937.696",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

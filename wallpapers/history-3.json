@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile I",
+    "ar": "نسيج I",
+    "cs": "Látka I",
+    "de": "Stoff I",
+    "es": "Tejido I",
+    "fr": "Tissu I",
+    "he": "אריג I",
+    "hu": "Textil I",
+    "it": "Tessuto I",
+    "nl": "Textiel I",
+    "pl": "Tkanina I",
+    "pt-BR": "Tecido I",
+    "sk": "Látka I",
+    "tr": "Kumaş I",
+    "uk": "Тканина I"
+  },
+  "collection": "historic",
+  "color": "yellow",
+  "seed": "#ab987e",
+  "tone": "dark",
+  "source": {
+    "text": "Unknown, Glazed Chintz Fragment, c. 1830. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1928.210",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

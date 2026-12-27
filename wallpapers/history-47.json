@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Katagami IV",
+    "ar": "Katagami IV",
+    "cs": "Katagami IV",
+    "de": "Katagami IV",
+    "es": "Katagami IV",
+    "fr": "Katagami IV",
+    "he": "Katagami IV",
+    "hu": "Katagami IV",
+    "it": "Katagami IV",
+    "nl": "Katagami IV",
+    "pl": "Katagami IV",
+    "pt-BR": "Katagami IV",
+    "sk": "Katagami IV",
+    "tr": "Katagami IV",
+    "uk": "Katagami IV"
+  },
+  "collection": "historic",
+  "color": "pink",
+  "seed": "#9e3d59",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Stencil, 19th century. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/69336",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

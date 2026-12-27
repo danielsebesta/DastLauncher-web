@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris IV",
+    "ar": "William Morris IV",
+    "cs": "William Morris IV",
+    "de": "William Morris IV",
+    "es": "William Morris IV",
+    "fr": "William Morris IV",
+    "he": "William Morris IV",
+    "hu": "William Morris IV",
+    "it": "William Morris IV",
+    "nl": "William Morris IV",
+    "pl": "William Morris IV",
+    "pt-BR": "William Morris IV",
+    "sk": "William Morris IV",
+    "tr": "William Morris IV",
+    "uk": "William Morris IV"
+  },
+  "collection": "historic",
+  "color": "blue",
+  "seed": "#8a94aa",
+  "tone": "light",
+  "source": {
+    "text": "William Morris, Fruit (or Pomegranate), ca. 1866. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/365338",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

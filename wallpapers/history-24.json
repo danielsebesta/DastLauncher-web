@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris VII",
+    "ar": "William Morris VII",
+    "cs": "William Morris VII",
+    "de": "William Morris VII",
+    "es": "William Morris VII",
+    "fr": "William Morris VII",
+    "he": "William Morris VII",
+    "hu": "William Morris VII",
+    "it": "William Morris VII",
+    "nl": "William Morris VII",
+    "pl": "William Morris VII",
+    "pt-BR": "William Morris VII",
+    "sk": "William Morris VII",
+    "tr": "William Morris VII",
+    "uk": "William Morris VII"
+  },
+  "collection": "historic",
+  "color": "yellow",
+  "seed": "#aba585",
+  "tone": "light",
+  "source": {
+    "text": "William Morris, Daisy, 1864. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/384017",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

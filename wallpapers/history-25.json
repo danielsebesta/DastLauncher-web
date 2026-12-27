@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris VIII",
+    "ar": "William Morris VIII",
+    "cs": "William Morris VIII",
+    "de": "William Morris VIII",
+    "es": "William Morris VIII",
+    "fr": "William Morris VIII",
+    "he": "William Morris VIII",
+    "hu": "William Morris VIII",
+    "it": "William Morris VIII",
+    "nl": "William Morris VIII",
+    "pl": "William Morris VIII",
+    "pt-BR": "William Morris VIII",
+    "sk": "William Morris VIII",
+    "tr": "William Morris VIII",
+    "uk": "William Morris VIII"
+  },
+  "collection": "historic",
+  "color": "blue",
+  "seed": "#2b7a9c",
+  "tone": "light",
+  "source": {
+    "text": "William Morris, Marigold, 1875. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/384018",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

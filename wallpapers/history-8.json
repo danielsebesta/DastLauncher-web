@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris III",
+    "ar": "William Morris III",
+    "cs": "William Morris III",
+    "de": "William Morris III",
+    "es": "William Morris III",
+    "fr": "William Morris III",
+    "he": "William Morris III",
+    "hu": "William Morris III",
+    "it": "William Morris III",
+    "nl": "William Morris III",
+    "pl": "William Morris III",
+    "pt-BR": "William Morris III",
+    "sk": "William Morris III",
+    "tr": "William Morris III",
+    "uk": "William Morris III"
+  },
+  "collection": "historic",
+  "color": "yellow",
+  "seed": "#a87d34",
+  "tone": "dark",
+  "source": {
+    "text": "William Morris (British, 1834–1896), Kennet, c 1920. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1937.698",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

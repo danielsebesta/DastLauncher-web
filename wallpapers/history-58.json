@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Wallpaper design II",
+    "ar": "تصميم ورق جدران II",
+    "cs": "Návrh tapety II",
+    "de": "Tapetenentwurf II",
+    "es": "Diseño de papel pintado II",
+    "fr": "Projet de papier peint II",
+    "he": "עיצוב טפט II",
+    "hu": "Tapétaterv II",
+    "it": "Disegno per carta da parati II",
+    "nl": "Behangontwerp II",
+    "pl": "Projekt tapety II",
+    "pt-BR": "Desenho de papel de parede II",
+    "sk": "Návrh tapety II",
+    "tr": "Duvar kâğıdı deseni II",
+    "uk": "Ескіз шпалер II"
+  },
+  "collection": "historic",
+  "color": "red",
+  "seed": "#81473d",
+  "tone": "light",
+  "source": {
+    "text": "Jules-Edmond-Charles Lachaise, Design for wallpaper featuring rampant lions and crowns, 1830–97. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/384890",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Katagami V",
+    "ar": "Katagami V",
+    "cs": "Katagami V",
+    "de": "Katagami V",
+    "es": "Katagami V",
+    "fr": "Katagami V",
+    "he": "Katagami V",
+    "hu": "Katagami V",
+    "it": "Katagami V",
+    "nl": "Katagami V",
+    "pl": "Katagami V",
+    "pt-BR": "Katagami V",
+    "sk": "Katagami V",
+    "tr": "Katagami V",
+    "uk": "Katagami V"
+  },
+  "collection": "historic",
+  "color": "blue",
+  "seed": "#216a69",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Stencil, 19th century. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/69351",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

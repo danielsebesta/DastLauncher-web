@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Katagami II",
+    "ar": "Katagami II",
+    "cs": "Katagami II",
+    "de": "Katagami II",
+    "es": "Katagami II",
+    "fr": "Katagami II",
+    "he": "Katagami II",
+    "hu": "Katagami II",
+    "it": "Katagami II",
+    "nl": "Katagami II",
+    "pl": "Katagami II",
+    "pt-BR": "Katagami II",
+    "sk": "Katagami II",
+    "tr": "Katagami II",
+    "uk": "Katagami II"
+  },
+  "collection": "historic",
+  "color": "red",
+  "seed": "#a1674b",
+  "tone": "light",
+  "source": {
+    "text": "Unknown, Stencil, early 19th century. The Metropolitan Museum of Art; cropped and recoloured",
+    "url": "https://www.metmuseum.org/art/collection/search/69112",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

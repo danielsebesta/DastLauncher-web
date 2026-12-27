@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris VI",
+    "ar": "William Morris VI",
+    "cs": "William Morris VI",
+    "de": "William Morris VI",
+    "es": "William Morris VI",
+    "fr": "William Morris VI",
+    "he": "William Morris VI",
+    "hu": "William Morris VI",
+    "it": "William Morris VI",
+    "nl": "William Morris VI",
+    "pl": "William Morris VI",
+    "pt-BR": "William Morris VI",
+    "sk": "William Morris VI",
+    "tr": "William Morris VI",
+    "uk": "William Morris VI"
+  },
+  "collection": "historic",
+  "color": "green",
+  "seed": "#7d907c",
+  "tone": "light",
+  "source": {
+    "text": "William Morris, Jasmine, 1872. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/383485",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

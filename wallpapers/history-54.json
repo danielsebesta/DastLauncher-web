@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris XI",
+    "ar": "William Morris XI",
+    "cs": "William Morris XI",
+    "de": "William Morris XI",
+    "es": "William Morris XI",
+    "fr": "William Morris XI",
+    "he": "William Morris XI",
+    "hu": "William Morris XI",
+    "it": "William Morris XI",
+    "nl": "William Morris XI",
+    "pl": "William Morris XI",
+    "pt-BR": "William Morris XI",
+    "sk": "William Morris XI",
+    "tr": "William Morris XI",
+    "uk": "William Morris XI"
+  },
+  "collection": "historic",
+  "color": "yellow",
+  "seed": "#4b3b23",
+  "tone": "dark",
+  "source": {
+    "text": "William Morris, Honeysuckle, design registered 1876, printed 1876–77. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/222341",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

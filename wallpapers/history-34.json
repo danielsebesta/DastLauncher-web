@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "William Morris X",
+    "ar": "William Morris X",
+    "cs": "William Morris X",
+    "de": "William Morris X",
+    "es": "William Morris X",
+    "fr": "William Morris X",
+    "he": "William Morris X",
+    "hu": "William Morris X",
+    "it": "William Morris X",
+    "nl": "William Morris X",
+    "pl": "William Morris X",
+    "pt-BR": "William Morris X",
+    "sk": "William Morris X",
+    "tr": "William Morris X",
+    "uk": "William Morris X"
+  },
+  "collection": "historic",
+  "color": "red",
+  "seed": "#50271a",
+  "tone": "dark",
+  "source": {
+    "text": "William Morris (British, 1834–1896), Honeysuckle, Early 20th century. The Cleveland Museum of Art; cropped",
+    "url": "https://clevelandart.org/art/1937.697",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

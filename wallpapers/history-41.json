@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Textile IX",
+    "ar": "نسيج IX",
+    "cs": "Látka IX",
+    "de": "Stoff IX",
+    "es": "Tejido IX",
+    "fr": "Tissu IX",
+    "he": "אריג IX",
+    "hu": "Textil IX",
+    "it": "Tessuto IX",
+    "nl": "Textiel IX",
+    "pl": "Tkanina IX",
+    "pt-BR": "Tecido IX",
+    "sk": "Látka IX",
+    "tr": "Kumaş IX",
+    "uk": "Тканина IX"
+  },
+  "collection": "historic",
+  "color": "orange",
+  "seed": "#9b7756",
+  "tone": "light",
+  "source": {
+    "text": "Chimú artist(s), Hanging, 12th–15th century. The Metropolitan Museum of Art; cropped",
+    "url": "https://www.metmuseum.org/art/collection/search/314613",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}
