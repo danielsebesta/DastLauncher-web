@@ -1,0 +1,173 @@
+---
+import RootLanguage from '../RootLanguage.astro';
+import SiteBar from '../SiteBar.astro';
+import StructuredData from '../StructuredData.astro';
+import CollectionLinks from '../CollectionLinks.astro';
+import ColorFilter from '../ColorFilter.astro';
+import WallpaperGrid from '../WallpaperGrid.astro';
+import Page from '../../layouts/Page.astro';
+import { COLLECTIONS } from '../../lib/collections';
+import { COLORS } from '../../lib/colors';
+import { absolutePage, file } from '../../lib/links';
+import type { Locale } from '../../lib/locale';
+import { shapeCss } from '../../lib/shapes';
+import { stringsFor } from '../../lib/strings';
+import { wallpapers } from '../../lib/wallpapers';
+
+interface Props {
+  locale: Locale;
+  isRoot?: boolean;
+}
+
+const { locale, isRoot = false } = Astro.props;
+const strings = stringsFor(locale);
+const title = strings.text('site.title');
+const description = `${strings.text('site.description')} ${strings.count(wallpapers.length)} · CC0.`;
+const collections = COLLECTIONS.map((id) => ({
+  id,
+  members: wallpapers.filter((wallpaper) => wallpaper.collection === id),
+})).filter(({ members }) => members.length > 0);
+const hidden = COLORS.flatMap((color) => {
+  const filtered = `main:has(#color-${color}:checked)`;
+  const empty = collections.filter(({ members }) => members.every((wallpaper) => wallpaper.color !== color));
+  return [
+    `${filtered} .grid li:not([data-color=${color}])`,
+    ...empty.map(({ id }) => `${filtered} [data-collection=${id}]`),
+  ];
+});
+---
+
+<Page
+  locale={locale}
+  strings={strings}
+  title={title}
+  description={description}
+  image={{ src: file('wallpapers/og/gallery.jpg'), alt: title }}
+>
+  <style is:inline slot="head" set:html={`${hidden}{display:none}${shapeCss()}`}></style>
+  <StructuredData
+    slot="head"
+    data={{
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: absolutePage(locale),
+      inLanguage: locale.lang,
+      license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    }}
+  />
+  {isRoot && <RootLanguage slot="head" />}
+  <SiteBar slot="bar" locale={locale} strings={strings} section="wallpapers" />
+  <main id="top">
+    <header class="intro" data-enter>
+      <div>
+        <h1>{strings.text('gallery.heading')}</h1>
+        <p>{strings.count(wallpapers.length)} · CC0</p>
+      </div>
+      <span class="shape" data-shape="hero" aria-hidden="true"></span>
+    </header>
+    {
+      wallpapers.length > 0 ? (
+        <>
+          <ColorFilter strings={strings} wallpapers={wallpapers} />
+          <CollectionLinks strings={strings} collections={collections.map(({ id }) => id)} />
+          {collections.map(({ id, members }, index) => (
+            <section aria-labelledby={id} data-collection={id}>
+              <h2 id={id}>{strings.text(`collection.${id}`)}</h2>
+              <WallpaperGrid locale={locale} wallpapers={members} isFirst={index === 0} />
+            </section>
+          ))}
+        </>
+      ) : (
+        <p>{strings.count(0)}</p>
+      )
+    }
+  </main>
+</Page>
+
+<style>
+  main {
+    max-inline-size: calc(var(--page, 1200px) + 2 * var(--margin));
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 32px 24px;
+  }
+
+  h1 {
+    font: var(--display-hero);
+    letter-spacing: -0.035em;
+  }
+
+  .intro p {
+    display: inline-block;
+    margin-block-start: 12px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: var(--md-surface-container-high);
+    font: var(--title-medium);
+  }
+
+  .shape {
+    flex: none;
+    inline-size: clamp(72px, 14vw, 168px);
+    aspect-ratio: 1;
+    background: var(--md-primary-container);
+    animation: turn linear both;
+    animation-timeline: scroll();
+  }
+
+  h2 {
+    margin-block: 56px 20px;
+    scroll-margin-block-start: 68px;
+    font: var(--display-section);
+    letter-spacing: -0.025em;
+  }
+
+  [data-enter] > div {
+    animation: rise var(--spring-standard-default-spatial-duration) var(--spring-standard-default-spatial) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+
+  @keyframes turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @media (max-width: 599px) {
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    h2 {
+      margin-block: 40px 16px;
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (min-width: 600px) {
+    h2 {
+      scroll-margin-block-start: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shape,
+    [data-enter] > div {
+      animation: none;
+    }
+  }
+</style>

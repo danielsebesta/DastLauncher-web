@@ -31,3 +31,11 @@ addEventListener('change', (event) => {
   const count = event.target.dataset?.count;
   if (count) document.getElementById('count').textContent = count;
 });
+
+addEventListener('click', (event) => {
+  const choice = event.target.closest?.('#languages a');
+  if (!choice) return;
+  try {
+    localStorage.setItem('language', choice.dataset.path);
+  } catch {}
+});

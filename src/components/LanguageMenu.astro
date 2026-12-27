@@ -14,8 +14,9 @@ interface Props {
 const { current, slug, label, section = 'wallpapers' } = Astro.props;
 ---
 
-<button class="icon-button state" type="button" popovertarget="languages" aria-label={label}>
+<button class="icon-button state" type="button" popovertarget="languages" aria-label={`${label}: ${current.name}`}>
   <Icon name="language" />
+  <span aria-hidden="true">{current.path.split('-')[0]}</span>
 </button>
 <nav id="languages" popover aria-label={label}>
   <ul>
@@ -27,6 +28,7 @@ const { current, slug, label, section = 'wallpapers' } = Astro.props;
             href={pageLink(locale, slug, section)}
             lang={locale.lang}
             hreflang={locale.lang}
+            data-path={locale.path}
             aria-current={locale.path === current.path ? 'page' : undefined}
           >
             <bdi>{locale.name}</bdi>
@@ -40,7 +42,16 @@ const { current, slug, label, section = 'wallpapers' } = Astro.props;
 
 <style>
   button {
-    margin-inline: auto -12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    inline-size: auto;
+    min-inline-size: var(--target);
+    margin-inline: auto -8px;
+    padding-inline: 8px;
+    font: var(--label-large);
+    text-transform: uppercase;
   }
 
   nav {

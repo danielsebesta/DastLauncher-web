@@ -1,11 +1,6 @@
 ---
-import LanguageIndex from '../../components/LanguageIndex.astro';
+import GalleryPage from '../../components/pages/GalleryPage.astro';
+import { LOCALES } from '../../lib/locales.mjs';
 ---
 
-<LanguageIndex
-  section="wallpapers"
-  title="Wallpapers for DastLauncher"
-  description="Free CC0 wallpapers made for DastLauncher and any Android phone."
-  heading="DastLauncher Wallpapers"
-  image="wallpapers/og/gallery.jpg"
-/>
+<GalleryPage locale={LOCALES[0]!} isRoot />

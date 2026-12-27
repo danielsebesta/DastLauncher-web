@@ -1,0 +1,8 @@
+---
+import { LOCALES } from '../lib/locales.mjs';
+import chooseLanguage from '../scripts/language.js?raw';
+
+const paths = LOCALES.map((locale) => locale.path).join(' ');
+---
+
+<script is:inline data-locales={paths} set:html={chooseLanguage}></script>

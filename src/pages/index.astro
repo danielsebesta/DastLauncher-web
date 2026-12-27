@@ -1,11 +1,6 @@
 ---
-import LanguageIndex from '../components/LanguageIndex.astro';
+import LauncherPage from '../components/pages/LauncherPage.astro';
+import { LOCALES } from '../lib/locales.mjs';
 ---
 
-<LanguageIndex
-  section="launcher"
-  title="DastLauncher"
-  description="An Android launcher you drive with one thumb. Open source and completely offline."
-  heading="DastLauncher"
-  image="og/launcher.jpg"
-/>
+<LauncherPage locale={LOCALES[0]!} isRoot />

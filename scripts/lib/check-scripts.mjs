@@ -2,7 +2,7 @@ import { Script } from 'node:vm';
 
 const MAX_BYTES = 3000;
 const MAX_STAGE_BYTES = 700_000;
-const STAGE_FILE = /_astro[\\/](?:stage|index\.astro_astro_type_script)[^\\/]*\.js$/;
+const STAGE_FILE = /_astro[\\/](?:stage|LauncherPage\.astro_astro_type_script)[^\\/]*\.js$/;
 const XML_NAMESPACE = /^http:\/\/www\.w3\.org\//;
 const JAVASCRIPT_TYPE = /^$|^module$|javascript$/i;
 const FOREIGN_ADDRESS = /["'`]((?:(?:https?|wss?):)?\/\/[^"'`\s$]+)/gi;

@@ -20,8 +20,16 @@ export function expectedPages(slugs) {
     })),
   ]);
   return [
-    { file: HOME, section: 'launcher', slug: '', lang: 'en', dir: 'ltr', social: false },
-    { file: 'wallpapers/index.html', section: 'wallpapers', slug: '', lang: 'en', dir: 'ltr', social: false },
+    { file: HOME, section: 'launcher', slug: '', lang: 'en', dir: 'ltr', social: true, mirrors: 'en/index.html' },
+    {
+      file: 'wallpapers/index.html',
+      section: 'wallpapers',
+      slug: '',
+      lang: 'en',
+      dir: 'ltr',
+      social: true,
+      mirrors: 'wallpapers/en/index.html',
+    },
     { file: NOT_FOUND, section: 'launcher', slug: '', lang: 'en', dir: 'ltr', social: false },
     ...localized,
   ];
@@ -78,8 +86,8 @@ function checkImages({ images }, add) {
   }
 }
 
-function checkAddresses({ file, section, slug, canonicals, alternates }, pages, add) {
-  const own = addressOf(file);
+function checkAddresses({ file, mirrors, section, slug, canonicals, alternates }, pages, add) {
+  const own = addressOf(mirrors ?? file);
   if (canonicals.length !== 1 || canonicals[0] !== own) {
     add(`The canonical address is "${canonicals.join('", "')}" instead of "${own}".`);
   }
@@ -110,7 +118,7 @@ function alternateFile(path, section, slug) {
 
 function checkUnique(pages, field, report) {
   const seen = new Map();
-  for (const page of pages) {
+  for (const page of pages.filter(({ mirrors }) => !mirrors)) {
     const value = page[field];
     const key = `${page.lang} ${value}`;
     if (!value) report.add(page.file, `The page has no ${field}.`);
