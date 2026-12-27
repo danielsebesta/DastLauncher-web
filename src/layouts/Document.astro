@@ -17,6 +17,7 @@ interface Props {
 
 const { lang, dir = 'ltr', title, description, seed = DEFAULT_SEED } = Astro.props;
 const textFont = textFontUrl(lang);
+const EMBED_COLOR = '#8d9cc4';
 ---
 
 <!doctype html>
@@ -38,6 +39,7 @@ const textFont = textFontUrl(lang);
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <meta name="text-scale" content="scale" />
+    <meta name="theme-color" content={EMBED_COLOR} media="not all" />
     <meta
       name="theme-color"
       content={schemeFrom(seed, false).surface}
@@ -48,6 +50,7 @@ const textFont = textFontUrl(lang);
       content={schemeFrom(seed, true).surface}
       media="(prefers-color-scheme: dark)"
     />
+    <meta name="theme-color" content={EMBED_COLOR} media="not all" />
     <link rel="icon" href={file('icon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={file('apple-touch-icon.png')} />
     {textFont && <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />}

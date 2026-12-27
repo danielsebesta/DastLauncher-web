@@ -1,5 +1,9 @@
 const locales = document.currentScript.dataset.locales.split(' ');
 
+const veil = document.createElement('style');
+veil.textContent = 'body>*{visibility:hidden}';
+document.head.append(veil);
+
 const pathOf = (tag) => {
   const language = tag.toLowerCase().split('-')[0];
   return { iw: 'he', pt: 'pt-br' }[language] ?? language;

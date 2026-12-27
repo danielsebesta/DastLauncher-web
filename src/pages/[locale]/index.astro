@@ -81,9 +81,14 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
     }}
   />
+  <script is:inline slot="head">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'WebGL2RenderingContext' in window) {
+      document.documentElement.dataset.stage = 'live';
+    }
+  </script>
   <SiteBar slot="bar" locale={locale} strings={strings} section="launcher" />
   <main id="top" data-model={file('landing/phone.glb')} data-media={media}>
-    <section class="part hero" data-enter aria-labelledby="hero-title">
+    <section class="part hero" data-seen data-enter aria-labelledby="hero-title">
       <div class="wrap">
         <div class="copy">
           <h1 id="hero-title">{strings.text('launcher.heading')}</h1>
@@ -114,6 +119,9 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
               ))
             }
           </fieldset>
+          <script is:inline>
+            if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('look-blue-morpho').checked = true;
+          </script>
         </div>
         <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone="hero" data-screen="home.webp">
           <div class="shape" aria-hidden="true"></div>
@@ -214,11 +222,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
     );
     for (const part of document.querySelectorAll('.part')) observer.observe(part);
   }
-  if (matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.querySelector<HTMLInputElement>('#look-blue-morpho')!.checked = true;
-  }
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'WebGL2RenderingContext' in window) {
-    document.documentElement.dataset['stage'] = 'live';
+  if (document.documentElement.dataset['stage']) {
     import('../../scripts/landing/stage').catch(() => delete document.documentElement.dataset['stage']);
   }
 </script>
@@ -424,7 +428,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
     mask-image: linear-gradient(#000 82%, transparent);
   }
 
-  :global([data-stage]) .slot[data-drawn] img {
+  :global([data-stage]) .slot img {
     visibility: hidden;
   }
 

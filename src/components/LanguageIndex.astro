@@ -1,5 +1,7 @@
 ---
 import Alternates from './Alternates.astro';
+import OpenGraph from './OpenGraph.astro';
+import StructuredData from './StructuredData.astro';
 import Document from '../layouts/Document.astro';
 import { absoluteFile, file, pageLink, type Section } from '../lib/links';
 import { LOCALES } from '../lib/locales.mjs';
@@ -10,9 +12,10 @@ interface Props {
   title: string;
   description: string;
   heading: string;
+  image: string;
 }
 
-const { section, title, description, heading } = Astro.props;
+const { section, title, description, heading, image } = Astro.props;
 const names = LOCALES.map((locale) => locale.name).join(', ');
 const paths = LOCALES.map((locale) => locale.path).join(' ');
 const canonical = absoluteFile(
@@ -20,14 +23,26 @@ const canonical = absoluteFile(
 );
 ---
 
-<Document lang="en" title={title} description={`${description} ${names}.`}>
+<Document lang="en" title={title} description={description}>
   <Fragment slot="head">
     <Alternates canonical={canonical} section={section} />
+    <OpenGraph
+      locale={LOCALES[0]!}
+      siteName="DastLauncher"
+      title={title}
+      description={description}
+      url={canonical}
+      image={{ src: file(image), alt: heading }}
+    />
+    <StructuredData
+      data={{ '@type': 'WebSite', name: heading, description, url: canonical, inLanguage: LOCALES.map((locale) => locale.lang) }}
+    />
     <script is:inline data-locales={paths} set:html={chooseLanguage}></script>
   </Fragment>
   <main id="top">
     <img src={file('icon.svg')} alt="" width="48" height="48" />
     <h1>{heading}</h1>
+    <p>{description} {names}.</p>
     <ul class="rows">
       {
         LOCALES.map((locale) => (
