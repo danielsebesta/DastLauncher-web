@@ -4,6 +4,7 @@ import Badges from '../Badges.astro';
 import RootLanguage from '../RootLanguage.astro';
 import SiteBar from '../SiteBar.astro';
 import StructuredData from '../StructuredData.astro';
+import Verify from '../Verify.astro';
 import Page from '../../layouts/Page.astro';
 import { popularity } from '../../lib/github';
 import { shapeCss } from '../../lib/shapes';
@@ -25,17 +26,6 @@ const media = `${file('landing/media/')}`;
 const first = showcase[0]!;
 const counts = await popularity;
 const number = new Intl.NumberFormat(locale.lang);
-const WORTH_SHOWING = 100;
-const counted = counts
-  ? (
-      [
-        ['launcher.downloads', counts.downloads],
-        ['launcher.stars', counts.stars],
-      ] as const
-    )
-      .filter(([, value]) => value >= WORTH_SHOWING)
-      .map(([key, value]) => strings.text(key).replace('{n}', number.format(value)))
-  : [];
 const counting = (key: StringKey) => strings.text(key).replace('{n}', number.format(wallpapers.length));
 
 interface Scene {
@@ -95,17 +85,8 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
         <div class="copy">
           <h1 id="hero-title">{strings.text('launcher.heading')}</h1>
           <p class="lead">{strings.text('launcher.intro')}</p>
-          <Badges strings={strings} />
+          <Badges locale={locale} strings={strings} counts={counts} />
           <p class="fact">{strings.text('launcher.fact')}</p>
-          {
-            counted.length > 0 && (
-              <ul class="counts">
-                {counted.map((text) => (
-                  <li>{text}</li>
-                ))}
-              </ul>
-            )
-          }
           <fieldset>
             <legend>{strings.text('launcher.looksLabel')}</legend>
             {
@@ -192,7 +173,8 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
           <h2 id="install-title">{strings.text('launcher.installTitle')}</h2>
           <p class="lead">{strings.text('launcher.installBody')}</p>
           <p class="fact">{strings.text('launcher.more')}</p>
-          <Badges strings={strings} />
+          <Badges locale={locale} strings={strings} counts={counts} />
+          <Verify strings={strings} version={counts?.version} sha256={counts?.sha256} />
         </div>
         <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone="get" data-screen="home.webp">
           <div class="shape" aria-hidden="true"></div>
@@ -300,21 +282,6 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
   .fact {
     color: var(--md-on-surface-variant);
     font: var(--label-large);
-  }
-
-  .counts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font: var(--title-medium);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .counts li {
-    padding: 8px 16px;
-    border-radius: 20px;
-    background: var(--md-surface-container-high);
-    color: var(--md-on-surface);
   }
 
   .private .wrap {

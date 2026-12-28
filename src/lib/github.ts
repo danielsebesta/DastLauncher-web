@@ -3,7 +3,7 @@ const REPOSITORY_API = 'https://api.github.com/repos/danielsebesta/DastLauncher'
 interface Release {
   tag_name: string;
   prerelease: boolean;
-  assets: { name: string; download_count: number }[];
+  assets: { name: string; download_count: number; digest: string | null }[];
 }
 
 async function read<T>(path: string): Promise<T> {
@@ -33,8 +33,10 @@ async function load() {
   const downloads = published
     .flatMap((release) => release.assets)
     .reduce((total, asset) => total + (asset.name.endsWith('.apk') ? asset.download_count : 0), 0);
-  const version = published.find((release) => !release.prerelease)?.tag_name.replace(/^v/, '');
-  return { stars: repository.stargazers_count, downloads, version };
+  const latest = published.find((release) => !release.prerelease);
+  const version = latest?.tag_name.replace(/^v/, '');
+  const sha256 = latest?.assets.find((asset) => asset.name.endsWith('.apk'))?.digest?.replace(/^sha256:/, '');
+  return { stars: repository.stargazers_count, downloads, version, sha256 };
 }
 
 export const popularity = load().catch((error: Error) => {

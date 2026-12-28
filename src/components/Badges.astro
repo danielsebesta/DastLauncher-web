@@ -1,19 +1,30 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import github from '../assets/badges/github.png';
 import obtainium from '../assets/badges/obtainium.png';
-import { OBTAINIUM, RELEASES } from '../lib/links';
+import { LAUNCHER, OBTAINIUM, RELEASES } from '../lib/links';
+import type { Locale } from '../lib/locale';
 import type { Translator } from '../lib/strings';
 
 interface Props {
+  locale: Locale;
   strings: Translator;
+  counts?: { downloads: number; stars: number } | undefined;
 }
 
-const { strings } = Astro.props;
+const { locale, strings, counts } = Astro.props;
+const number = new Intl.NumberFormat(locale.lang);
 const badges = [
   { href: RELEASES, image: github, alt: strings.text('launcher.installAction') },
   { href: OBTAINIUM, image: obtainium, alt: strings.text('launcher.obtainium') },
 ];
+const totals = counts
+  ? ([
+      { href: RELEASES, icon: 'download', value: counts.downloads, label: 'launcher.downloads' },
+      { href: LAUNCHER, icon: 'star', value: counts.stars, label: 'launcher.stars' },
+    ] as const)
+  : [];
 ---
 
 <div class="badges">
@@ -24,12 +35,24 @@ const badges = [
       </a>
     ))
   }
+  {
+    totals.map(({ href, icon, value, label }) => {
+      const text = strings.text(label).replace('{n}', number.format(value));
+      return (
+        <a class="total state" href={href} aria-label={text} title={text}>
+          <Icon name={icon} />
+          {number.format(value)}
+        </a>
+      );
+    })
+  }
 </div>
 
 <style>
   .badges {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     margin: -10px;
   }
 
@@ -40,5 +63,20 @@ const badges = [
 
   img {
     display: block;
+  }
+
+  .total {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-block-size: var(--target);
+    min-inline-size: var(--target);
+    padding-inline: 10px;
+    border-radius: 24px;
+    color: var(--md-on-surface);
+    font: var(--title-medium);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
   }
 </style>

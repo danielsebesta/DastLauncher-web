@@ -1,0 +1,51 @@
+---
+import { CERTIFICATE, PACKAGE, VIRUSTOTAL } from '../lib/links';
+import type { Translator } from '../lib/strings';
+
+interface Props {
+  strings: Translator;
+  version?: string | undefined;
+  sha256?: string | undefined;
+}
+
+const { strings, version, sha256 } = Astro.props;
+const fingerprint = CERTIFICATE.toUpperCase().match(/../g)!.join(':');
+---
+
+<details>
+  <summary>{strings.text('launcher.verify')}</summary>
+  {
+    version && sha256 && (
+      <a href={`${VIRUSTOTAL}${sha256}`}>{strings.text('launcher.virustotal').replace('{v}', version)}</a>
+    )
+  }
+  <p>{strings.text('launcher.certificate')}</p>
+  <code dir="ltr">{PACKAGE}<br />{fingerprint}</code>
+</details>
+
+<style>
+  details {
+    color: var(--md-on-surface-variant);
+    font: var(--label-large);
+  }
+
+  summary {
+    min-block-size: var(--target);
+    align-content: center;
+    cursor: pointer;
+  }
+
+  a {
+    display: inline-block;
+    min-block-size: var(--target);
+    align-content: center;
+  }
+
+  code {
+    display: block;
+    margin-block-start: 4px;
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+</style>
