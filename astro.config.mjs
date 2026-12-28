@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { LOCALES } from './src/lib/locales.mjs';
 
 export default defineConfig({
-  site: 'https://dastlauncher.sebesta.dev',
+  site: 'https://dastlauncher.app',
   base: '/',
   trailingSlash: 'always',
   compressHTML: true,

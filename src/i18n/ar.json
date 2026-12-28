@@ -111,6 +111,7 @@
   "launcher.dayTitle": "المهم في الأعلى مباشرة",
   "launcher.dayBody": "الساعة والموعد التالي والمنبه والبطارية والطقس أو خطوات اليوم: ما تشغّله أنت بالضبط. وتحتها عناصر التحكم بالمشغّل وودجات يمكن تغيير حجمها بسهولة.",
   "launcher.obtainium": "إضافة إلى Obtainium",
+  "launcher.zapstore": "احصل عليه من Zapstore",
   "launcher.verify": "التحقق من ملف APK",
   "launcher.virustotal": "تقرير VirusTotal للإصدار {v}",
   "launcher.certificate": "بصمة SHA-256 لشهادة التوقيع، لتطبيق AppVerifier:",

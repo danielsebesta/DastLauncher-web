@@ -2,13 +2,13 @@
 
 The website and official wallpaper gallery for [DastLauncher](https://github.com/danielsebesta/DastLauncher), a list-first Android launcher.
 
-**[Open the launcher](https://dastlauncher.sebesta.dev/)** · **[Open the gallery](https://dastlauncher.sebesta.dev/wallpapers/)**
+**[Open the launcher](https://dastlauncher.app/)** · **[Open the gallery](https://dastlauncher.app/wallpapers/)**
 
 ![Sixteen wallpapers with flowers and plants on dark backgrounds](docs/wallpapers.webp)
 
 ## Use a wallpaper
 
-1. Open [the gallery](https://dastlauncher.sebesta.dev/wallpapers/) on your phone, choose a picture and tap **Download**.
+1. Open [the gallery](https://dastlauncher.app/wallpapers/) on your phone, choose a picture and tap **Download**.
 2. Touch and hold an empty spot on the DastLauncher home screen and choose **Wallpaper**.
 3. Pick the picture in the app that opens.
 
@@ -74,7 +74,7 @@ Names in other languages go into the same JSON file. A language without a name s
 
 ## Publishing
 
-Every push to `main` runs [the Pages workflow](.github/workflows/pages.yml): it tests the site, builds it and publishes it to GitHub Pages at `https://dastlauncher.sebesta.dev/`. Pull requests are only tested. The custom domain is stored in `public/CNAME`.
+Every push to `main` runs [the Pages workflow](.github/workflows/pages.yml): it tests the site, builds it and publishes it to GitHub Pages at `https://dastlauncher.app/`. Pull requests are only tested. The custom domain is stored in `public/CNAME`.
 
 A new copy of the repository needs **Settings > Pages > Source: GitHub Actions** and the custom domain setting. If its address differs, change it in `astro.config.mjs`, `scripts/lib/site.mjs` and `public/CNAME`, and the link to the repository in `src/lib/links.ts`.
 
@@ -97,4 +97,5 @@ The plants and the pictures with a small original were upscaled with [Upscayl](h
 | Code and other texts | [Apache-2.0](LICENSE) |
 | [GitHub badge](https://github.com/Kunzisoft/Github-badge) by @flocke | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Obtainium badge](https://github.com/ImranR98/Obtainium/tree/main/assets/graphics) | [GPL-3.0](https://github.com/ImranR98/Obtainium/blob/main/LICENSE.txt), from the Obtainium repository |
+| [Zapstore badge](https://zapstore.dev/assets) | Zapstore's official badge, padded to the size of the others |
 | [Allo](https://github.com/joshpuckett/allo), the font of the site | [OFL 1.1](LICENSES/OFL-1.1-Allo.txt) |

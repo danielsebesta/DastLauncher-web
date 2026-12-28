@@ -109,6 +109,7 @@
   "launcher.dayTitle": "Головне — одразу вгорі",
   "launcher.dayBody": "Годинник, наступна подія, будильник, батарея, погода чи сьогоднішні кроки: саме те, що ви ввімкнете. Нижче — керування плеєром і віджети, яким легко змінити розмір.",
   "launcher.obtainium": "Додати в Obtainium",
+  "launcher.zapstore": "Завантажити із Zapstore",
   "launcher.verify": "Перевірити APK",
   "launcher.virustotal": "Звіт VirusTotal для версії {v}",
   "launcher.certificate": "SHA-256 сертифіката підпису, наприклад для AppVerifier:",

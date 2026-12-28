@@ -108,6 +108,7 @@
   "launcher.dayTitle": "L’essentiel, tout en haut",
   "launcher.dayBody": "Horloge, prochain événement, réveil, batterie, météo ou les pas du jour : exactement ce que vous activez. En dessous, les commandes du lecteur et des widgets faciles à redimensionner.",
   "launcher.obtainium": "Ajouter à Obtainium",
+  "launcher.zapstore": "Disponible sur Zapstore",
   "launcher.verify": "Vérifier l’APK",
   "launcher.virustotal": "Rapport VirusTotal de la version {v}",
   "launcher.certificate": "SHA-256 du certificat de signature, pour AppVerifier :",

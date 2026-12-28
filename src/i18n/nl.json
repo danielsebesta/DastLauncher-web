@@ -107,6 +107,7 @@
   "launcher.dayTitle": "Wat telt, bovenaan",
   "launcher.dayBody": "Klok, volgende afspraak, wekker, batterij, weer of de stappen van vandaag: precies wat je aanzet. Daaronder bediening van de speler en widgets die je makkelijk van formaat verandert.",
   "launcher.obtainium": "Toevoegen aan Obtainium",
+  "launcher.zapstore": "Download via Zapstore",
   "launcher.verify": "De APK controleren",
   "launcher.virustotal": "VirusTotal-rapport van versie {v}",
   "launcher.certificate": "SHA-256 van het ondertekeningscertificaat, voor AppVerifier:",
