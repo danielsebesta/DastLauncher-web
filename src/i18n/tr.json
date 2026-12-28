@@ -107,6 +107,7 @@
   "launcher.dayTitle": "Önemli olan, en üstte",
   "launcher.dayBody": "Saat, sıradaki etkinlik, alarm, pil, hava durumu veya bugünün adımları: neyi açtıysanız o. Altında oynatıcı denetimleri ve kolayca boyutlandırabileceğiniz widgetlar.",
   "launcher.obtainium": "Obtainium’a ekle",
+  "launcher.zapstore": "Zapstore’dan indirin",
   "launcher.verify": "APK’yı doğrula",
   "launcher.virustotal": "{v} sürümünün VirusTotal raporu",
   "launcher.certificate": "AppVerifier için imzalama sertifikasının SHA-256 değeri:",

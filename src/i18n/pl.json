@@ -109,6 +109,7 @@
   "launcher.dayTitle": "To, co ważne, na samej górze",
   "launcher.dayBody": "Zegar, następne wydarzenie, budzik, bateria, pogoda albo dzisiejsze kroki: dokładnie to, co włączysz. Pod nimi sterowanie odtwarzaczem i widżety, którym łatwo zmienisz rozmiar.",
   "launcher.obtainium": "Dodaj do Obtainium",
+  "launcher.zapstore": "Pobierz z Zapstore",
   "launcher.verify": "Zweryfikuj APK",
   "launcher.virustotal": "Raport VirusTotal dla wersji {v}",
   "launcher.certificate": "SHA-256 certyfikatu podpisu, np. dla AppVerifier:",

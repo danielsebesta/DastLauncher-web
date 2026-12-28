@@ -108,6 +108,7 @@
   "launcher.dayTitle": "Lo importante, arriba del todo",
   "launcher.dayBody": "Reloj, próximo evento, alarma, batería, tiempo o los pasos de hoy: justo lo que actives. Debajo, los controles del reproductor y widgets que puedes redimensionar fácilmente.",
   "launcher.obtainium": "Añadir a Obtainium",
+  "launcher.zapstore": "Disponible en Zapstore",
   "launcher.verify": "Verificar el APK",
   "launcher.virustotal": "Informe de VirusTotal de la versión {v}",
   "launcher.certificate": "SHA-256 del certificado de firma, para AppVerifier:",

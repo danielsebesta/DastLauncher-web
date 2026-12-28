@@ -108,6 +108,7 @@
   "launcher.dayTitle": "Quello che conta, in cima",
   "launcher.dayBody": "Orologio, prossimo evento, sveglia, batteria, meteo o i passi di oggi: esattamente ciò che attivi. Sotto, i comandi del lettore e widget facili da ridimensionare.",
   "launcher.obtainium": "Aggiungi a Obtainium",
+  "launcher.zapstore": "Scarica da Zapstore",
   "launcher.verify": "Verifica l’APK",
   "launcher.virustotal": "Rapporto VirusTotal della versione {v}",
   "launcher.certificate": "SHA-256 del certificato di firma, per AppVerifier:",

@@ -107,6 +107,7 @@
   "launcher.dayTitle": "Was zählt, ganz oben",
   "launcher.dayBody": "Uhr, nächster Termin, Wecker, Akku, Wetter oder die heutigen Schritte: genau das, was du einschaltest. Darunter Wiedergabesteuerung und Widgets, die du leicht in der Größe ändern kannst.",
   "launcher.obtainium": "Zu Obtainium hinzufügen",
+  "launcher.zapstore": "Bei Zapstore laden",
   "launcher.verify": "APK überprüfen",
   "launcher.virustotal": "VirusTotal-Bericht für Version {v}",
   "launcher.certificate": "SHA-256 des Signaturzertifikats, für AppVerifier:",

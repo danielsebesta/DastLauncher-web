@@ -107,6 +107,7 @@
   "launcher.dayTitle": "What matters, right at the top",
   "launcher.dayBody": "Clock, next event, alarm, battery, weather or today’s steps: exactly what you switch on. Below them, player controls and widgets you can easily resize.",
   "launcher.obtainium": "Add to Obtainium",
+  "launcher.zapstore": "Get it on Zapstore",
   "launcher.verify": "Verify the APK",
   "launcher.virustotal": "VirusTotal report for version {v}",
   "launcher.certificate": "SHA-256 of the signing certificate, for AppVerifier:",
