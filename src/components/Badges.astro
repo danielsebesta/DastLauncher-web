@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import github from '../assets/badges/github.png';
+import obtainium from '../assets/badges/obtainium.png';
+import { OBTAINIUM, RELEASES } from '../lib/links';
+import type { Translator } from '../lib/strings';
+
+interface Props {
+  strings: Translator;
+}
+
+const { strings } = Astro.props;
+const badges = [
+  { href: RELEASES, image: github, alt: strings.text('launcher.installAction') },
+  { href: OBTAINIUM, image: obtainium, alt: strings.text('launcher.obtainium') },
+];
+---
+
+<div class="badges">
+  {
+    badges.map(({ href, image, alt }) => (
+      <a href={href}>
+        <Image src={image} alt={alt} width={155} height={60} densities={[2, 3]} format="webp" />
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -10px;
+  }
+
+  a {
+    display: block;
+    border-radius: 12px;
+  }
+
+  img {
+    display: block;
+  }
+</style>

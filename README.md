@@ -95,4 +95,6 @@ The plants and the pictures with a small original were upscaled with [Upscayl](h
 |---|---|
 | Pictures and their JSON files, in `wallpapers/` | [CC0 1.0](LICENSES/CC0-1.0.txt): use them for anything, without asking and without credit |
 | Code and other texts | [Apache-2.0](LICENSE) |
+| [GitHub badge](https://github.com/Kunzisoft/Github-badge) by @flocke | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Obtainium badge](https://github.com/ImranR98/Obtainium/tree/main/assets/graphics) | [GPL-3.0](https://github.com/ImranR98/Obtainium/blob/main/LICENSE.txt), from the Obtainium repository |
 | [Allo](https://github.com/joshpuckett/allo), the font of the site | [OFL 1.1](LICENSES/OFL-1.1-Allo.txt) |

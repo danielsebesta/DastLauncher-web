@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
+import Badges from '../Badges.astro';
 import RootLanguage from '../RootLanguage.astro';
 import SiteBar from '../SiteBar.astro';
 import StructuredData from '../StructuredData.astro';
 import Page from '../../layouts/Page.astro';
 import { popularity } from '../../lib/github';
 import { shapeCss } from '../../lib/shapes';
-import { LAUNCHER, OBTAINIUM, RELEASES, absoluteFile, absolutePage, file, pageLink } from '../../lib/links';
+import { LAUNCHER, RELEASES, absoluteFile, absolutePage, file, pageLink } from '../../lib/links';
 import type { Locale } from '../../lib/locale';
 import { showcase, showcaseCss } from '../../lib/showcase';
 import { stringsFor, type StringKey } from '../../lib/strings';
@@ -94,10 +95,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
         <div class="copy">
           <h1 id="hero-title">{strings.text('launcher.heading')}</h1>
           <p class="lead">{strings.text('launcher.intro')}</p>
-          <div class="actions">
-            <a class="button primary" href={RELEASES}>{strings.text('launcher.primary')}</a>
-            <a class="button secondary" href={LAUNCHER}>{strings.text('footer.source')}</a>
-          </div>
+          <Badges strings={strings} />
           <p class="fact">{strings.text('launcher.fact')}</p>
           {
             counted.length > 0 && (
@@ -194,10 +192,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
           <h2 id="install-title">{strings.text('launcher.installTitle')}</h2>
           <p class="lead">{strings.text('launcher.installBody')}</p>
           <p class="fact">{strings.text('launcher.more')}</p>
-          <div class="actions">
-            <a class="button primary" href={RELEASES}>{strings.text('launcher.installAction')}</a>
-            <a class="button secondary" href={OBTAINIUM}>{strings.text('launcher.obtainium')}</a>
-          </div>
+          <Badges strings={strings} />
         </div>
         <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone="get" data-screen="home.webp">
           <div class="shape" aria-hidden="true"></div>
@@ -357,12 +352,6 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
     color: var(--md-on-primary-container);
     font: var(--display-stat);
     letter-spacing: -0.05em;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
   }
 
   .slot {
