@@ -106,7 +106,7 @@
   "launcher.popupTitle": "Responder direto da tela inicial",
   "launcher.popupBody": "As mensagens novas aparecem logo abaixo do app delas. Deslize para abrir a notificação e responder ali, ou segure o app para mais ações e atalhos.",
   "launcher.dayTitle": "Seu dia, bem no topo",
-  "launcher.dayBody": "Relógio, próximo evento, alarme, bateria, passos ou o clima do seu app de clima: você escolhe o que aparece. Abaixo, adicione controles de música e widgets que você pode redimensionar.",
+  "launcher.dayBody": "Relógio, próximo evento, alarme, bateria, passos ou o clima de um app compatível: você escolhe o que aparece. Abaixo, adicione controles de música e widgets que você pode redimensionar.",
   "launcher.obtainium": "Adicionar ao Obtainium",
   "launcher.zapstore": "Baixar na Zapstore",
   "launcher.verify": "Verificar o APK",
@@ -116,9 +116,9 @@
   "launcher.dayAlt": "Cabeçalho do DastLauncher com o relógio, o próximo evento, o cartão de mídia e um widget",
   "launcher.downloads": "Downloads do APK: {n}",
   "launcher.stars": "Estrelas no GitHub: {n}",
-  "launcher.more": "Você também tem pastas, pilhas de widgets, seus próprios gestos no Botão Dast, modos (incluindo NFC e Não perturbe), perfil de trabalho, pacotes de ícones e fontes personalizadas.",
+  "launcher.more": "Você também tem pastas, pilhas de widgets, seus próprios gestos no botão do polegar, modos (incluindo NFC e Não perturbe), perfil de trabalho, pacotes de ícones e fontes personalizadas.",
   "launcher.wallpapersNav": "Papéis de parede",
-  "launcher.turn": "Modelo 3D do telefone: arraste para girar, clique e role para ampliar, clique duas vezes para redefinir",
+  "launcher.turn": "Telefone em 3D: gire com as setas esquerda e direita ou arrastando, use mais e menos para o zoom, pressione 0 para redefinir",
   "launcher.browse": "Ver todos os {n} papéis de parede",
   "launcher.pause": "Pausar o movimento dos papéis de parede"
 }

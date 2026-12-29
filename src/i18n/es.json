@@ -106,7 +106,7 @@
   "launcher.popupTitle": "Responde sin cambiar de pantalla",
   "launcher.popupBody": "Los mensajes nuevos aparecen justo debajo de su app. Desliza para abrir la notificación y responder ahí, o mantén la app pulsada para ver más acciones y atajos.",
   "launcher.dayTitle": "Tu día, arriba del todo",
-  "launcher.dayBody": "Reloj, próximo evento, alarma, batería, pasos o el tiempo de tu app: tú eliges qué se ve. Debajo, añade controles de música y widgets que puedes redimensionar.",
+  "launcher.dayBody": "Reloj, próximo evento, alarma, batería, pasos o el tiempo de una app compatible: tú eliges qué se ve. Debajo, añade controles de música y widgets que puedes redimensionar.",
   "launcher.obtainium": "Añadir a Obtainium",
   "launcher.zapstore": "Disponible en Zapstore",
   "launcher.verify": "Verificar el APK",
@@ -116,9 +116,9 @@
   "launcher.dayAlt": "Encabezado de DastLauncher con el reloj, el próximo evento, la tarjeta multimedia y un widget",
   "launcher.downloads": "Descargas del APK: {n}",
   "launcher.stars": "Estrellas en GitHub: {n}",
-  "launcher.more": "También tienes carpetas, pilas de widgets, gestos propios para el botón Dast, modos (incluidos NFC y No molestar), perfil de trabajo, paquetes de iconos y fuentes propias.",
+  "launcher.more": "También tienes carpetas, pilas de widgets, gestos propios para el botón del pulgar, modos (incluidos NFC y No molestar), perfil de trabajo, paquetes de iconos y fuentes propias.",
   "launcher.wallpapersNav": "Fondos",
-  "launcher.turn": "Teléfono en 3D: arrastra para girarlo, haz clic y usa la rueda para ampliar, doble clic para restablecer",
+  "launcher.turn": "Teléfono en 3D: gíralo con las flechas izquierda y derecha o arrastrando, amplía y reduce con más y menos, pulsa 0 para restablecer",
   "launcher.browse": "Ver los {n} fondos",
   "launcher.pause": "Pausar el movimiento de los fondos"
 }

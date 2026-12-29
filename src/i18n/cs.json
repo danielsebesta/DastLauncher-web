@@ -107,7 +107,7 @@
   "launcher.popupTitle": "Odpovídejte rovnou z plochy",
   "launcher.popupBody": "Nové zprávy vidíte přímo u jednotlivých aplikací. Přejetím otevřete oznámení a rovnou odpovíte, podržením se dostanete k dalším akcím a zkratkám.",
   "launcher.dayTitle": "To důležité hned nahoře",
-  "launcher.dayBody": "Hodiny, další událost, budík, baterie, kroky nebo počasí z vaší aplikace počasí — přesně to, co si zapnete. Pod nimi ovládání přehrávače a widgety, kterým snadno změníte velikost.",
+  "launcher.dayBody": "Hodiny, další událost, budík, baterie, kroky nebo počasí z podporované aplikace — přesně to, co si zapnete. Pod nimi ovládání přehrávače a widgety, kterým snadno změníte velikost.",
   "launcher.obtainium": "Přidat do Obtainia",
   "launcher.zapstore": "Stáhnout na Zapstoru",
   "launcher.verify": "Ověřit APK",
@@ -119,7 +119,7 @@
   "launcher.stars": "Hvězdy na GitHubu: {n}",
   "launcher.more": "Nechybí ani složky, stohy widgetů, vlastní gesta na palcovém tlačítku, režimy (včetně NFC a Nerušit), pracovní profil, balíčky ikon ani vlastní písma.",
   "launcher.wallpapersNav": "Tapety",
-  "launcher.turn": "Model telefonu: tažením ho otočíte, kolečkem přiblížíte, dvojklikem vrátíte.",
+  "launcher.turn": "3D telefon: otáčejte šipkami vlevo a vpravo nebo tažením, přibližujte klávesami plus a minus, 0 vrátí původní pohled",
   "launcher.browse": "Prohlédnout všech {n} tapet",
   "launcher.pause": "Pozastavit pohyb tapet"
 }
