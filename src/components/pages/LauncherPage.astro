@@ -5,6 +5,7 @@ import RootLanguage from '../RootLanguage.astro';
 import SiteBar from '../SiteBar.astro';
 import StructuredData from '../StructuredData.astro';
 import Verify from '../Verify.astro';
+import WallpaperRiver from '../WallpaperRiver.astro';
 import Page from '../../layouts/Page.astro';
 import { popularity } from '../../lib/github';
 import { shapeCss } from '../../lib/shapes';
@@ -100,7 +101,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
             }
           </fieldset>
           <script is:inline>
-            if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('look-blue-morpho').checked = true;
+            if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('look-luna-moth').checked = true;
           </script>
         </div>
         <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone="hero" data-screen="home.webp">
@@ -165,6 +166,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
           <canvas aria-hidden="true"></canvas>
         </div>
       </div>
+      <WallpaperRiver href={pageLink(locale)} />
     </section>
 
     <section id="install" class="part get" aria-labelledby="install-title">
@@ -219,6 +221,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
 
   .part {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     min-block-size: min(100svh, 960px);
     padding-block: 64px;

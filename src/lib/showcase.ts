@@ -1,7 +1,7 @@
 import { schemeFrom } from './scheme';
 import { wallpapers } from './wallpapers';
 
-const SHOWN = ['great-wave', 'blue-morpho', 'poppies', 'fern', 'sunflower'];
+const SHOWN = ['great-wave', 'luna-moth', 'jellyfish', 'monarchs', 'starry-night-moon'];
 
 export const showcase = SHOWN.flatMap((slug) => wallpapers.find((wallpaper) => wallpaper.slug === slug) ?? []);
 

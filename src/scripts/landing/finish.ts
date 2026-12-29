@@ -2,10 +2,10 @@ import { CanvasTexture, Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, SRG
 
 const COLOURS: Record<string, [back: string, frame: string, logo: string]> = {
   'great-wave': ['#2e3034', '#8c8d90', '#b9bbc0'],
-  'blue-morpho': ['#77746f', '#c2bfba', '#e8e6e2'],
-  poppies: ['#55575b', '#a4a5a8', '#d3d5d9'],
-  fern: ['#1f2022', '#66676a', '#94969b'],
-  sunflower: ['#8a8b8e', '#d0d1d3', '#f4f5f7'],
+  'luna-moth': ['#77746f', '#c2bfba', '#e8e6e2'],
+  jellyfish: ['#55575b', '#a4a5a8', '#d3d5d9'],
+  monarchs: ['#1f2022', '#66676a', '#94969b'],
+  'starry-night-moon': ['#8a8b8e', '#d0d1d3', '#f4f5f7'],
 };
 const GLYPH = [
   'M599.66 187.62a85 85 0 1 1 170 0v157a85 85 0 0 1-85 85h-185c-92.79 0-168 75.22-168 168 0 90.46 69.37 168 176 168a60 60 0 0 1 0 120c-32.41 0-129.09-1.78-211.65-84.35a288 288 0 0 1 203.65-491.65h52a48 48 0 0 0 48-48z',
