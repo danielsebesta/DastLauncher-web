@@ -37,17 +37,19 @@ const totals = counts
       </a>
     ))
   }
-  {
-    totals.map(({ href, icon, value, label }) => {
-      const text = strings.text(label).replace('{n}', number.format(value));
-      return (
-        <a class="total state" href={href} aria-label={text} title={text}>
-          <Icon name={icon} />
-          {number.format(value)}
-        </a>
-      );
-    })
-  }
+  <div class="totals">
+    {
+      totals.map(({ href, icon, value, label }) => {
+        const text = strings.text(label).replace('{n}', number.format(value));
+        return (
+          <a class="total state" href={href} aria-label={text} title={text}>
+            <Icon name={icon} />
+            {number.format(value)}
+          </a>
+        );
+      })
+    }
+  </div>
 </div>
 
 <style>
@@ -65,6 +67,10 @@ const totals = counts
 
   img {
     display: block;
+  }
+
+  .totals {
+    display: flex;
   }
 
   .total {
