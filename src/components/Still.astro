@@ -1,0 +1,36 @@
+---
+import { file } from '../lib/links';
+import { DAY_LOOK, NIGHT_LOOK } from '../lib/showcase';
+
+interface Props {
+  screen: string;
+  alt: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const { screen, alt, loading = 'lazy' } = Astro.props;
+const still = (look: string) => file(`landing/media/${look}/${screen.replace('.mp4', '.webp')}`);
+---
+
+<picture>
+  <source srcset={still(NIGHT_LOOK)} media="(prefers-color-scheme: dark) and (scripting: enabled)" />
+  <img src={still(DAY_LOOK)} alt={alt} width="720" height="1600" loading={loading} />
+</picture>
+
+<style>
+  img {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    block-size: 90%;
+    inline-size: auto;
+    aspect-ratio: 9 / 20;
+    translate: -50% -50%;
+    border: 6px solid #0b0b0d;
+    border-radius: 32px;
+    box-sizing: border-box;
+  }
+
+  :global([data-drawn]) img {
+    opacity: 0;
+  }
+</style>

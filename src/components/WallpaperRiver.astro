@@ -1,13 +1,17 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import { wallpapers, type Wallpaper } from '../lib/wallpapers';
 
 interface Props {
   href: string;
+  pauseLabel: string;
 }
 
-const { href } = Astro.props;
+const { href, pauseLabel } = Astro.props;
 const ROWS = 3;
+const TILES_PER_GROUP = 12;
+const REPEATED_GROUPS = 3;
 const SECONDS_PER_TILE = 4;
 
 const collections = Map.groupBy(
@@ -23,30 +27,60 @@ while (queues.some((queue) => queue.length > 0)) {
   }
 }
 const rows = Array.from({ length: ROWS }, (_, row) => mixed.filter((_, index) => index % ROWS === row));
+const groupsOf = (row: Wallpaper[]) =>
+  Array.from({ length: Math.ceil(row.length / TILES_PER_GROUP) }, (_, index) =>
+    row.slice(index * TILES_PER_GROUP, (index + 1) * TILES_PER_GROUP),
+  );
+const looped = (row: Wallpaper[]) => [...groupsOf(row), ...groupsOf(row).slice(0, REPEATED_GROUPS)];
 ---
 
-<a class="river" href={href} tabindex="-1" aria-hidden="true">
-  {
-    rows.map((row) => (
-      <div class="lane">
-        <div class="track" style={`--seconds:${row.length * SECONDS_PER_TILE}s`}>
-          {[...row, ...row].map((wallpaper) => (
-            <Image src={wallpaper.image} alt="" widths={[216]} sizes="108px" format="webp" loading="lazy" />
-          ))}
+<div class="river">
+  <a class="lanes" href={href} tabindex="-1" aria-hidden="true" style={`--rows:${ROWS}`}>
+    {
+      rows.map((row) => (
+        <div class="lane">
+          <div class="track" style={`--tiles:${row.length};--seconds:${row.length * SECONDS_PER_TILE}s`}>
+            {looped(row).map((group) => (
+              <div class="group" style={`--tiles:${group.length}`}>
+                {group.map((wallpaper) => (
+                  <Image src={wallpaper.image} alt="" width={216} height={480} format="webp" loading="lazy" />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    ))
-  }
-</a>
+      ))
+    }
+  </a>
+  <label class="pause icon-button state" title={pauseLabel}>
+    <input type="checkbox" />
+    <Icon name="pause" />
+    <Icon name="play" />
+    <span class="visually-hidden">{pauseLabel}</span>
+  </label>
+</div>
 
 <style>
   .river {
+    --tile: 108px;
+    --tile-height: 240px;
+    --gap: 12px;
     display: grid;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--gap);
     min-inline-size: 0;
-    padding-block: 24px;
+    padding-block-start: 24px;
+  }
+
+  .lanes {
+    display: grid;
+    gap: var(--gap);
+    inline-size: 100%;
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     direction: ltr;
+    content-visibility: auto;
+    contain-intrinsic-block-size: calc(var(--rows) * (var(--tile-height) + var(--gap)) - var(--gap));
   }
 
   .lane {
@@ -63,40 +97,82 @@ const rows = Array.from({ length: ROWS }, (_, row) => mixed.filter((_, index) =>
     animation-direction: reverse;
   }
 
-  .river:hover .track {
+  .group {
+    display: flex;
+    flex: none;
+    gap: var(--gap);
+    inline-size: calc(var(--tiles) * (var(--tile) + var(--gap)));
+    block-size: var(--tile-height);
+    content-visibility: auto;
+  }
+
+  .group :global(img) {
+    flex: none;
+    inline-size: var(--tile);
+    block-size: var(--tile-height);
+    border-radius: 18px;
+    object-fit: cover;
+    background: var(--md-surface-container-high);
+  }
+
+  .pause {
+    cursor: pointer;
+  }
+
+  .pause input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pause:has(:focus-visible) {
+    outline: 3px solid var(--md-secondary);
+    outline-offset: 2px;
+  }
+
+  .pause input:checked ~ :global(.icon-pause),
+  .pause input:not(:checked) ~ :global(.icon-play) {
+    display: none;
+  }
+
+  .river:has(.pause :checked) .track {
     animation-play-state: paused;
   }
 
-  .track :global(img) {
-    inline-size: 108px;
-    block-size: 240px;
-    margin-inline-end: 12px;
-    border-radius: 18px;
-    object-fit: cover;
-    background: var(--md-surface-container);
+  @media (hover: hover) {
+    .lanes:hover .track {
+      animation-play-state: paused;
+    }
   }
 
   @keyframes drift {
     to {
-      transform: translateX(-50%);
+      transform: translateX(calc(var(--tiles) * (var(--tile) + var(--gap)) * -1));
     }
   }
 
   @media (max-width: 859px) {
-    .track :global(img) {
-      inline-size: 80px;
-      block-size: 178px;
+    .river {
+      --tile: 80px;
+      --tile-height: 178px;
+    }
+
+    .group :global(img) {
       border-radius: 14px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .lane {
-      overflow-x: auto;
-    }
-
     .track {
       animation: none;
+    }
+
+    .pause {
+      display: none;
     }
   }
 </style>

@@ -6,28 +6,30 @@ const FRAGMENT = `uniform sampler2D a,b;uniform float t;varying vec2 v;void main
 const loader = new TextureLoader();
 const cache = new Map<string, Texture>();
 const videos = new Map<Texture, HTMLVideoElement>();
+const COUNTS_FRAMES = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
 
-function mediaTexture(url: string) {
+function videoTexture(url: string, wake: () => void) {
+  const video = document.createElement('video');
+  Object.assign(video, { src: url, muted: true, playsInline: true, preload: 'auto' });
+  for (const event of ['loadeddata', 'playing', 'ended']) video.addEventListener(event, wake);
+  const texture = new VideoTexture(video);
+  texture.minFilter = LinearFilter;
+  videos.set(texture, video);
+  return texture;
+}
+
+function mediaTexture(url: string, wake: () => void) {
   const known = cache.get(url);
   if (known) return known;
-  let texture: Texture;
-  if (url.endsWith('.mp4')) {
-    const video = document.createElement('video');
-    Object.assign(video, { src: url, muted: true, playsInline: true, preload: 'auto' });
-    texture = new VideoTexture(video);
-    texture.minFilter = LinearFilter;
-    videos.set(texture, video);
-  } else {
-    texture = loader.load(url);
-  }
+  const texture = url.endsWith('.mp4') ? videoTexture(url, wake) : loader.load(url, wake);
   texture.anisotropy = 8;
   texture.flipY = false;
   cache.set(url, texture);
   return texture;
 }
 
-export function createScreen(url: string) {
-  const first = loader.load(url.replace('.mp4', '.webp'));
+export function createScreen(url: string, wake: () => void) {
+  const first = loader.load(url.replace('.mp4', '.webp'), wake);
   first.flipY = false;
   const material = new ShaderMaterial({
     vertexShader: VERTEX,
@@ -38,6 +40,10 @@ export function createScreen(url: string) {
     polygonOffsetUnits: -2,
   });
   const { a, b, t } = material.uniforms as { a: { value: Texture }; b: { value: Texture }; t: { value: number } };
+  const isLoaded = () => {
+    const video = videos.get(b.value);
+    return video ? video.readyState >= 2 : Boolean(b.value.image);
+  };
   const play = () => {
     const video = videos.get(b.value);
     if (!video) return;
@@ -47,7 +53,7 @@ export function createScreen(url: string) {
   return {
     material,
     show(next: string) {
-      const texture = mediaTexture(next);
+      const texture = mediaTexture(next, wake);
       if (texture === b.value) return;
       videos.get(b.value)?.pause();
       a.value = b.value;
@@ -58,9 +64,17 @@ export function createScreen(url: string) {
     play,
     pause: () => videos.get(b.value)?.pause(),
     step(seconds: number) {
+      if (isLoaded()) t.value = Math.min(1, t.value + seconds * 4);
+    },
+    isReady: () => Boolean(first.image),
+    isPlaying() {
       const video = videos.get(b.value);
-      if (video ? video.readyState < 2 : !b.value.image) return;
-      t.value = Math.min(1, t.value + seconds * 4);
+      return Boolean(video && !video.paused && !video.ended);
+    },
+    picture() {
+      const video = videos.get(b.value);
+      const moment = video && !COUNTS_FRAMES ? video.currentTime : b.value.version;
+      return `${b.value.id}:${moment}:${t.value}`;
     },
   };
 }

@@ -4,8 +4,14 @@ interface Face {
   family: string;
   name: string;
   weight: string;
-  display: 'optional' | 'swap';
   range: string;
+}
+
+interface Fallback {
+  family: string;
+  fonts: string[];
+  weight: string;
+  size: number;
 }
 
 const LATIN =
@@ -16,19 +22,33 @@ const CLOCK = 'U+20,U+30-3A,U+41,U+4D,U+50,U+A0,U+202F';
 const TEXT_FONTS: Record<string, string> = { Latn: 'allo-text-latin', Cyrl: 'allo-text-cyrillic' };
 
 const FACES: Face[] = [
-  { family: 'Allo', name: 'allo-text-latin', weight: '400 500', display: 'optional', range: LATIN },
-  { family: 'Allo', name: 'allo-text-cyrillic', weight: '400 500', display: 'optional', range: CYRILLIC },
-  { family: 'Allo Display', name: 'allo-display-latin', weight: '600', display: 'swap', range: LATIN },
-  { family: 'Allo Clock', name: 'allo-clock', weight: '800', display: 'swap', range: CLOCK },
+  { family: 'Allo', name: 'allo-text-latin', weight: '400 500', range: LATIN },
+  { family: 'Allo', name: 'allo-text-cyrillic', weight: '400 500', range: CYRILLIC },
+  { family: 'Allo Display', name: 'allo-display-latin', weight: '600', range: LATIN },
+  { family: 'Allo Clock', name: 'allo-clock', weight: '800', range: CLOCK },
+];
+
+const ASCENT = 96.875;
+const DESCENT = 24.12;
+const FALLBACKS: Fallback[] = [
+  { family: 'Allo Fallback', fonts: ['Arial', 'ArialMT', 'Roboto'], weight: '400 500', size: 105.2 },
+  { family: 'Allo Display Fallback', fonts: ['Arial Bold', 'Arial-BoldMT', 'Roboto Bold', 'Roboto-Bold'], weight: '600', size: 89.7 },
 ];
 
 const urlOf = (name: string) => file(`fonts/${name}.woff2`);
 
-export const fontCss = FACES.map(
-  ({ family, name, weight, display, range }) =>
-    `@font-face{font-family:'${family}';src:url(${urlOf(name)}) format('woff2');` +
-    `font-weight:${weight};font-display:${display};unicode-range:${range}}`,
-).join('');
+const faceCss = ({ family, name, weight, range }: Face) =>
+  `@font-face{font-family:'${family}';src:url(${urlOf(name)}) format('woff2');` +
+  `font-weight:${weight};font-display:swap;unicode-range:${range}}`;
+
+const scaled = (metric: number, size: number) => `${((metric / size) * 100).toFixed(2)}%`;
+
+const fallbackCss = ({ family, fonts, weight, size }: Fallback) =>
+  `@font-face{font-family:'${family}';src:${fonts.map((font) => `local('${font}')`).join()};` +
+  `font-weight:${weight};size-adjust:${size}%;ascent-override:${scaled(ASCENT, size)};` +
+  `descent-override:${scaled(DESCENT, size)};line-gap-override:0%}`;
+
+export const fontCss = [...FACES.map(faceCss), ...FALLBACKS.map(fallbackCss)].join('');
 
 export function textFontUrl(lang: string) {
   const name = TEXT_FONTS[new Intl.Locale(lang).maximize().script ?? ''];

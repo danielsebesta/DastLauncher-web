@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Badges from '../Badges.astro';
 import RootLanguage from '../RootLanguage.astro';
 import SiteBar from '../SiteBar.astro';
+import Still from '../Still.astro';
 import StructuredData from '../StructuredData.astro';
 import Verify from '../Verify.astro';
 import WallpaperRiver from '../WallpaperRiver.astro';
@@ -11,7 +12,7 @@ import { popularity } from '../../lib/github';
 import { shapeCss } from '../../lib/shapes';
 import { LAUNCHER, RELEASES, absoluteFile, absolutePage, file, pageLink } from '../../lib/links';
 import type { Locale } from '../../lib/locale';
-import { showcase, showcaseCss } from '../../lib/showcase';
+import { NIGHT_LOOK, showcase, showcaseCss } from '../../lib/showcase';
 import { stringsFor, type StringKey } from '../../lib/strings';
 import { wallpapers } from '../../lib/wallpapers';
 
@@ -24,7 +25,6 @@ const { locale, isRoot = false } = Astro.props;
 const strings = stringsFor(locale);
 const title = strings.text('launcher.title');
 const media = `${file('landing/media/')}`;
-const first = showcase[0]!;
 const counts = await popularity;
 const number = new Intl.NumberFormat(locale.lang);
 const counting = (key: StringKey) => strings.text(key).replace('{n}', number.format(wallpapers.length));
@@ -43,7 +43,6 @@ const scenes: Scene[] = [
   { id: 'search', screen: 'search.mp4', title: 'launcher.searchTitle', body: 'launcher.searchBody', alt: 'launcher.searchAlt' },
   { id: 'day', screen: 'day.webp', title: 'launcher.dayTitle', body: 'launcher.dayBody', alt: 'launcher.dayAlt' },
 ];
-const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4', '.webp')}`;
 ---
 
 <Page
@@ -80,7 +79,7 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
   </script>
   {isRoot && <RootLanguage slot="head" />}
   <SiteBar slot="bar" locale={locale} strings={strings} section="launcher" />
-  <main id="top" data-model={file('landing/phone.glb')} data-media={media}>
+  <main id="top" data-model={file('landing/phone.glb')} data-media={media} data-turn={strings.text('launcher.turn')}>
     <section class="part hero" data-seen data-enter aria-labelledby="hero-title">
       <div class="wrap">
         <div class="copy">
@@ -100,13 +99,13 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
               ))
             }
           </fieldset>
-          <script is:inline>
-            if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('look-luna-moth').checked = true;
+          <script is:inline define:vars={{ night: `look-${NIGHT_LOOK}` }}>
+            if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById(night).checked = true;
           </script>
         </div>
-        <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone="hero" data-screen="home.webp">
+        <div class="slot" data-phone="hero" data-screen="home.webp">
           <div class="shape" aria-hidden="true"></div>
-          <img src={poster('home.webp')} alt={strings.text('launcher.homeAlt')} width="720" height="1600" />
+          <Still screen="home.webp" alt={strings.text('launcher.homeAlt')} loading="eager" />
           <canvas aria-hidden="true"></canvas>
         </div>
       </div>
@@ -120,9 +119,9 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
               <h2 id={`${scene.id}-title`}>{strings.text(scene.title)}</h2>
               <p class="lead">{strings.text(scene.body)}</p>
             </div>
-            <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone={scene.id} data-screen={scene.screen}>
+            <div class="slot" data-phone={scene.id} data-screen={scene.screen}>
               <div class="shape" aria-hidden="true" />
-              <img src={poster(scene.screen)} alt={strings.text(scene.alt)} width="720" height="1600" loading="lazy" />
+              <Still screen={scene.screen} alt={strings.text(scene.alt)} />
               <canvas aria-hidden="true" />
             </div>
           </div>
@@ -160,13 +159,13 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
             {counting('launcher.browse')}
           </a>
         </div>
-        <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone="looks" data-screen="home.webp">
+        <div class="slot" data-phone="looks" data-screen="home.webp">
           <div class="shape" aria-hidden="true"></div>
-          <img src={poster('home.webp')} alt={strings.text('launcher.homeAlt')} width="720" height="1600" loading="lazy" />
+          <Still screen="home.webp" alt={strings.text('launcher.homeAlt')} />
           <canvas aria-hidden="true"></canvas>
         </div>
       </div>
-      <WallpaperRiver href={pageLink(locale)} />
+      <WallpaperRiver href={pageLink(locale)} pauseLabel={strings.text('launcher.pause')} />
     </section>
 
     <section id="install" class="part get" aria-labelledby="install-title">
@@ -178,9 +177,9 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
           <Badges locale={locale} strings={strings} counts={counts} />
           <Verify strings={strings} version={counts?.version} sha256={counts?.sha256} />
         </div>
-        <div class="slot" tabindex="0" role="group" aria-label={strings.text('launcher.turn')} data-phone="get" data-screen="home.webp">
+        <div class="slot" data-phone="get" data-screen="home.webp">
           <div class="shape" aria-hidden="true"></div>
-          <img src={poster('home.webp')} alt={strings.text('launcher.homeAlt')} width="720" height="1600" loading="lazy" />
+          <Still screen="home.webp" alt={strings.text('launcher.homeAlt')} />
           <canvas aria-hidden="true"></canvas>
         </div>
       </div>
@@ -202,6 +201,13 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
     );
     for (const part of document.querySelectorAll('.part')) observer.observe(part);
   }
+  addEventListener('change', ({ target }) => {
+    if (!(target instanceof HTMLInputElement) || target.name !== 'look') return;
+    for (const still of document.querySelectorAll<HTMLImageElement>('.slot:not([data-drawn]) img')) {
+      still.previousElementSibling?.remove();
+      still.src = still.src.replace(/[^/]+(?=\/[^/]+$)/, target.value);
+    }
+  });
   if (document.documentElement.dataset['stage']) {
     import('../../scripts/landing/stage').catch(() => delete document.documentElement.dataset['stage']);
   }
@@ -280,11 +286,13 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
   .lead {
     font: var(--body-landing);
     font-size: 1.125rem;
+    text-wrap: pretty;
   }
 
   .fact {
     color: var(--md-on-surface-variant);
     font: var(--label-large);
+    text-wrap: pretty;
   }
 
   .private .wrap {
@@ -342,14 +350,14 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
     animation-timeline: view();
   }
 
-  :global([data-stage]) .slot {
+  .slot[data-drawn] {
     border-radius: 48px;
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
   }
 
-  :global([data-stage]) .slot:active {
+  .slot[data-drawn]:active {
     cursor: grabbing;
   }
 
@@ -372,24 +380,8 @@ const poster = (screen: string) => `${media}${first.slug}/${screen.replace('.mp4
     pointer-events: none;
   }
 
-  .slot img {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    block-size: 90%;
-    inline-size: auto;
-    aspect-ratio: 9 / 20;
-    translate: -50% -50%;
-    border: 6px solid #0b0b0d;
-    border-radius: 32px;
-    box-sizing: border-box;
-  }
-
   .slot[data-phone='day'] canvas {
     mask-image: linear-gradient(#000 82%, transparent);
-  }
-
-  :global([data-stage]) .slot img {
-    visibility: hidden;
   }
 
   fieldset {

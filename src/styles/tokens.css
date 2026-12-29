@@ -1,8 +1,8 @@
 :root {
   color-scheme: light dark;
 
-  --font-text: 'Allo', system-ui, sans-serif;
-  --font-display: 'Allo Display', 'Allo', system-ui, sans-serif;
+  --font-text: 'Allo', 'Allo Fallback', system-ui, sans-serif;
+  --font-display: 'Allo Display', 'Allo Display Fallback', 'Allo', system-ui, sans-serif;
   --font-clock: 'Allo Clock', system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
 
