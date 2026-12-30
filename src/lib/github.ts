@@ -1,3 +1,5 @@
+import { uptodownDownloads } from './uptodown';
+
 const REPOSITORY_API = 'https://api.github.com/repos/danielsebesta/DastLauncher';
 
 interface Release {
@@ -29,15 +31,28 @@ async function releases() {
 }
 
 async function load() {
-  const [repository, published] = await Promise.all([read<{ stargazers_count: number }>(''), releases()]);
-  const downloads = published
+  const [repository, published, uptodown] = await Promise.all([
+    read<{ stargazers_count: number }>(''),
+    releases(),
+    uptodownDownloads(),
+  ]);
+  const github = published
     .flatMap((release) => release.assets)
     .reduce((total, asset) => total + (asset.name.endsWith('.apk') ? asset.download_count : 0), 0);
+  const downloads = github + (uptodown ?? 0);
   const latest = published.find((release) => !release.prerelease);
   const version = latest?.tag_name.replace(/^v/, '');
   const apk = latest?.assets.find((asset) => asset.name.endsWith('.apk'));
   const sha256 = apk?.digest?.replace(/^sha256:/, '');
-  return { stars: repository.stargazers_count, downloads, version, sha256, apk: apk?.browser_download_url, size: apk?.size };
+  return {
+    stars: repository.stargazers_count,
+    downloads,
+    uptodown,
+    version,
+    sha256,
+    apk: apk?.browser_download_url,
+    size: apk?.size,
+  };
 }
 
 export const popularity = load().catch((error: Error) => {

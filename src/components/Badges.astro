@@ -5,6 +5,7 @@ import github from '../assets/badges/github.png';
 import obtainium from '../assets/badges/obtainium.png';
 import uptodown from '../assets/badges/uptodown.png';
 import zapstore from '../assets/badges/zapstore.png';
+import type { popularity } from '../lib/github';
 import { LAUNCHER, OBTAINIUM, RELEASES, UPTODOWN, ZAPSTORE } from '../lib/links';
 import type { Locale } from '../lib/locale';
 import type { Translator } from '../lib/strings';
@@ -12,7 +13,7 @@ import type { Translator } from '../lib/strings';
 interface Props {
   locale: Locale;
   strings: Translator;
-  counts?: { downloads: number; stars: number } | undefined;
+  counts?: Awaited<typeof popularity>;
 }
 
 const { locale, strings, counts } = Astro.props;
@@ -50,8 +51,12 @@ const totals = counts
     {
       totals.map(({ href, icon, value, label }) => {
         const text = strings.text(label).replace('{n}', number.format(value));
+        const fromUptodown = counts?.uptodown;
+        const description = icon === 'download' && fromUptodown !== undefined
+          ? `${text} (GitHub ${number.format(value - fromUptodown)} · Uptodown ${number.format(fromUptodown)})`
+          : text;
         return (
-          <a class="total state" href={href} aria-label={text} title={text}>
+          <a class="total state" href={href} aria-label={description} title={description}>
             <Icon name={icon} />
             {number.format(value)}
           </a>
