@@ -70,48 +70,23 @@ const totals = counts
   }
 
   .badge {
-    position: relative;
-    isolation: isolate;
     display: grid;
     place-items: center;
     min-block-size: var(--target);
     border-radius: 16px;
     touch-action: manipulation;
-    -webkit-tap-highlight-color: color-mix(in srgb, var(--md-primary-fixed) 22%, transparent);
-    transition: transform var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial);
   }
 
   .badge :global(img) {
     inline-size: 100%;
     block-size: auto;
+    transition:
+      filter var(--spring-fast-effects-duration) var(--spring-fast-effects),
+      transform var(--spring-standard-fast-spatial-duration) var(--spring-standard-fast-spatial);
   }
 
   .unpadded :global(img) {
     inline-size: 75%;
-  }
-
-  .badge::before,
-  .badge::after {
-    content: '';
-    position: absolute;
-    inset: 10px;
-    border-radius: 7px;
-    opacity: 0;
-    transition: opacity var(--spring-default-effects-duration) var(--spring-default-effects);
-  }
-
-  .badge::before {
-    z-index: -1;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--md-primary) 60%, transparent);
-  }
-
-  .badge::after {
-    background: var(--md-primary-fixed);
-  }
-
-  .unpadded::before,
-  .unpadded::after {
-    inset-inline: 12.5%;
   }
 
   .badge:focus-visible {
@@ -119,34 +94,19 @@ const totals = counts
   }
 
   @media (hover: hover) {
-    .badge:hover {
-      transform: translateY(-3px) scale(1.04);
-    }
-
-    .badge:hover::before {
-      opacity: 1;
-    }
-
-    .badge:hover::after {
-      opacity: 0.08;
+    .badge:hover :global(img) {
+      filter: contrast(0.9);
+      transform: translateY(-2px);
     }
   }
 
-  .badge:active {
-    transform: scale(0.94);
-  }
-
-  .badge:active::before {
-    opacity: 0;
-  }
-
-  .badge:active::after {
-    opacity: 0.2;
+  .badge:active :global(img) {
+    filter: contrast(0.84);
+    transform: scale(0.98);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .badge:hover,
-    .badge:active {
+    .badge:is(:hover, :active) :global(img) {
       transform: none;
     }
   }
