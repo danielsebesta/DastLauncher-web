@@ -1,19 +1,19 @@
 {
   "name": {
     "en": "Sněžka contours",
-    "ar": "خطوط ارتفاعات سنيجكا",
+    "ar": "خطوط الكنتور لسنيجكا",
     "cs": "Vrstevnice Sněžky",
-    "de": "Sněžka-Höhenlinien",
+    "de": "Höhenlinien der Schneekoppe",
     "es": "Curvas de nivel de Sněžka",
     "fr": "Courbes de niveau de la Sněžka",
-    "he": "קווי גובה של סנייז'קה",
+    "he": "קווי גובה של סנייז׳קה",
     "hu": "A Sněžka szintvonalai",
     "it": "Curve di livello della Sněžka",
     "nl": "Hoogtelijnen van de Sněžka",
     "pl": "Poziomice Śnieżki",
     "pt-BR": "Curvas de nível de Sněžka",
     "sk": "Vrstevnice Snežky",
-    "tr": "Sněžka yükselti eğrileri",
+    "tr": "Sněžka’nın yükselti eğrileri",
     "uk": "Горизонталі Снєжки"
   },
   "collection": "cartography",

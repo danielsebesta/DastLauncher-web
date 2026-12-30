@@ -4,6 +4,7 @@ const LINK_HOST = 'github.com';
 const OBTAINIUM_HOST = 'apps.obtainium.imranr.dev';
 const VIRUSTOTAL_HOST = 'www.virustotal.com';
 const ZAPSTORE_HOST = 'zapstore.dev';
+const UPTODOWN_PAGE = 'https://dastlauncher.en.uptodown.com/android';
 
 export function problemWithReference({ kind, address }, from, files, sources) {
   if (address === '' && kind !== 'link') return 'An address is empty.';
@@ -28,10 +29,13 @@ export function problemWithReference({ kind, address }, from, files, sources) {
 
 function problemWithForeignAddress(kind, address, url, sources) {
   if (kind !== 'link') return `"${address}" loads from another origin.`;
-  const isAllowedLink = sources.has(address) || (url.protocol === 'https:' && [LINK_HOST, OBTAINIUM_HOST, VIRUSTOTAL_HOST, ZAPSTORE_HOST].includes(url.hostname));
+  const isAllowedLink =
+    sources.has(address) ||
+    address === UPTODOWN_PAGE ||
+    (url.protocol === 'https:' && [LINK_HOST, OBTAINIUM_HOST, VIRUSTOTAL_HOST, ZAPSTORE_HOST].includes(url.hostname));
   return isAllowedLink
     ? null
-    : `The link "${address}" leads neither to ${LINK_HOST} nor to the source of a wallpaper.`;
+    : `The external link "${address}" is not on the allowlist.`;
 }
 
 function decodePath(path) {

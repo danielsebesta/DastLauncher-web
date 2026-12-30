@@ -1,6 +1,6 @@
 {
   "name": {
-    "en": "Cartwheel galaxy",
+    "en": "Cartwheel Galaxy",
     "ar": "مجرة عجلة العربة",
     "cs": "Galaxie Kolo od vozu",
     "de": "Wagenradgalaxie",
@@ -9,11 +9,11 @@
     "he": "גלקסיית גלגל העגלה",
     "hu": "Kocsikerék-galaxis",
     "it": "Galassia Ruota di Carro",
-    "nl": "Karrenwielstelsel",
+    "nl": "Wielstelsel",
     "pl": "Galaktyka Koło Wozu",
     "pt-BR": "Galáxia Roda de Carroça",
     "sk": "Galaxia Koleso voza",
-    "tr": "Araba Tekeri Galaksisi",
+    "tr": "Araba Tekeri Gökadası",
     "uk": "Галактика Колесо Воза"
   },
   "collection": "space",

@@ -2,7 +2,7 @@
   "name": {
     "en": "Golden moth",
     "ar": "عثة ذهبية",
-    "cs": "Zlatý martináč",
+    "cs": "Zlatá můra",
     "de": "Goldener Nachtfalter",
     "es": "Polilla dorada",
     "fr": "Papillon doré",
@@ -12,9 +12,9 @@
     "nl": "Gouden nachtvlinder",
     "pl": "Złota ćma",
     "pt-BR": "Mariposa-dourada",
-    "sk": "Zlatý okáň",
+    "sk": "Zlatý nočný motýľ",
     "tr": "Altın güve",
-    "uk": "Золотий метелик"
+    "uk": "Золотий нічний метелик"
   },
   "collection": "butterflies",
   "color": "yellow",

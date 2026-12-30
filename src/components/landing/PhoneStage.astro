@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import Still from '../Still.astro';
+import { showcase } from '../../lib/showcase';
+
+interface Props {
+  phone: string;
+  screen: string;
+  poster?: string;
+  alt: string;
+  loading?: 'lazy' | 'eager';
+  hasArt?: boolean;
+}
+
+const { phone, screen, poster = screen.replace('.mp4', '.webp'), alt, loading = 'lazy', hasArt = false } = Astro.props;
+---
+
+<div class:list={['slot', { framed: hasArt }]} data-phone={phone} data-screen={screen} data-poster={poster}>
+  {
+    hasArt && (
+      <div class="art" aria-hidden="true">
+        {showcase.map((wallpaper) => (
+          <div class="scene" data-art={wallpaper.slug}>
+            {['far', 'near'].map((depth) => (
+              <Image class={depth} src={wallpaper.image} alt="" width={640} format="webp" quality={60} loading="lazy" />
+            ))}
+          </div>
+        ))}
+        <div class="shade" />
+      </div>
+    )
+  }
+  <Still screen={poster} alt={alt} loading={loading} />
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .slot {
+    position: relative;
+    inline-size: 100%;
+    block-size: var(--slot-height, min(76svh, 680px));
+  }
+
+  .slot[data-drawn] {
+    border-radius: var(--shape-panel);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .slot:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .slot[data-drawn]:active {
+    cursor: grabbing;
+  }
+
+  .art {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--shape-panel);
+    background: var(--md-primary-container);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .scene {
+    display: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition:
+      opacity 600ms ease-out,
+      display 600ms allow-discrete;
+  }
+
+  @starting-style {
+    .scene {
+      opacity: 0;
+    }
+  }
+
+  .scene :global(img) {
+    position: absolute;
+    object-fit: cover;
+  }
+
+  .scene :global(.far) {
+    inset: -18%;
+    inline-size: 136%;
+    block-size: 136%;
+    filter: blur(36px) brightness(0.8) saturate(1.15);
+    translate: calc(var(--lean-x, 0) * -34px) calc(var(--lean-y, 0) * -24px);
+    animation: drift linear both;
+    animation-timeline: view();
+    --drift: 11%;
+  }
+
+  .scene :global(.near) {
+    inset: -10% 0;
+    inline-size: 94%;
+    block-size: 120%;
+    margin-inline: auto;
+    object-position: 50% 62%;
+    filter: blur(3px);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    translate: calc(var(--lean-x, 0) * -18px) calc(var(--lean-y, 0) * -12px);
+    animation: drift linear both;
+    animation-timeline: view();
+    --drift: 6%;
+  }
+
+  .art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 90% at 50% 46%, transparent 42%, rgb(0 0 0 / 0.58) 100%),
+      linear-gradient(transparent 62%, rgb(0 0 0 / 0.3));
+  }
+
+  .shade {
+    position: absolute;
+    inset: 12% auto auto 50%;
+    block-size: 80%;
+    aspect-ratio: 9 / 20;
+    border-radius: 48px;
+    background: rgb(0 0 0 / 0.7);
+    filter: blur(34px);
+    translate: calc(-46% + var(--lean-x, 0) * 14px) calc(var(--lean-y, 0) * 10px);
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateY(calc(var(--drift) * -1));
+    }
+
+    to {
+      transform: translateY(var(--drift));
+    }
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .slot:not([data-drawn]) canvas {
+    visibility: hidden;
+  }
+
+  .framed canvas {
+    inset: -28% -16%;
+    inline-size: 132%;
+    block-size: 156%;
+    pointer-events: none;
+  }
+
+  .framed :global(picture img) {
+    block-size: 98%;
+    translate: -50% -56%;
+  }
+
+  .slot[data-zoomed]:not(.framed) {
+    z-index: 1;
+  }
+
+  .slot[data-zoomed]:not(.framed) canvas {
+    inset: -20% -35%;
+    inline-size: 170%;
+    block-size: 140%;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slot:not([data-drawn]) :global(picture img) {
+      animation: phone-float 7.5s ease-in-out infinite;
+    }
+  }
+
+  @keyframes phone-float {
+    0%,
+    100% {
+      transform: translate(-2px, 2px) rotate(-0.65deg);
+    }
+
+    30% {
+      transform: translate(3px, -5px) rotate(0.7deg);
+    }
+
+    65% {
+      transform: translate(0, 3px) rotate(-0.25deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene :global(img) {
+      animation: none;
+    }
+
+    .scene {
+      transition: none;
+    }
+  }
+</style>

@@ -1,19 +1,19 @@
 {
   "name": {
     "en": "Kilimanjaro contours",
-    "ar": "خطوط ارتفاعات كليمنجارو",
+    "ar": "خطوط الكنتور لكليمنجارو",
     "cs": "Vrstevnice Kilimanjara",
-    "de": "Kilimandscharo-Höhenlinien",
+    "de": "Höhenlinien des Kilimandscharo",
     "es": "Curvas de nivel del Kilimanjaro",
     "fr": "Courbes de niveau du Kilimandjaro",
-    "he": "קווי גובה של קילימנג'רו",
+    "he": "קווי גובה של קילימנג׳רו",
     "hu": "A Kilimandzsáró szintvonalai",
     "it": "Curve di livello del Kilimanjaro",
     "nl": "Hoogtelijnen van de Kilimanjaro",
     "pl": "Poziomice Kilimanjaro",
     "pt-BR": "Curvas de nível do Kilimanjaro",
     "sk": "Vrstevnice Kilimandžára",
-    "tr": "Kilimanjaro yükselti eğrileri",
+    "tr": "Kilimanjaro’nun yükselti eğrileri",
     "uk": "Горизонталі Кіліманджаро"
   },
   "collection": "cartography",

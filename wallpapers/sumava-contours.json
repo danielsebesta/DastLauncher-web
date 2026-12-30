@@ -1,9 +1,9 @@
 {
   "name": {
     "en": "Šumava contours",
-    "ar": "خطوط ارتفاعات شومافا",
+    "ar": "خطوط الكنتور لشومافا",
     "cs": "Vrstevnice Šumavy",
-    "de": "Böhmerwald-Höhenlinien",
+    "de": "Höhenlinien des Böhmerwalds",
     "es": "Curvas de nivel de Šumava",
     "fr": "Courbes de niveau de la Šumava",
     "he": "קווי גובה של שומאבה",
@@ -13,7 +13,7 @@
     "pl": "Poziomice Szumawy",
     "pt-BR": "Curvas de nível de Šumava",
     "sk": "Vrstevnice Šumavy",
-    "tr": "Šumava yükselti eğrileri",
+    "tr": "Šumava’nın yükselti eğrileri",
     "uk": "Горизонталі Шумави"
   },
   "collection": "cartography",

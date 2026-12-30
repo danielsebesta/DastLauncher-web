@@ -52,7 +52,7 @@ const url = absolutePage(locale, slug, section);
     <script is:inline set:html={navigation}></script>
     <slot name="head" />
   </Fragment>
-  <header class="bar">
+  <header class="bar" data-section={section}>
     <a class="skip-link" href="#top">{strings.text('skip.link')}</a>
     <slot name="bar" />
     <LanguageMenu current={locale} slug={slug} section={section} label={strings.text('language.label')} />
@@ -70,5 +70,21 @@ const url = absolutePage(locale, slug, section);
     min-block-size: var(--bar);
     margin-inline: auto;
     padding: 8px var(--margin);
+  }
+
+  .bar[data-section='launcher'] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    background: var(--md-surface);
+    box-shadow: 0 0 0 100vmax var(--md-surface);
+    clip-path: inset(0 -100vmax);
+  }
+
+  @media (max-width: 400px) {
+    .bar {
+      gap: 4px;
+      padding-inline: 8px;
+    }
   }
 </style>

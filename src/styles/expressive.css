@@ -37,6 +37,8 @@
 }
 
 .places .get {
+  justify-content: center;
+  min-inline-size: var(--target);
   gap: 6px;
   background: var(--md-primary);
   color: var(--md-on-primary);
@@ -95,7 +97,7 @@
   }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 559px) {
   .bar .brand > span {
     position: absolute;
     inline-size: 1px;
@@ -106,5 +108,21 @@
 
   .places a {
     padding-inline: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .places a {
+    padding-inline: 8px;
+  }
+
+  .places + .icon-button {
+    margin-inline-end: -8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .places .get .icon {
+    display: none;
   }
 }

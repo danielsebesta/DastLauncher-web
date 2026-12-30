@@ -10,18 +10,16 @@ export interface Pose {
 const pose = (scale: number, ry: number, rz = 0, rx = 0.02, y = 0, x = 0): Pose => ({ scale, x, y, rx, ry, rz });
 
 export const POSES: Record<string, Pose> = {
-  hero: pose(1, -0.36, 0.05),
-  rail: pose(1, 0.34, -0.03),
-  popup: pose(1, -0.3, 0.03),
-  search: pose(1, 0.32, -0.05),
-  day: pose(1.42, -0.18, 0, 0.1, -0.2),
+  hero: pose(1.1, -0.34, 0.05, 0.02, 0.07),
+  popup: pose(1.85, -0.24, 0.03, 0.04, -0.38),
+  search: pose(1.62, 0.24, -0.03, -0.04, 0.29),
+  day: pose(1.7, -0.3, 0.06, 0.04, -0.3),
   looks: pose(0.95, 0),
-  get: pose(1, -0.28, 0.04),
+  get: pose(1.1, 0.3, -0.04, 0.02, 0.07),
 };
 
 export const ENTRANCES: Record<string, Partial<Pose>> = {
   hero: { y: -0.08, scale: -0.05 },
-  rail: { y: -0.22 },
   popup: { scale: -0.1, rz: 0.08 },
   search: { ry: 0.55 },
   day: { y: -0.25 },

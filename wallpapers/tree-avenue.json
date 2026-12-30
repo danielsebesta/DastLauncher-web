@@ -1,11 +1,11 @@
 {
   "name": {
-    "en": "Tree avenue",
-    "ar": "ممر الأشجار",
+    "en": "Tree-lined avenue",
+    "ar": "طريق تصطفّ الأشجار على جانبيه",
     "cs": "Alej",
     "de": "Allee",
-    "es": "Alameda",
-    "fr": "Allée d’arbres",
+    "es": "Avenida arbolada",
+    "fr": "Allée bordée d’arbres",
     "he": "שדרת עצים",
     "hu": "Fasor",
     "it": "Viale alberato",
@@ -14,7 +14,7 @@
     "pt-BR": "Alameda",
     "sk": "Aleja",
     "tr": "Ağaçlı yol",
-    "uk": "Алея"
+    "uk": "Алея дерев"
   },
   "collection": "hammershoi",
   "color": "orange",

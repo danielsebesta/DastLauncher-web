@@ -1,0 +1,89 @@
+---
+import Badges from '../Badges.astro';
+import Verify from '../Verify.astro';
+import DownloadApk from './DownloadApk.astro';
+import PhoneStage from './PhoneStage.astro';
+import QrCode from './QrCode.astro';
+import type { popularity } from '../../lib/github';
+import type { Locale } from '../../lib/locale';
+import type { Translator } from '../../lib/strings';
+
+interface Props {
+  locale: Locale;
+  strings: Translator;
+  counts: Awaited<typeof popularity>;
+}
+
+const { locale, strings, counts } = Astro.props;
+---
+
+<section id="install" class="part" aria-labelledby="install-title">
+  <div class="wrap">
+    <PhoneStage phone="get" screen="home.webp" alt={strings.text('launcher.homeAlt')} hasArt />
+    <div class="copy">
+      <h2 id="install-title">{strings.text('launcher.installTitle')}</h2>
+      <p class="lead">{strings.text('launcher.installBody')}</p>
+      <DownloadApk locale={locale} strings={strings} counts={counts} />
+      <Badges locale={locale} strings={strings} counts={counts} />
+      <figure>
+        <QrCode label="https://dastlauncher.app" />
+        <figcaption>
+          {strings.text('launcher.scan')}
+          <bdi>dastlauncher.app</bdi>
+        </figcaption>
+      </figure>
+      <Verify strings={strings} version={counts?.version} sha256={counts?.sha256} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .part {
+    overflow: visible;
+  }
+
+  .wrap {
+    --slot-height: min(80svh, 720px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  figure {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-inline-size: 28rem;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 4px;
+    font: var(--title-large);
+    text-wrap: balance;
+  }
+
+  bdi {
+    color: var(--md-primary);
+    font: var(--title-medium);
+  }
+
+  @media (max-width: 859px) {
+    .wrap {
+      --slot-height: min(68svh, 520px);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .copy {
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 859px), (hover: none) {
+    figure {
+      display: none;
+    }
+  }
+</style>

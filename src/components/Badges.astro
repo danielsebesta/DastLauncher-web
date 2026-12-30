@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import github from '../assets/badges/github.png';
 import obtainium from '../assets/badges/obtainium.png';
+import uptodown from '../assets/badges/uptodown.png';
 import zapstore from '../assets/badges/zapstore.png';
-import { LAUNCHER, OBTAINIUM, RELEASES, ZAPSTORE } from '../lib/links';
+import { LAUNCHER, OBTAINIUM, RELEASES, UPTODOWN, ZAPSTORE } from '../lib/links';
 import type { Locale } from '../lib/locale';
 import type { Translator } from '../lib/strings';
 
@@ -20,6 +21,7 @@ const badges = [
   { href: RELEASES, image: github, alt: strings.text('launcher.installAction') },
   { href: OBTAINIUM, image: obtainium, alt: strings.text('launcher.obtainium') },
   { href: ZAPSTORE, image: zapstore, alt: strings.text('launcher.zapstore') },
+  { href: UPTODOWN, image: uptodown, alt: strings.text('launcher.uptodown'), padded: false },
 ];
 const totals = counts
   ? ([
@@ -31,9 +33,16 @@ const totals = counts
 
 <div class="badges">
   {
-    badges.map(({ href, image, alt }) => (
-      <a href={href}>
-        <Image src={image} alt={alt} width={155} height={60} densities={[2, 3]} format="webp" />
+    badges.map(({ href, image, alt, padded = true }) => (
+      <a class:list={['badge', { unpadded: !padded }]} href={href}>
+        <Image
+          src={image}
+          alt={alt}
+          width={padded ? 155 : image.width}
+          height={padded ? 60 : image.height}
+          {...(padded ? { densities: [2, 3] } : {})}
+          format="webp"
+        />
       </a>
     ))
   }
@@ -54,23 +63,103 @@ const totals = counts
 
 <style>
   .badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 155px));
+    inline-size: min(calc(100% + 20px), 620px);
     margin: -10px;
   }
 
-  a {
-    display: block;
-    border-radius: 12px;
+  .badge {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-block-size: var(--target);
+    border-radius: 16px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--md-primary-fixed) 22%, transparent);
+    transition: transform var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial);
   }
 
-  img {
-    display: block;
+  .badge :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .unpadded :global(img) {
+    inline-size: 75%;
+  }
+
+  .badge::before,
+  .badge::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 7px;
+    opacity: 0;
+    transition: opacity var(--spring-default-effects-duration) var(--spring-default-effects);
+  }
+
+  .badge::before {
+    z-index: -1;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--md-primary) 60%, transparent);
+  }
+
+  .badge::after {
+    background: var(--md-primary-fixed);
+  }
+
+  .unpadded::before,
+  .unpadded::after {
+    inset-inline: 12.5%;
+  }
+
+  .badge:focus-visible {
+    outline-offset: -5px;
+  }
+
+  @media (hover: hover) {
+    .badge:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .badge:hover::before {
+      opacity: 1;
+    }
+
+    .badge:hover::after {
+      opacity: 0.08;
+    }
+  }
+
+  .badge:active {
+    transform: scale(0.94);
+  }
+
+  .badge:active::before {
+    opacity: 0;
+  }
+
+  .badge:active::after {
+    opacity: 0.2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge:hover,
+    .badge:active {
+      transform: none;
+    }
   }
 
   .totals {
     display: flex;
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 1200px) {
+    .badges {
+      grid-template-columns: repeat(4, minmax(0, 155px));
+    }
   }
 
   .total {

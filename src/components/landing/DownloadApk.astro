@@ -1,0 +1,46 @@
+---
+import Icon from '../Icon.astro';
+import type { popularity } from '../../lib/github';
+import { RELEASES } from '../../lib/links';
+import type { Locale } from '../../lib/locale';
+import type { Translator } from '../../lib/strings';
+
+interface Props {
+  locale: Locale;
+  strings: Translator;
+  counts: Awaited<typeof popularity>;
+}
+
+const { locale, strings, counts } = Astro.props;
+const megabytes = new Intl.NumberFormat(locale.lang, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 0 });
+const facts = [counts?.version, counts?.size && megabytes.format(counts.size / 1_000_000)].filter(Boolean);
+---
+
+<a class="button primary state" href={counts?.apk ?? RELEASES}>
+  <Icon name="download" />
+  <span>
+    {strings.text('launcher.primary')}
+    {facts.length > 0 && <small>{facts.map((fact, index) => <>{index > 0 && ' · '}<bdi>{fact}</bdi></>)}</small>}
+  </span>
+</a>
+
+<style>
+  a {
+    gap: 14px;
+    min-block-size: 72px;
+    padding: 12px 36px 12px 28px;
+    border-radius: 36px;
+    font: var(--title-large);
+    text-align: start;
+  }
+
+  a:dir(rtl) {
+    padding-inline: 28px 36px;
+  }
+
+  small {
+    display: block;
+    font: var(--label-large);
+    opacity: 0.86;
+  }
+</style>
