@@ -1,20 +1,20 @@
 {
   "name": {
-    "en": "Crimson Floral Panel",
+    "en": "Crimson floral panel",
     "ar": "لوحة زهور قرمزية",
     "cs": "Karmínový květinový panel",
-    "de": "Karmesinrotes Blumenpanel",
+    "de": "Karmesinrotes Paneel mit Blumenmuster",
     "es": "Panel floral carmesí",
     "fr": "Panneau floral cramoisi",
-    "he": "פאנל פרחים ארגמן",
-    "hu": "Bíbor virágpanel",
+    "he": "לוח פרחים בגוון ארגמן",
+    "hu": "Karmazsinvörös virágmintás panel",
     "it": "Pannello floreale cremisi",
     "nl": "Karmijnrood bloemenpaneel",
-    "pl": "Karmazynowy panel kwiatowy",
+    "pl": "Karmazynowy panel z motywem kwiatowym",
     "pt-BR": "Painel floral carmim",
     "sk": "Karmínový kvetinový panel",
-    "tr": "Kırmızı çiçek paneli",
-    "uk": "Кармінова квіткова панель"
+    "tr": "Koyu kırmızı çiçek desenli pano",
+    "uk": "Кармінове панно з квітами"
   },
   "collection": "patterns",
   "color": "red",

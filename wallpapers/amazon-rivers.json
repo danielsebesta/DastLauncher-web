@@ -1,6 +1,6 @@
 {
   "name": {
-    "en": "Amazon river network",
+    "en": "Amazon River network",
     "ar": "شبكة أنهار الأمازون",
     "cs": "Říční síť Amazonky",
     "de": "Amazonas-Flussnetz",
@@ -8,12 +8,12 @@
     "fr": "Réseau fluvial de l’Amazone",
     "he": "רשת נהרות האמזונס",
     "hu": "Az Amazonas folyóhálózata",
-    "it": "Rete fluviale dell’Amazzonia",
+    "it": "Rete fluviale del Rio delle Amazzoni",
     "nl": "Riviernetwerk van de Amazone",
     "pl": "Sieć rzeczna Amazonki",
     "pt-BR": "Rede fluvial do Amazonas",
     "sk": "Riečna sieť Amazonky",
-    "tr": "Amazon nehir ağı",
+    "tr": "Amazon Nehri ve kolları",
     "uk": "Річкова мережа Амазонки"
   },
   "collection": "cartography",
