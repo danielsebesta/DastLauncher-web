@@ -1,0 +1,80 @@
+---
+import type { Translator } from '../../lib/strings';
+
+interface Props {
+  strings: Translator;
+}
+
+const { strings } = Astro.props;
+---
+
+<section id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <div class="panel">
+      <h2 id="privacy-title">
+        <span class="zero">0</span>{' '}
+        <span>{strings.text('launcher.privacyLabel')}</span>
+      </h2>
+      <p>{strings.text('launcher.privacyBody')}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.25rem, 3.5vw, 2.75rem);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--shape-panel);
+    background: var(--md-surface-container-low);
+    color: var(--md-on-surface);
+  }
+
+  h2 {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    font: var(--headline-large);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    hyphens: auto;
+  }
+
+  .zero {
+    display: grid;
+    place-items: center;
+    inline-size: clamp(3.25rem, 6vw, 5.25rem);
+    aspect-ratio: 1;
+    border-radius: calc(var(--shape-panel) / 2);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    font: var(--display-section);
+    letter-spacing: normal;
+  }
+
+  p {
+    max-inline-size: 58ch;
+    color: var(--md-on-surface-variant);
+    font: var(--body-landing);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 859px) {
+    .panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    h2 {
+      font: 600 clamp(1.5rem, 4vw, 2rem) / 1.18 var(--font-display);
+    }
+  }
+</style>

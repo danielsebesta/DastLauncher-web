@@ -1,0 +1,115 @@
+---
+import Icon from '../Icon.astro';
+import { file } from '../../lib/links';
+import { RAIL_LOOK } from '../../lib/showcase';
+import type { Translator } from '../../lib/strings';
+
+interface Props {
+  strings: Translator;
+}
+
+const { strings } = Astro.props;
+const capture = file(`landing/media/${RAIL_LOOK}/`);
+---
+
+<section id="rail" class="part" aria-labelledby="rail-title">
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="rail-title">{strings.text('launcher.railTitle')}</h2>
+      <p class="lead" id="rail-description">{strings.text('launcher.railBody')}</p>
+    </div>
+    <div class="recording">
+      <video
+        aria-labelledby="rail-title"
+        aria-describedby="rail-description"
+        controls
+        muted
+        playsinline
+        preload="none"
+        poster={capture + 'rail-active.webp'}
+        width="720"
+        height="1600"
+      >
+        <source src={capture + 'rail.mp4'} type="video/mp4" />
+      </video>
+      <button class="play button primary state" type="button" hidden>
+        <Icon name="play" />
+        {strings.text('launcher.railVideo')}
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#rail video');
+  const play = document.querySelector<HTMLButtonElement>('#rail .play');
+
+  if (video && play) {
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      play.hidden = true;
+      void video.play().catch(() => undefined);
+    }, { once: true });
+  }
+</script>
+
+<style>
+  .part {
+    background: var(--md-surface-container-low);
+  }
+
+  .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  h2 {
+    max-inline-size: 15ch;
+  }
+
+  .recording {
+    position: relative;
+    justify-self: center;
+    inline-size: min(100%, 17.5rem);
+  }
+
+  video {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 9 / 20;
+    border-radius: 24px;
+    background: var(--md-surface-container-high);
+    border: 1px solid var(--md-outline-variant);
+  }
+
+  .play {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 16px;
+    gap: 8px;
+    inline-size: max-content;
+    max-inline-size: calc(100% - 24px);
+    min-block-size: var(--target);
+    padding-inline: 16px;
+    margin-inline: auto;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .play[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 859px) {
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recording {
+      inline-size: min(100%, 15rem);
+    }
+  }
+</style>

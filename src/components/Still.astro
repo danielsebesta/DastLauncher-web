@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { screen, alt, loading = 'lazy' } = Astro.props;
-const still = (look: string) => file(`landing/media/${look}/${screen.replace('.mp4', '.webp')}`);
+const still = (look: string) => file(`landing/media/${look}/${screen}`);
 ---
 
 <picture>
   <source srcset={still(NIGHT_LOOK)} media="(prefers-color-scheme: dark) and (scripting: enabled)" />
-  <img src={still(DAY_LOOK)} alt={alt} width="720" height="1600" loading={loading} />
+  <img src={still(DAY_LOOK)} alt={alt} width="720" height="1600" loading={loading} draggable="false" />
 </picture>
 
 <style>
@@ -32,5 +32,6 @@ const still = (look: string) => file(`landing/media/${look}/${screen.replace('.m
 
   :global([data-drawn]) img {
     opacity: 0;
+    pointer-events: none;
   }
 </style>

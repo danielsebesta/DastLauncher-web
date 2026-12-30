@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { popularity } from '../lib/github';
 import { RELEASES, file, pageLink, type Section } from '../lib/links';
 import type { Locale } from '../lib/locale';
 import type { Translator } from '../lib/strings';
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { locale, strings, section } = Astro.props;
+const apk = (await popularity)?.apk ?? RELEASES;
 ---
 
 <a class="brand state" href={pageLink(locale, '', 'launcher')} aria-label="DastLauncher">
@@ -21,7 +23,7 @@ const { locale, strings, section } = Astro.props;
   <a class="state" href={pageLink(locale)} aria-current={section === 'wallpapers' ? 'page' : undefined}>
     {strings.text('launcher.wallpapersNav')}
   </a>
-  <a class="get state" href={RELEASES} aria-label={`${strings.text('launcher.primary')} (APK)`}>
+  <a class="get state" href={apk} aria-label={`${strings.text('launcher.primary')} (APK)`}>
     <Icon name="download" />
     <span>APK</span>
   </a>

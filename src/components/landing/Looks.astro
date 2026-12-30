@@ -1,0 +1,252 @@
+---
+import { Image } from 'astro:assets';
+import PhoneStage from './PhoneStage.astro';
+import type { Locale } from '../../lib/locale';
+import { showcase } from '../../lib/showcase';
+import type { Translator } from '../../lib/strings';
+import { nameIn } from '../../lib/wallpapers';
+
+interface Props {
+  locale: Locale;
+  strings: Translator;
+}
+
+const { locale, strings } = Astro.props;
+---
+
+<section id="wallpapers" class="part" aria-labelledby="wallpapers-title">
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="wallpapers-title">{strings.text('launcher.wallpapersTitle')}</h2>
+      <p class="lead">{strings.text('launcher.wallpapersBody')}</p>
+    </div>
+    <div class="picks" role="group" aria-label={strings.text('launcher.looksLabel')}>
+      {
+        showcase.map((wallpaper) => (
+          <div class="pick state" data-pick={wallpaper.slug} title={nameIn(locale, wallpaper)}>
+            <Image src={wallpaper.image} alt="" widths={[112, 160]} sizes="(max-width: 859px) 72px, 48px" format="webp" />
+            <span aria-hidden="true">{nameIn(locale, wallpaper)}</span>
+            <i class="selected" aria-hidden="true" />
+            <label class="hit" for={`look-${wallpaper.slug}`} aria-hidden="true" />
+            <button type="button" class="hit" aria-label={nameIn(locale, wallpaper)} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="preview">
+      <div class="backdrop" aria-hidden="true">
+        {
+          showcase.map((wallpaper) => (
+            <div class="art" data-art={wallpaper.slug}>
+              <Image src={wallpaper.image} alt="" widths={[480, 720]} sizes="(max-width: 599px) 100vw, 600px" format="webp" quality={72} />
+              <span>{nameIn(locale, wallpaper)}</span>
+            </div>
+          ))
+        }
+      </div>
+      <PhoneStage phone="looks" screen="home.webp" alt={strings.text('launcher.homeAlt')} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    --slot-height: min(56svh, 540px);
+    gap: 32px;
+  }
+
+  .copy {
+    justify-self: center;
+    justify-items: center;
+    max-inline-size: 44rem;
+    text-align: center;
+  }
+
+  .preview {
+    inline-size: 100%;
+    max-inline-size: 64rem;
+    justify-self: center;
+  }
+
+  .picks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .pick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 64px;
+    padding-block: 8px;
+    padding-inline: 8px 20px;
+    border-radius: var(--look-shape, 32px);
+    background: var(--look-surface, var(--md-surface-container-high));
+    color: var(--look-color, var(--md-on-surface));
+    font: var(--title-medium);
+    transition:
+      border-radius var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial),
+      background-color var(--spring-default-effects-duration) var(--spring-default-effects);
+  }
+
+  .pick :global(img) {
+    inline-size: 48px;
+    block-size: 48px;
+    border-radius: 24px;
+    object-fit: cover;
+  }
+
+  .hit {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+  }
+
+  button:not([aria-pressed]),
+  .pick:has([aria-pressed]) label {
+    display: none;
+  }
+
+  .backdrop,
+  .selected {
+    display: none;
+  }
+
+  @media (max-width: 859px) {
+    .wrap {
+      --slot-height: clamp(310px, 52svh, 405px);
+      gap: 16px;
+    }
+
+    .copy {
+      justify-self: start;
+      justify-items: start;
+      text-align: start;
+      margin-block-end: 8px;
+    }
+
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--target), 1fr));
+      gap: 6px;
+      inline-size: 100%;
+      max-inline-size: 30rem;
+      justify-self: center;
+    }
+
+    .pick {
+      display: block;
+      min-block-size: var(--target);
+      aspect-ratio: 4 / 5;
+      padding: 4px;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 calc(2px * var(--look-selected, 0)) var(--md-primary);
+    }
+
+    .pick span {
+      display: none;
+    }
+
+    .pick :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: 12px;
+    }
+
+    .selected {
+      position: absolute;
+      inset-block-end: 7px;
+      inset-inline-end: 7px;
+      display: grid;
+      place-items: center;
+      inline-size: 22px;
+      block-size: 22px;
+      border-radius: 50%;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      opacity: var(--look-selected, 0);
+    }
+
+    .selected::before {
+      content: '';
+      inline-size: 10px;
+      block-size: 6px;
+      border: solid currentcolor;
+      border-width: 0 0 2px 2px;
+      rotate: -45deg;
+      translate: 0 -1px;
+    }
+
+    .preview {
+      position: relative;
+      max-inline-size: 38rem;
+      inline-size: 100%;
+      justify-self: center;
+    }
+
+    .backdrop {
+      display: block;
+      position: absolute;
+      inset: 0;
+      border-radius: var(--shape-panel);
+      background: var(--md-primary-container);
+      overflow: clip;
+    }
+
+    .art {
+      display: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .art :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      filter: blur(2px);
+      scale: 1.025;
+    }
+
+    .art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.56));
+    }
+
+    .art span {
+      position: absolute;
+      z-index: 1;
+      inset-block-end: 12px;
+      inset-inline: 16px;
+      justify-self: center;
+      padding: 5px 12px;
+      border-radius: 16px;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      font: var(--label-large);
+      text-align: center;
+    }
+
+    .preview :global(picture img) {
+      block-size: 77%;
+      translate: -50% -54%;
+    }
+
+    .preview :global(.slot[data-drawn] canvas) {
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    .preview :global(.slot) {
+      z-index: 0;
+    }
+  }
+</style>

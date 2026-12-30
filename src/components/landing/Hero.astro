@@ -1,0 +1,209 @@
+---
+import { Image } from 'astro:assets';
+import DownloadApk from './DownloadApk.astro';
+import PhoneStage from './PhoneStage.astro';
+import type { popularity } from '../../lib/github';
+import type { Locale } from '../../lib/locale';
+import { NIGHT_LOOK, showcase } from '../../lib/showcase';
+import type { Translator } from '../../lib/strings';
+import { nameIn } from '../../lib/wallpapers';
+
+interface Props {
+  locale: Locale;
+  strings: Translator;
+  counts: Awaited<typeof popularity>;
+}
+
+const { locale, strings, counts } = Astro.props;
+---
+
+<section class="hero" data-enter aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="copy">
+      <h1 id="hero-title">{strings.text('launcher.heading')}</h1>
+      <p class="lead">{strings.text('launcher.intro')}</p>
+      <div class="actions">
+        <DownloadApk locale={locale} strings={strings} counts={counts} />
+        <a class="button secondary state" href="#gallery">{strings.text('launcher.secondary')}</a>
+      </div>
+      <p class="fact">{strings.text('launcher.fact')}</p>
+    </div>
+    <div class="stage">
+      <PhoneStage phone="hero" screen="rail.mp4" poster="home.webp" alt={strings.text('launcher.homeAlt')} loading="eager" hasArt />
+      <fieldset>
+        <legend class="visually-hidden">{strings.text('launcher.looksLabel')}</legend>
+        {
+          showcase.map((wallpaper, index) => (
+            <label title={nameIn(locale, wallpaper)}>
+              <input type="radio" name="look" id={`look-${wallpaper.slug}`} value={wallpaper.slug} aria-label={nameIn(locale, wallpaper)} checked={index === 0} />
+              <Image src={wallpaper.image} alt="" widths={[112]} sizes="56px" format="webp" />
+            </label>
+          ))
+        }
+      </fieldset>
+      <script is:inline define:vars={{ night: `look-${NIGHT_LOOK}` }}>
+        if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById(night).checked = true;
+      </script>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    align-items: center;
+    min-block-size: min(calc(100svh - var(--bar)), 960px);
+    padding-block: 16px 32px;
+  }
+
+  .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  h1 {
+    font: var(--display-hero);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    font-size: 1.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-block-start: 8px;
+  }
+
+  .stage {
+    --slot-height: min(calc(100svh - var(--bar) - 104px), 780px);
+    position: relative;
+    margin-block-start: 56px;
+  }
+
+  fieldset {
+    position: absolute;
+    inset-block-end: 20px;
+    inset-inline: 0;
+    display: flex;
+    gap: 4px;
+    inline-size: fit-content;
+    margin: 0 auto;
+    padding: 8px;
+    border: 0;
+    border-radius: 36px;
+    background: var(--md-surface-container-high);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.32);
+  }
+
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label :global(img) {
+    inline-size: 46px;
+    block-size: 46px;
+    border-radius: 23px;
+    object-fit: cover;
+    pointer-events: none;
+    transition:
+      border-radius var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial),
+      scale var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial);
+  }
+
+  label:hover :global(img) {
+    border-radius: 16px;
+    scale: 1.06;
+  }
+
+  input:checked + :global(img) {
+    border-radius: 14px;
+    outline: 3px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible + :global(img) {
+    outline: 3px solid var(--md-on-surface);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .copy > *,
+    .stage {
+      animation: rise 700ms var(--spring-standard-default-spatial) backwards calc(var(--i, 0) * 80ms);
+    }
+
+    .copy > :nth-child(2) {
+      --i: 1;
+    }
+
+    .copy > :nth-child(3) {
+      --i: 2;
+    }
+
+    .copy > :nth-child(4) {
+      --i: 3;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+
+  @media (max-width: 859px) {
+    .hero {
+      min-block-size: 0;
+      padding-block: 24px;
+    }
+
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lead {
+      font-size: 1.125rem;
+    }
+
+    .stage {
+      --slot-height: min(78svh, 600px);
+      margin-block-start: 40px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .actions,
+    .actions > :global(*) {
+      inline-size: 100%;
+    }
+
+    label {
+      inline-size: clamp(var(--target), 13vw, 56px);
+      block-size: 60px;
+    }
+
+    label :global(img) {
+      inline-size: calc(100% - 10px);
+      block-size: 50px;
+      border-radius: 14px;
+    }
+  }
+</style>

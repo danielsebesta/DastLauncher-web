@@ -10,6 +10,7 @@ export const VIRUSTOTAL = 'https://www.virustotal.com/gui/file/';
 export const PACKAGE = 'dev.sebesta.dastlauncher';
 export const CERTIFICATE = '9b09716513c6a5b1893cd80c769c30f1f2e9b383e9baeefcf8c96dbf6a738917';
 export const ZAPSTORE = `https://zapstore.dev/apps/${PACKAGE}`;
+export const UPTODOWN = 'https://dastlauncher.en.uptodown.com/android';
 export const OBTAINIUM = `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/${LAUNCHER}`;
 
 export const file = (path: string) => `${import.meta.env.BASE_URL}${path}`;
