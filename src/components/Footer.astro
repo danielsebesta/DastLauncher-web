@@ -1,6 +1,6 @@
 ---
 import Origin from './Origin.astro';
-import { LAUNCHER, REPOSITORY, file, pageLink, type Section } from '../lib/links';
+import { LAUNCHER, PRIVACY, REPOSITORY, file, pageLink, type Section } from '../lib/links';
 import type { Locale } from '../lib/locale';
 import type { Source } from '../lib/sources';
 import type { Translator } from '../lib/strings';
@@ -15,6 +15,7 @@ interface Props {
 const { locale, strings, source, section = 'wallpapers' } = Astro.props;
 const links = [
   { href: pageLink(locale), text: strings.text('launcher.wallpapersNav') },
+  { href: PRIVACY, text: strings.text('footer.privacy') },
   { href: LAUNCHER, text: strings.text('footer.source') },
   { href: REPOSITORY, text: strings.text('footer.website') },
   { href: file('fonts/allo-OFL.txt'), text: strings.text('footer.font') },

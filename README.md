@@ -34,6 +34,7 @@ npm run dev
 |---|---|
 | `/` | Launcher language choice |
 | `/<locale>/` | Localized launcher landing page |
+| `/privacy/` | Privacy policy from `docs/privacy.md` in the launcher repository |
 | `/wallpapers/` | Gallery language choice |
 | `/wallpapers/<locale>/` | Localized wallpaper gallery |
 | `/wallpapers/<locale>/<slug>/` | Wallpaper detail |
