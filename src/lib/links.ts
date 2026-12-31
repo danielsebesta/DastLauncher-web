@@ -14,6 +14,7 @@ export const UPTODOWN = 'https://dastlauncher.en.uptodown.com/android';
 export const OBTAINIUM = `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/${LAUNCHER}`;
 
 export const file = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+export const PRIVACY = file('privacy/');
 export const pageLink = (locale: Locale, slug = '', section: Section = 'wallpapers') => {
   const prefix = section === 'wallpapers' ? 'wallpapers/' : '';
   const detail = slug ? `${slug}/` : '';

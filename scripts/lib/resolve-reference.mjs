@@ -1,6 +1,8 @@
 import { BASE, ORIGIN } from './site.mjs';
 
 const LINK_HOST = 'github.com';
+const DOCS_HOST = 'docs.github.com';
+const CONTACT = 'mailto:daniel@sebesta.dev';
 const OBTAINIUM_HOST = 'apps.obtainium.imranr.dev';
 const VIRUSTOTAL_HOST = 'www.virustotal.com';
 const ZAPSTORE_HOST = 'zapstore.dev';
@@ -32,7 +34,8 @@ function problemWithForeignAddress(kind, address, url, sources) {
   const isAllowedLink =
     sources.has(address) ||
     address === UPTODOWN_PAGE ||
-    (url.protocol === 'https:' && [LINK_HOST, OBTAINIUM_HOST, VIRUSTOTAL_HOST, ZAPSTORE_HOST].includes(url.hostname));
+    address === CONTACT ||
+    (url.protocol === 'https:' && [LINK_HOST, DOCS_HOST, OBTAINIUM_HOST, VIRUSTOTAL_HOST, ZAPSTORE_HOST].includes(url.hostname));
   return isAllowedLink
     ? null
     : `The external link "${address}" is not on the allowlist.`;

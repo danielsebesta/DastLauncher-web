@@ -23,7 +23,7 @@ Rules for coding agents and people working in this repository. [README.md](READM
 1. **The pictures are the gallery.** No hero, no slogans, no feature cards, no theme switch in the wallpaper gallery. The localized launcher landing page may have a hero, feature sections and an install/privacy story; this exception does not apply to the gallery.
 2. **Adding a wallpaper means adding its two files.** Never write code that needs another edit for a new one.
 3. **It works without JavaScript.** Scripts only improve it, and all of them together stay under 3 kB. The one exception is the 3D phone on the launcher page: it loads only there, only with WebGL 2 and motion allowed, and stays under 700 kB.
-4. **No request to another origin.** No analytics, no web fonts from elsewhere. Plain links to github.com, to the Obtainium add-app redirect, to the app pages on Zapstore and Uptodown, to the VirusTotal report of the APK and to the source of a wallpaper are fine.
+4. **No request to another origin.** No analytics, no web fonts from elsewhere. Plain links to github.com and docs.github.com, to the contact address, to the Obtainium add-app redirect, to the app pages on Zapstore and Uptodown, to the VirusTotal report of the APK and to the source of a wallpaper are fine.
 5. **No UI library, no Tailwind, no client framework.** The site is Astro with its own CSS.
 6. **Every address uses the site helpers.** Astro does not add the base path to links you write; use the helpers in `src/lib/links.ts`. The production base is `/`, with the gallery under `/wallpapers/`. GitHub Pages is strict about letter case and the closing slash.
 7. **Colours, type, shapes and motion come from the tokens in `src/styles/`.** The page of a wallpaper takes its colours from the `seed` in its JSON file.
@@ -35,7 +35,7 @@ Rules for coding agents and people working in this repository. [README.md](READM
 
 - No comments in code. Names carry the meaning, and the reasoning goes into the commit message.
 - Small files and small functions. No dead code, no TODOs, no placeholder text.
-- English everywhere except in translations. Every visible text is a key in `src/i18n/`, in all languages; only the 404 page is English.
+- English everywhere except in translations. Every visible text is a key in `src/i18n/`, in all languages; only the 404 page and the privacy policy are English. The policy comes from `docs/privacy.md` in the launcher repository when the site is built, so change it there.
 - Exact versions in `package.json`, with the lockfile committed. TypeScript stays on version 6 until `@astrojs/check` accepts 7.
 - Actions are pinned to a commit, with the version in a comment behind it.
 

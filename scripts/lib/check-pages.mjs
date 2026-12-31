@@ -5,6 +5,7 @@ import { addressOf } from './site.mjs';
 const DEFAULT_LANGUAGE = 'x-default';
 const NOT_FOUND = '404.html';
 const HOME = 'index.html';
+const PRIVACY = 'privacy/index.html';
 
 export function expectedPages(slugs) {
   const localized = LOCALES.flatMap(({ path, lang, dir }) => [
@@ -30,6 +31,7 @@ export function expectedPages(slugs) {
       social: true,
       mirrors: 'wallpapers/en/index.html',
     },
+    { file: PRIVACY, section: 'launcher', slug: '', lang: 'en', dir: 'ltr', social: false, englishOnly: true },
     { file: NOT_FOUND, section: 'launcher', slug: '', lang: 'en', dir: 'ltr', social: false },
     ...localized,
   ];
@@ -86,10 +88,14 @@ function checkImages({ images }, add) {
   }
 }
 
-function checkAddresses({ file, mirrors, section, slug, canonicals, alternates }, pages, add) {
+function checkAddresses({ file, mirrors, section, slug, canonicals, alternates, englishOnly }, pages, add) {
   const own = addressOf(mirrors ?? file);
   if (canonicals.length !== 1 || canonicals[0] !== own) {
     add(`The canonical address is "${canonicals.join('", "')}" instead of "${own}".`);
+  }
+  if (englishOnly) {
+    if (alternates.length > 0) add('The page has hreflang links, but it exists only in English.');
+    return;
   }
   const listed = Object.fromEntries(alternates);
   if (alternates.length !== Object.keys(listed).length) add('A language is listed twice in the hreflang links.');

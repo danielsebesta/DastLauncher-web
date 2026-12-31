@@ -1,0 +1,94 @@
+---
+import { getEntry, render } from 'astro:content';
+import Footer from '../components/Footer.astro';
+import SiteBar from '../components/SiteBar.astro';
+import Document from '../layouts/Document.astro';
+import { PRIVACY, absoluteFile } from '../lib/links';
+import { LOCALES } from '../lib/locales.mjs';
+import { stringsFor } from '../lib/strings';
+
+const locale = LOCALES[0]!;
+const strings = stringsFor(locale);
+const policy = await getEntry('policies', 'privacy');
+if (!policy) throw new Error('The privacy policy is missing');
+const { Content } = await render(policy);
+---
+
+<Document
+  lang={locale.lang}
+  title="Privacy Policy – DastLauncher"
+  description="What DastLauncher saves on your phone, which permissions it uses, and why your data never leaves your device."
+>
+  <link slot="head" rel="canonical" href={absoluteFile(PRIVACY)} />
+  <header>
+    <a class="skip-link" href="#top">{strings.text('skip.link')}</a>
+    <SiteBar locale={locale} strings={strings} section="launcher" />
+  </header>
+  <main id="top">
+    <Content />
+  </main>
+  <Footer locale={locale} strings={strings} section="launcher" />
+</Document>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-inline-size: calc(var(--page, 1200px) + 2 * var(--margin));
+    min-block-size: var(--bar);
+    margin-inline: auto;
+    padding: 8px var(--margin);
+  }
+
+  main {
+    max-inline-size: calc(44rem + 2 * var(--margin));
+    margin-inline: auto;
+    padding: 24px var(--margin) 48px;
+    font: var(--body-landing);
+  }
+
+  main :global(:is(h1, h2)) {
+    text-wrap: balance;
+  }
+
+  main :global(h1) {
+    font: var(--headline-large);
+  }
+
+  main :global(h2) {
+    margin-block: 40px 12px;
+    font: var(--title-large);
+  }
+
+  main :global(:is(p, ul, table)) {
+    margin-block-start: 16px;
+  }
+
+  main :global(h2 + *) {
+    margin-block-start: 0;
+  }
+
+  main :global(ul) {
+    display: grid;
+    gap: 8px;
+    padding-inline-start: 24px;
+    list-style: disc;
+  }
+
+  main :global(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  main :global(:is(th, td)) {
+    padding: 12px 16px 12px 0;
+    border-block-end: 1px solid var(--md-outline-variant);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  main :global(td:first-child) {
+    inline-size: 38%;
+  }
+</style>
