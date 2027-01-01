@@ -1,4 +1,4 @@
-import { schemeFrom } from './scheme';
+import { declarations, schemeFrom } from './scheme';
 import { wallpapers } from './wallpapers';
 
 export const DAY_LOOK = 'comet';
@@ -18,14 +18,9 @@ export const showcase = SHOWN.flatMap(({ slug, darkSeed }) => {
   return [darkSeed && wallpaper.dark ? { ...wallpaper, image: wallpaper.dark, seed: darkSeed } : wallpaper];
 });
 
-const roles = (seed: string, isDark: boolean) =>
-  Object.entries(schemeFrom(seed, isDark))
-    .map(([role, hex]) => `--md-${role}:${hex}`)
-    .join(';');
-
 export function showcaseCss() {
   const rules = (isDark: boolean) =>
-    showcase.map(({ slug, seed }) => `:root:has(#look-${slug}:checked){${roles(seed, isDark)}}`).join('');
+    showcase.map(({ slug, seed }) => `:root:has(#look-${slug}:checked){${declarations(schemeFrom(seed, isDark))}}`).join('');
   const chosen = (part: (slug: string) => string) =>
     showcase.map(({ slug }) => `:root:has(#look-${slug}:checked) ${part(slug)}`).join();
   return [

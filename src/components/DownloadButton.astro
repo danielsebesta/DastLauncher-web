@@ -15,15 +15,16 @@ interface Props {
 const { locale, strings, variant } = Astro.props;
 const { width, height } = variant.image;
 const { size } = await stat(variant.original);
+const isSmall = size < 1_000_000;
 const readableSize = new Intl.NumberFormat(locale.lang, {
   style: 'unit',
-  unit: 'kilobyte',
-  maximumFractionDigits: 0,
-}).format(size / 1000);
+  unit: isSmall ? 'kilobyte' : 'megabyte',
+  maximumFractionDigits: isSmall ? 0 : 1,
+}).format(size / (isSmall ? 1000 : 1_000_000));
 ---
 
 <div>
-  <a class="state" href={file(`wallpapers/download/${variant.download}`)} download={variant.download}>
+  <a class="button primary state" href={file(`wallpapers/download/${variant.download}`)} download={variant.download}>
     <Icon name="download" />
     {strings.text('detail.download')}
   </a>
@@ -37,23 +38,7 @@ const readableSize = new Intl.NumberFormat(locale.lang, {
   }
 
   a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     gap: 8px;
-    min-block-size: 56px;
-    padding: 8px 24px;
-    border-radius: 28px;
-    background: var(--md-primary);
-    color: var(--md-on-primary);
-    font: var(--title-medium);
-    text-decoration: none;
-    transition: border-radius var(--spring-expressive-fast-spatial-duration)
-      var(--spring-expressive-fast-spatial);
-  }
-
-  a:active {
-    border-radius: 12px;
   }
 
   bdi {

@@ -118,6 +118,12 @@ const { locale, strings } = Astro.props;
     display: none;
   }
 
+  @media (min-width: 860px) {
+    :global([data-stage]) .wrap {
+      --slot-height: min(56svh, 24rem, 37vw);
+    }
+  }
+
   @media (max-width: 859px) {
     .wrap {
       --slot-height: clamp(310px, 52svh, 405px);
