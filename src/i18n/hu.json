@@ -73,6 +73,7 @@
   "language.label": "Nyelv",
   "footer.origin": "A háttérképek forrását az egyes képek oldalán találja.",
   "footer.licence": "A képek bármire szabadon felhasználhatók (CC0).",
+  "footer.whatsNew": "Újdonságok",
   "footer.privacy": "Adatvédelmi szabályzat",
   "footer.source": "Forráskód",
   "footer.font": "Betűtípus licence",
@@ -94,7 +95,7 @@
   "launcher.galleryBody": "Minden háttérkép ingyenes (CC0).",
   "launcher.homeAlt": "DastLauncher-kezdőképernyő kedvenc alkalmazásokkal és betűsávval",
   "launcher.searchAlt": "A DastLauncher akkor is megtalálja az alkalmazást, ha elgépelte a nevét",
-  "launcher.footer": "Nyílt forráskódú alkalmazás Apache-2.0 licenccel, Android 10-re és újabb verziókra.",
+  "launcher.listed": "Ezeken a listákon szerepel",
   "footer.website": "A webhely forráskódja",
   "launcher.looksLabel": "Háttérkép",
   "launcher.railTitle": "Alkalmazások egy mozdulattal",
@@ -115,6 +116,5 @@
   "launcher.downloads": "APK-letöltések: {n}",
   "launcher.stars": "GitHub-csillagok: {n}",
   "launcher.more": "Mappákba rendezheti az alkalmazásokat, egymásra helyezheti a widgeteket, valamint saját betűtípusokat és ikoncsomagokat választhat. A DastLauncher támogatja a munkahelyi profilt. A saját kedvencekkel és elrejtett alkalmazásokkal beállított módok ütemezés szerint, NFC-címkével vagy a Ne zavarjanak móddal indulnak.",
-  "launcher.wallpapersNav": "Háttérképek",
   "launcher.turn": "A 3D-s telefont húzással vagy a bal és jobb nyílbillentyűvel forgathatja. A plusz billentyűvel nagyíthat, a mínusz billentyűvel kicsinyíthet, a 0-val pedig visszaállíthatja az eredeti nézetet."
 }

@@ -74,6 +74,7 @@
   "language.label": "Idioma",
   "footer.origin": "Veja a origem de cada imagem na página dela.",
   "footer.licence": "Você pode usar as imagens para o que quiser (CC0).",
+  "footer.whatsNew": "Novidades",
   "footer.privacy": "Política de privacidade",
   "footer.source": "Código-fonte",
   "footer.font": "Licença da fonte",
@@ -95,7 +96,7 @@
   "launcher.galleryBody": "Todos os papéis de parede são gratuitos (CC0).",
   "launcher.homeAlt": "Tela inicial do DastLauncher com favoritos e índice alfabético",
   "launcher.searchAlt": "O DastLauncher encontra um app mesmo com um erro de digitação no nome",
-  "launcher.footer": "Código aberto sob a licença Apache-2.0 para Android 10 ou superior.",
+  "launcher.listed": "Incluído em",
   "footer.website": "Código-fonte do site",
   "launcher.looksLabel": "Papel de parede",
   "launcher.railTitle": "Encontre um app com um gesto",
@@ -116,6 +117,5 @@
   "launcher.downloads": "Downloads do APK: {n}",
   "launcher.stars": "Estrelas no GitHub: {n}",
   "launcher.more": "Agrupe apps em pastas, empilhe widgets ou escolha suas fontes e pacotes de ícones. O DastLauncher funciona com perfil de trabalho. Cada modo tem seus próprios favoritos e apps ocultos e é ativado por horário, com uma tag NFC ou com o Não perturbe.",
-  "launcher.wallpapersNav": "Papéis de parede",
   "launcher.turn": "Arraste ou use as setas para a esquerda e para a direita para girar o celular em 3D. Use as teclas de mais e menos para ajustar o zoom e pressione 0 para restaurar a visualização inicial."
 }

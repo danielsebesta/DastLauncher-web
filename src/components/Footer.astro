@@ -1,36 +1,27 @@
 ---
-import Origin from './Origin.astro';
-import { LAUNCHER, PRIVACY, REPOSITORY, file, pageLink, type Section } from '../lib/links';
+import { LAUNCHER, LICENSE, LISTS, PRIVACY, RELEASE_NOTES, REPOSITORY, file, pageLink, type Section } from '../lib/links';
 import type { Locale } from '../lib/locale';
-import type { Source } from '../lib/sources';
 import type { Translator } from '../lib/strings';
 
 interface Props {
   locale: Locale;
   strings: Translator;
-  source?: Source;
   section?: Section;
 }
 
-const { locale, strings, source, section = 'wallpapers' } = Astro.props;
+const { locale, strings, section } = Astro.props;
 const links = [
-  { href: pageLink(locale), text: strings.text('launcher.wallpapersNav') },
+  { href: pageLink(locale), text: strings.text('gallery.heading') },
+  { href: RELEASE_NOTES, text: strings.text('footer.whatsNew') },
   { href: PRIVACY, text: strings.text('footer.privacy') },
   { href: LAUNCHER, text: strings.text('footer.source') },
+  { href: LICENSE, text: 'Apache-2.0' },
   { href: REPOSITORY, text: strings.text('footer.website') },
   { href: file('fonts/allo-OFL.txt'), text: strings.text('footer.font') },
 ];
 ---
 
 <footer>
-  {
-    section === 'wallpapers' && (
-      <p class="credit">
-        {source ? <Origin strings={strings} source={source} /> : strings.text('footer.origin')}{' '}
-        {strings.text('footer.licence')}
-      </p>
-    )
-  }
   <div class="row">
     <a class="brand state" href={pageLink(locale, '', 'launcher')}>
       <img src={file('icon.svg')} alt="" width="36" height="36" />
@@ -40,7 +31,16 @@ const links = [
       {links.map(({ href, text }) => <li><a href={href}>{text}</a></li>)}
     </ul>
   </div>
-  <p>{strings.text('launcher.footer')}</p>
+  {
+    section === 'launcher' && (
+      <div class="listed">
+        <span>{strings.text('launcher.listed')}</span>
+        <ul>
+          {Object.entries(LISTS).map(([name, href]) => <li><a href={href}><bdi>{name}</bdi></a></li>)}
+        </ul>
+      </div>
+    )
+  }
 </footer>
 
 <style>
@@ -49,19 +49,20 @@ const links = [
     margin-inline: auto;
     padding: 32px var(--margin) 24px;
     color: var(--md-on-surface-variant);
-    font: var(--body-medium);
+    font: var(--label-large);
   }
 
-  .credit {
-    margin-block-end: 24px;
-  }
-
-  .row {
+  .row,
+  .listed,
+  ul {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    column-gap: 24px;
+  }
+
+  .row {
     justify-content: space-between;
-    gap: 8px 24px;
     padding-block: 16px;
     border-block-start: 1px solid var(--md-outline-variant);
   }
@@ -70,19 +71,12 @@ const links = [
     margin-inline-start: -8px;
   }
 
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 24px;
-  }
-
   li a {
     display: flex;
     align-items: center;
     justify-content: center;
     min-block-size: var(--target);
     min-inline-size: var(--target);
-    font: var(--label-large);
     text-decoration: none;
   }
 

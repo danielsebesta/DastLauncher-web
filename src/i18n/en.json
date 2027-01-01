@@ -73,6 +73,7 @@
   "language.label": "Language",
   "footer.origin": "You’ll find the source on each wallpaper’s page.",
   "footer.licence": "You can use these wallpapers for any purpose (CC0).",
+  "footer.whatsNew": "What’s new",
   "footer.privacy": "Privacy policy",
   "footer.source": "Source code",
   "footer.font": "Font license",
@@ -94,7 +95,7 @@
   "launcher.galleryBody": "Every wallpaper is free to use (CC0).",
   "launcher.homeAlt": "DastLauncher home screen with favorite apps and the alphabet rail",
   "launcher.searchAlt": "DastLauncher finds an app even though its name is misspelled",
-  "launcher.footer": "Open source under Apache-2.0 for Android 10 and newer.",
+  "launcher.listed": "Listed in",
   "footer.website": "Website source",
   "launcher.looksLabel": "Wallpaper",
   "launcher.railTitle": "Find an app in one swipe",
@@ -115,6 +116,5 @@
   "launcher.downloads": "APK downloads: {n}",
   "launcher.stars": "GitHub stars: {n}",
   "launcher.more": "Group apps in folders, stack widgets, and choose your own fonts and icon packs. DastLauncher supports work profiles. Modes with their own favorites and hidden apps start on a schedule, with an NFC tag, or with Do Not Disturb.",
-  "launcher.wallpapersNav": "Wallpapers",
   "launcher.turn": "Drag or use the left and right arrow keys to rotate the 3D phone. Press plus or minus to zoom and 0 to reset."
 }

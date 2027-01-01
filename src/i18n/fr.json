@@ -74,6 +74,7 @@
   "language.label": "Langue",
   "footer.origin": "L’origine de chaque image est indiquée sur sa page.",
   "footer.licence": "Vous pouvez utiliser ces images gratuitement, quel que soit l’usage (CC0).",
+  "footer.whatsNew": "Nouveautés",
   "footer.privacy": "Politique de confidentialité",
   "footer.source": "Code source",
   "footer.font": "Licence de la police",
@@ -95,7 +96,7 @@
   "launcher.galleryBody": "Tous les fonds d’écran sont gratuits (CC0).",
   "launcher.homeAlt": "Écran d’accueil de DastLauncher avec favoris et index alphabétique",
   "launcher.searchAlt": "DastLauncher trouve une appli malgré une faute de frappe dans son nom",
-  "launcher.footer": "Logiciel open source sous licence Apache-2.0 pour Android 10 et les versions ultérieures.",
+  "launcher.listed": "Répertorié dans",
   "footer.website": "Code source du site",
   "launcher.looksLabel": "Fond d’écran",
   "launcher.railTitle": "Trouvez une application d’un geste",
@@ -116,6 +117,5 @@
   "launcher.downloads": "Téléchargements de l’APK : {n}",
   "launcher.stars": "Étoiles GitHub : {n}",
   "launcher.more": "Regroupez vos applis dans des dossiers, empilez des widgets ou choisissez vos polices et vos packs d’icônes. DastLauncher prend en charge le profil professionnel. Les modes, avec leurs propres favoris et applis masquées, s’activent selon un horaire, avec un tag NFC ou avec le mode Ne pas déranger.",
-  "launcher.wallpapersNav": "Fonds d’écran",
   "launcher.turn": "Téléphone en 3D. Faites-le tourner avec les flèches gauche et droite ou en le faisant glisser. Zoomez avec les touches plus et moins. Appuyez sur 0 pour réinitialiser la vue."
 }

@@ -75,6 +75,7 @@
   "language.label": "Język",
   "footer.origin": "Źródło każdej tapety znajdziesz na jej stronie.",
   "footer.licence": "Tych tapet możesz używać w dowolnym celu (CC0).",
+  "footer.whatsNew": "Co nowego",
   "footer.privacy": "Polityka prywatności",
   "footer.source": "Kod źródłowy",
   "footer.font": "Licencja czcionki",
@@ -96,7 +97,7 @@
   "launcher.galleryBody": "Wszystkie tapety są darmowe (CC0).",
   "launcher.homeAlt": "Ekran główny DastLaunchera z ulubionymi aplikacjami i paskiem alfabetu",
   "launcher.searchAlt": "DastLauncher znajduje aplikację mimo literówki w nazwie",
-  "launcher.footer": "Otwarty kod źródłowy na licencji Apache-2.0. Działa na Androidzie 10 i nowszych wersjach.",
+  "launcher.listed": "Na listach",
   "footer.website": "Kod źródłowy witryny",
   "launcher.looksLabel": "Tapeta",
   "launcher.railTitle": "Znajdź aplikację jednym gestem",
@@ -117,6 +118,5 @@
   "launcher.downloads": "Liczba pobrań pliku APK: {n}",
   "launcher.stars": "Gwiazdki na GitHubie: {n}",
   "launcher.more": "Grupuj aplikacje w folderach, układaj widgety w stosy i wybieraj własne czcionki oraz pakiety ikon. DastLauncher obsługuje profil służbowy. Tryby z własnymi ulubionymi i ukrytymi aplikacjami włączają się według harmonogramu, tagiem NFC lub z trybem „Nie przeszkadzać”.",
-  "launcher.wallpapersNav": "Tapety",
   "launcher.turn": "Obracaj model 3D telefonu, przeciągając go lub naciskając klawisze strzałek w lewo i w prawo. Klawisze plus i minus zmieniają powiększenie, a 0 przywraca widok początkowy."
 }

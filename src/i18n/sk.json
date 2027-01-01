@@ -75,6 +75,7 @@
   "language.label": "Jazyk",
   "footer.origin": "Zdroj každého obrázka nájdete na jeho stránke.",
   "footer.licence": "Tieto tapety môžete použiť na akýkoľvek účel (CC0).",
+  "footer.whatsNew": "Čo je nové",
   "footer.privacy": "Zásady ochrany súkromia",
   "footer.source": "Zdrojový kód",
   "footer.font": "Licencia písma",
@@ -96,7 +97,7 @@
   "launcher.galleryBody": "Všetky sú zadarmo (CC0).",
   "launcher.homeAlt": "Domovská obrazovka DastLaunchera s obľúbenými aplikáciami a abecednou lištou",
   "launcher.searchAlt": "DastLauncher našiel aplikáciu aj s preklepom v názve",
-  "launcher.footer": "Aplikácia s otvoreným zdrojovým kódom pod licenciou Apache-2.0 pre Android 10 a novšie verzie.",
+  "launcher.listed": "Nájdete aj v zoznamoch",
   "footer.website": "Zdrojový kód webu",
   "launcher.looksLabel": "Tapeta",
   "launcher.railTitle": "K aplikáciám jedným ťahom",
@@ -117,6 +118,5 @@
   "launcher.downloads": "Stiahnutia APK: {n}",
   "launcher.stars": "Hviezdy na GitHube: {n}",
   "launcher.more": "Zoskupte aplikácie do priečinkov, pridajte widgety do zásobníkov alebo si vyberte vlastné písma a balíky ikon. DastLauncher podporuje pracovný profil. Režimy s vlastnými obľúbenými a skrytými aplikáciami sa zapnú podľa času, štítkom NFC alebo s režimom Nerušiť.",
-  "launcher.wallpapersNav": "Tapety",
   "launcher.turn": "3D model telefónu otočíte šípkami doľava a doprava alebo ťahaním. Klávesmi plus a mínus ho priblížite a oddialite. Klávesom 0 obnovíte pôvodný pohľad."
 }

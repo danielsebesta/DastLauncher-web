@@ -77,6 +77,7 @@
   "language.label": "اللغة",
   "footer.origin": "ستجد مصدر كل خلفية في صفحتها.",
   "footer.licence": "يمكنك استخدام هذه الخلفيات لأي غرض (CC0).",
+  "footer.whatsNew": "ما الجديد",
   "footer.privacy": "سياسة الخصوصية",
   "footer.source": "الرمز المصدري",
   "footer.font": "ترخيص الخط",
@@ -98,7 +99,7 @@
   "launcher.galleryBody": "جميع الخلفيات مجانية (CC0).",
   "launcher.homeAlt": "شاشة DastLauncher الرئيسية مع التطبيقات المفضلة وشريط الحروف",
   "launcher.searchAlt": "يعثر DastLauncher على تطبيق رغم وجود خطأ في كتابة اسمه",
-  "launcher.footer": "مفتوح المصدر بترخيص Apache-2.0، ويعمل على Android 10 والإصدارات الأحدث.",
+  "launcher.listed": "مدرج في",
   "footer.website": "الرمز المصدري للموقع",
   "launcher.looksLabel": "الخلفية",
   "launcher.railTitle": "اعثر على تطبيقك بحركة واحدة",
@@ -119,6 +120,5 @@
   "launcher.downloads": "تنزيلات APK: {n}",
   "launcher.stars": "نجوم GitHub: {n}",
   "launcher.more": "اجمع التطبيقات في مجلدات، أو ضع الأدوات بعضها فوق بعض، أو اختر خطوطك وحزم الأيقونات التي تفضّلها. يدعم DastLauncher ملف العمل. لكل وضع مفضلاته وتطبيقاته المخفية، ويبدأ حسب جدول زمني أو ببطاقة NFC أو مع «عدم الإزعاج».",
-  "launcher.wallpapersNav": "الخلفيات",
   "launcher.turn": "لتدوير الهاتف ثلاثي الأبعاد، اسحبه أو استخدم مفتاحي السهمين الأيمن والأيسر. استخدم مفتاحي الجمع والطرح للتكبير والتصغير، واضغط على 0 لإعادة الضبط."
 }

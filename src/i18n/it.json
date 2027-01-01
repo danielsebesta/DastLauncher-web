@@ -74,6 +74,7 @@
   "language.label": "Lingua",
   "footer.origin": "Trovi la fonte di ogni sfondo nella pagina dedicata.",
   "footer.licence": "Puoi usare le immagini liberamente per qualsiasi scopo (CC0).",
+  "footer.whatsNew": "Novità",
   "footer.privacy": "Informativa sulla privacy",
   "footer.source": "Codice sorgente",
   "footer.font": "Licenza del carattere",
@@ -95,7 +96,7 @@
   "launcher.galleryBody": "Tutti gli sfondi sono gratuiti (CC0).",
   "launcher.homeAlt": "Schermata Home di DastLauncher con preferiti e indice alfabetico",
   "launcher.searchAlt": "DastLauncher trova un’app anche se il nome contiene un errore di battitura",
-  "launcher.footer": "Open source con licenza Apache-2.0 per Android 10 e versioni successive.",
+  "launcher.listed": "Presente in",
   "footer.website": "Codice sorgente del sito",
   "launcher.looksLabel": "Sfondo",
   "launcher.railTitle": "Trova un’app con un gesto",
@@ -116,6 +117,5 @@
   "launcher.downloads": "Download dell’APK: {n}",
   "launcher.stars": "Stelle su GitHub: {n}",
   "launcher.more": "Raggruppa le app in cartelle, impila i widget o scegli i caratteri e i pacchetti di icone che preferisci. DastLauncher supporta i profili di lavoro. Ogni modalità ha i suoi preferiti e le sue app nascoste e si attiva a orario, con un tag NFC o con la funzione Non disturbare.",
-  "launcher.wallpapersNav": "Sfondi",
   "launcher.turn": "Trascina il telefono 3D o usa i tasti freccia sinistra e destra per ruotarlo. Usa i tasti più e meno per lo zoom e premi 0 per tornare alla vista iniziale."
 }

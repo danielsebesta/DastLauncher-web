@@ -10,7 +10,6 @@ import { COLLECTIONS } from '../../lib/collections';
 import { COLORS } from '../../lib/colors';
 import { absolutePage, file } from '../../lib/links';
 import type { Locale } from '../../lib/locale';
-import { shapeCss } from '../../lib/shapes';
 import { stringsFor } from '../../lib/strings';
 import { wallpapers } from '../../lib/wallpapers';
 
@@ -44,7 +43,7 @@ const hidden = COLORS.flatMap((color) => {
   description={description}
   image={{ src: file('wallpapers/og/gallery.jpg'), alt: title }}
 >
-  <style is:inline slot="head" set:html={`${hidden}{display:none}${shapeCss()}`}></style>
+  <style is:inline slot="head" set:html={`${hidden}{display:none}`}></style>
   <StructuredData
     slot="head"
     data={{
@@ -59,29 +58,21 @@ const hidden = COLORS.flatMap((color) => {
   {isRoot && <RootLanguage slot="head" />}
   <SiteBar slot="bar" locale={locale} strings={strings} section="wallpapers" />
   <main id="top">
-    <header class="intro" data-enter>
-      <div>
-        <h1>{strings.text('gallery.heading')}</h1>
-        <p>{strings.count(wallpapers.length)} · CC0</p>
-      </div>
-      <span class="shape" data-shape="hero" aria-hidden="true"></span>
+    <header class="intro">
+      <h1>{strings.text('gallery.heading')}</h1>
+      <p>{strings.count(wallpapers.length)} · CC0</p>
     </header>
+    <ColorFilter strings={strings} wallpapers={wallpapers} />
+    <CollectionLinks strings={strings} collections={collections.map(({ id }) => id)} />
     {
-      wallpapers.length > 0 ? (
-        <>
-          <ColorFilter strings={strings} wallpapers={wallpapers} />
-          <CollectionLinks strings={strings} collections={collections.map(({ id }) => id)} />
-          {collections.map(({ id, members }, index) => (
-            <section aria-labelledby={id} data-collection={id}>
-              <h2 id={id}>{strings.text(`collection.${id}`)}</h2>
-              <WallpaperGrid locale={locale} wallpapers={members} isFirst={index === 0} />
-            </section>
-          ))}
-        </>
-      ) : (
-        <p>{strings.count(0)}</p>
-      )
+      collections.map(({ id, members }, index) => (
+        <section aria-labelledby={id} data-collection={id}>
+          <h2 id={id}>{strings.text(`collection.${id}`)}</h2>
+          <WallpaperGrid locale={locale} wallpapers={members} isFirst={index === 0} />
+        </section>
+      ))
     }
+    <p class="credit">{strings.text('footer.origin')} {strings.text('footer.licence')}</p>
   </main>
 </Page>
 
@@ -93,10 +84,6 @@ const hidden = COLORS.flatMap((color) => {
   }
 
   .intro {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
     padding-block: 32px 24px;
   }
 
@@ -106,21 +93,9 @@ const hidden = COLORS.flatMap((color) => {
   }
 
   .intro p {
-    display: inline-block;
     margin-block-start: 12px;
-    padding: 8px 16px;
-    border-radius: 20px;
-    background: var(--md-surface-container-high);
+    color: var(--md-on-surface-variant);
     font: var(--title-medium);
-  }
-
-  .shape {
-    flex: none;
-    inline-size: clamp(72px, 14vw, 168px);
-    aspect-ratio: 1;
-    background: var(--md-primary-container);
-    animation: turn linear both;
-    animation-timeline: scroll();
   }
 
   h2 {
@@ -130,21 +105,10 @@ const hidden = COLORS.flatMap((color) => {
     letter-spacing: -0.025em;
   }
 
-  [data-enter] > div {
-    animation: rise var(--spring-standard-default-spatial-duration) var(--spring-standard-default-spatial) both;
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      translate: 0 16px;
-    }
-  }
-
-  @keyframes turn {
-    to {
-      rotate: 360deg;
-    }
+  .credit {
+    margin-block-start: 40px;
+    color: var(--md-on-surface-variant);
+    font: var(--body-medium);
   }
 
   @media (max-width: 599px) {
@@ -161,13 +125,6 @@ const hidden = COLORS.flatMap((color) => {
   @media (min-width: 600px) {
     h2 {
       scroll-margin-block-start: 16px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .shape,
-    [data-enter] > div {
-      animation: none;
     }
   }
 </style>

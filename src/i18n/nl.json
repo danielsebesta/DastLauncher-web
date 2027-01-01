@@ -73,6 +73,7 @@
   "language.label": "Taal",
   "footer.origin": "Op de pagina van elke afbeelding zie je waar die vandaan komt.",
   "footer.licence": "Je mag de afbeeldingen voor elk doel vrij gebruiken (CC0).",
+  "footer.whatsNew": "Wat is er nieuw",
   "footer.privacy": "Privacybeleid",
   "footer.source": "Broncode",
   "footer.font": "Lettertypelicentie",
@@ -94,7 +95,7 @@
   "launcher.galleryBody": "Alle achtergronden zijn gratis (CC0).",
   "launcher.homeAlt": "DastLauncher-startscherm met favorieten en een alfabetbalk",
   "launcher.searchAlt": "DastLauncher vindt een app ondanks een typefout in de naam",
-  "launcher.footer": "Open source onder Apache-2.0 voor Android 10 en nieuwer.",
+  "launcher.listed": "Opgenomen in",
   "footer.website": "Broncode van de website",
   "launcher.looksLabel": "Achtergrond",
   "launcher.railTitle": "Vind een app met één veeg",
@@ -115,6 +116,5 @@
   "launcher.downloads": "APK-downloads: {n}",
   "launcher.stars": "GitHub-sterren: {n}",
   "launcher.more": "Zet apps in mappen, stapel widgets of kies je eigen lettertypen en pictogrampakketten. DastLauncher ondersteunt werkprofielen. Modi met eigen favorieten en verborgen apps starten volgens een schema, met een NFC-tag of met ‘Niet storen’.",
-  "launcher.wallpapersNav": "Achtergronden",
   "launcher.turn": "Draai de 3D-telefoon door te slepen of met de pijltoetsen naar links en rechts. Druk op plus of min om te zoomen en op 0 om de weergave te herstellen."
 }

@@ -73,6 +73,7 @@
   "language.label": "Dil",
   "footer.origin": "Her görselin kaynağı kendi sayfasında yazar.",
   "footer.licence": "Görselleri istediğiniz amaçla serbestçe kullanabilirsiniz (CC0).",
+  "footer.whatsNew": "Yenilikler",
   "footer.privacy": "Gizlilik politikası",
   "footer.source": "Kaynak kodu",
   "footer.font": "Yazı tipi lisansı",
@@ -94,7 +95,7 @@
   "launcher.galleryBody": "Tüm duvar kâğıtları ücretsizdir (CC0).",
   "launcher.homeAlt": "Favori uygulamaların ve alfabe çubuğunun göründüğü DastLauncher ana ekranı",
   "launcher.searchAlt": "DastLauncher, adı yanlış yazılan uygulamayı buluyor",
-  "launcher.footer": "Android 10 ve sonraki sürümler için Apache-2.0 lisanslı açık kaynaklı uygulama.",
+  "launcher.listed": "Yer aldığı listeler",
   "footer.website": "Web sitesinin kaynak kodu",
   "launcher.looksLabel": "Duvar kâğıdı",
   "launcher.railTitle": "Uygulamanızı tek hareketle bulun",
@@ -115,6 +116,5 @@
   "launcher.downloads": "APK indirme sayısı: {n}",
   "launcher.stars": "GitHub yıldız sayısı: {n}",
   "launcher.more": "Uygulamaları klasörlerde gruplayabilir, widget’ları üst üste koyabilir veya kendi yazı tiplerinizi ve simge paketlerinizi seçebilirsiniz. DastLauncher iş profilini destekler. Kendi favorileri ve gizli uygulamaları olan modlar belirli saatlerde, bir NFC etiketiyle veya Rahatsız Etmeyin ile başlar.",
-  "launcher.wallpapersNav": "Duvar kâğıtları",
   "launcher.turn": "3B telefonu döndürmek için sol ve sağ ok tuşlarını kullanın veya telefonu sürükleyin. Yakınlaştırmak ve uzaklaştırmak için artı ve eksi tuşlarına, sıfırlamak için 0 tuşuna basın."
 }

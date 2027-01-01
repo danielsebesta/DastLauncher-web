@@ -73,6 +73,7 @@
   "language.label": "Sprache",
   "footer.origin": "Die Quelle findest du auf der Seite des jeweiligen Hintergrundbilds.",
   "footer.licence": "Du darfst die Bilder für jeden Zweck frei verwenden (CC0).",
+  "footer.whatsNew": "Neuerungen",
   "footer.privacy": "Datenschutzerklärung",
   "footer.source": "Quellcode",
   "footer.font": "Lizenz der Schriftart",
@@ -94,7 +95,7 @@
   "launcher.galleryBody": "Alle Hintergründe sind kostenlos (CC0).",
   "launcher.homeAlt": "DastLauncher-Startbildschirm mit Favoriten und Buchstabenleiste",
   "launcher.searchAlt": "DastLauncher findet eine App trotz eines Tippfehlers im Namen",
-  "launcher.footer": "Open Source unter Apache-2.0 für Android 10 und neuer.",
+  "launcher.listed": "Gelistet in",
   "footer.website": "Quellcode der Website",
   "launcher.looksLabel": "Hintergrund",
   "launcher.railTitle": "Mit einer Bewegung zur App",
@@ -115,6 +116,5 @@
   "launcher.downloads": "APK-Downloads: {n}",
   "launcher.stars": "GitHub-Sterne: {n}",
   "launcher.more": "Du kannst Apps in Ordnern gruppieren, Widgets stapeln und eigene Schriftarten und Symbolpakete verwenden. DastLauncher unterstützt Arbeitsprofile. Modi mit eigenen Favoriten und ausgeblendeten Apps starten nach Zeitplan, per NFC-Tag oder mit „Bitte nicht stören“.",
-  "launcher.wallpapersNav": "Hintergründe",
   "launcher.turn": "Ziehe am 3D-Smartphone oder drücke die linke oder rechte Pfeiltaste, um es zu drehen. Mit Plus und Minus zoomst du. Mit 0 setzt du die Ansicht zurück."
 }

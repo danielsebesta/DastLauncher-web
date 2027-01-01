@@ -74,6 +74,7 @@
   "language.label": "שפה",
   "footer.origin": "מקור כל תמונה מצוין בעמוד שלה.",
   "footer.licence": "אפשר להשתמש בתמונות בחופשיות לכל מטרה (CC0).",
+  "footer.whatsNew": "מה חדש",
   "footer.privacy": "מדיניות פרטיות",
   "footer.source": "קוד מקור",
   "footer.font": "רישיון הגופן",
@@ -95,7 +96,7 @@
   "launcher.galleryBody": "כל הטפטים בחינם (CC0).",
   "launcher.homeAlt": "מסך הבית של DastLauncher עם מועדפים ופס האלפבית",
   "launcher.searchAlt": "DastLauncher מוצא אפליקציה גם עם שגיאת הקלדה בשם",
-  "launcher.footer": "קוד פתוח ברישיון Apache-2.0 לאנדרואיד 10 וגרסאות חדשות יותר.",
+  "launcher.listed": "מופיע ברשימות",
   "footer.website": "קוד המקור של האתר",
   "launcher.looksLabel": "טפט",
   "launcher.railTitle": "מצאו אפליקציה בתנועה אחת",
@@ -116,6 +117,5 @@
   "launcher.downloads": "הורדות APK: {n}",
   "launcher.stars": "כוכבים ב־GitHub: {n}",
   "launcher.more": "אפשר לקבץ אפליקציות בתיקיות, לשלב כמה וידג׳טים במקבץ ולבחור גופנים וחבילות סמלים משלכם. DastLauncher תומך בפרופיל עבודה. מצבים עם מועדפים ואפליקציות מוסתרות משלהם מופעלים לפי לוח זמנים, בעזרת תג NFC או עם ״נא לא להפריע״.",
-  "launcher.wallpapersNav": "טפטים",
   "launcher.turn": "כדי לסובב את הטלפון התלת־ממדי, גררו אותו או השתמשו במקשי החצים ימינה ושמאלה. לחצו על פלוס להגדלה, על מינוס להקטנה ועל 0 לאיפוס."
 }
