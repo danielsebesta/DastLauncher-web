@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import DownloadApk from './DownloadApk.astro';
 import PhoneStage from './PhoneStage.astro';
 import type { popularity } from '../../lib/github';
+import { LAUNCHER } from '../../lib/links';
 import type { Locale } from '../../lib/locale';
 import { NIGHT_LOOK, showcase } from '../../lib/showcase';
 import type { Translator } from '../../lib/strings';
@@ -17,14 +18,14 @@ interface Props {
 const { locale, strings, counts } = Astro.props;
 ---
 
-<section class="hero" data-enter aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="copy">
       <h1 id="hero-title">{strings.text('launcher.heading')}</h1>
-      <p class="lead">{strings.text('launcher.intro')}</p>
+      <p class="lead">{strings.text('launcher.description')}</p>
       <div class="actions">
         <DownloadApk locale={locale} strings={strings} counts={counts} />
-        <a class="button secondary state" href="#gallery">{strings.text('launcher.secondary')}</a>
+        <a class="button secondary state" href={LAUNCHER}>{strings.text('footer.source')}</a>
       </div>
       <p class="fact">{strings.text('launcher.fact')}</p>
     </div>

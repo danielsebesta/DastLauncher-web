@@ -21,9 +21,9 @@ const apk = (await popularity)?.apk ?? RELEASES;
 </a>
 <nav class="places" aria-label="DastLauncher">
   <a class="state" href={pageLink(locale)} aria-current={section === 'wallpapers' ? 'page' : undefined}>
-    {strings.text('launcher.wallpapersNav')}
+    {strings.text('gallery.heading')}
   </a>
-  <a class="get state" href={apk} aria-label={`${strings.text('launcher.primary')} (APK)`}>
+  <a class="get state" href={apk} aria-label={strings.text('launcher.primary')}>
     <Icon name="download" />
     <span>APK</span>
   </a>

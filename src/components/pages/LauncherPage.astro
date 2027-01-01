@@ -32,7 +32,7 @@ const counts = await popularity;
   strings={strings}
   title={title}
   description={strings.text('launcher.description')}
-  image={{ src: file('og/launcher.jpg'), alt: strings.text('launcher.homeAlt') }}
+  image={{ src: file('og/launcher.jpg'), alt: title }}
   section="launcher"
 >
   <style is:inline slot="head" set:html={showcaseCss()}></style>
@@ -118,7 +118,6 @@ const counts = await popularity;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    min-block-size: min(100svh, 960px);
     padding-block: 96px;
     overflow: clip;
   }
@@ -132,10 +131,6 @@ const counts = await popularity;
     max-inline-size: calc(1200px + 2 * var(--margin));
     margin-inline: auto;
     padding-inline: var(--margin);
-  }
-
-  .band .wrap {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
 
   .copy {
@@ -165,16 +160,11 @@ const counts = await popularity;
 
   @media (max-width: 859px) {
     .part {
-      min-block-size: 0;
       padding-block: 64px;
     }
 
     .wrap {
       gap: 32px;
-    }
-
-    .band .wrap {
-      grid-template-columns: minmax(0, 1fr);
     }
 
     .copy {

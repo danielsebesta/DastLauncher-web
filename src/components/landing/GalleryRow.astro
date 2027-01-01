@@ -12,7 +12,6 @@ interface Props {
 }
 
 const { locale, strings } = Astro.props;
-const total = new Intl.NumberFormat(locale.lang).format(wallpapers.length);
 ---
 
 <section id="gallery" class="part" aria-labelledby="gallery-title">
@@ -22,15 +21,14 @@ const total = new Intl.NumberFormat(locale.lang).format(wallpapers.length);
         <h2 id="gallery-title">{strings.count(wallpapers.length)}</h2>
         <p class="lead">{strings.text('launcher.galleryBody')}</p>
       </div>
-      <a class="button secondary state" href={pageLink(locale)}>{strings.text('launcher.browse').replace('{n}', total)}</a>
+      <a class="button secondary state" href={pageLink(locale)}>{strings.text('detail.back')}</a>
     </div>
     <ul>
       {
         highlights.map(({ wallpaper, focus }) => (
           <li>
-            <a href={pageLink(locale, wallpaper.slug)}>
-              <Image src={wallpaper.image} alt="" widths={[360, 720]} sizes="(min-width: 860px) 330px, 50vw" format="webp" quality={70} style={`object-position:${focus}`} />
-              <span>{nameIn(locale, wallpaper)}</span>
+            <a class="tile state" href={pageLink(locale, wallpaper.slug)}>
+              <Image src={wallpaper.image} alt={nameIn(locale, wallpaper)} widths={[360, 720]} sizes="(min-width: 1248px) 187px, (min-width: 860px) 16vw, (min-width: 600px) 33vw, 50vw" format="webp" quality={70} style={`object-position:${focus}`} />
             </a>
           </li>
         ))
@@ -53,84 +51,33 @@ const total = new Intl.NumberFormat(locale.lang).format(wallpapers.length);
   }
 
   ul {
-    display: flex;
-    gap: 8px;
-    block-size: min(60svh, 560px);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
   }
 
-  li {
-    flex: 1 1 0;
-    min-inline-size: 0;
-    transition: flex-grow 500ms var(--spring-standard-default-spatial);
-  }
-
-  li:hover,
-  li:focus-within,
-  ul:not(:hover, :focus-within) li:first-child {
-    flex-grow: 3.2;
-  }
-
-  a:not(.button) {
-    position: relative;
+  .tile {
     display: block;
-    block-size: 100%;
+    aspect-ratio: 9 / 20;
     overflow: clip;
     border-radius: 32px;
     background: var(--md-surface-container-high);
     color: #fff;
-    text-decoration: none;
   }
 
-  a :global(img) {
-    position: absolute;
-    inset: 0;
+  .tile :global(img) {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
   }
 
-  a:not(.button) span {
-    position: absolute;
-    inset-block-end: 16px;
-    inset-inline-start: 16px;
-    max-inline-size: calc(100% - 32px);
-    padding: 10px 16px;
-    border-radius: 20px;
-    background: var(--md-surface);
-    color: var(--md-on-surface);
-    font: var(--title-medium);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: clip;
-    opacity: 0;
-    transition: opacity var(--spring-default-effects-duration) var(--spring-default-effects);
-  }
-
-  li:hover span,
-  li:focus-within span,
-  ul:not(:hover, :focus-within) li:first-child span {
-    opacity: 1;
-  }
-
-  @media (max-width: 859px), (hover: none) {
+  @media (max-width: 859px) {
     ul {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-      block-size: auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    a:not(.button) {
-      aspect-ratio: 4 / 5;
-      border-radius: 28px;
-    }
-
-    a:not(.button) span {
-      inset-block-end: 10px;
-      inset-inline-start: 10px;
-      max-inline-size: calc(100% - 20px);
-      padding: 8px 12px;
-      font: var(--label-large);
-      opacity: 1;
+    .tile {
+      aspect-ratio: 3 / 4;
     }
   }
 
@@ -141,42 +88,11 @@ const total = new Intl.NumberFormat(locale.lang).format(wallpapers.length);
 
     ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     li:nth-child(n + 5) {
       display: none;
-    }
-
-    a:not(.button) {
-      aspect-ratio: 3 / 4;
-      border-radius: 24px;
-    }
-
-    a:not(.button)::after {
-      content: '';
-      position: absolute;
-      inset: 45% 0 0;
-      background: linear-gradient(transparent, rgb(0 0 0 / 0.88));
-      pointer-events: none;
-    }
-
-    a:not(.button) span {
-      z-index: 1;
-      inset-block-end: 0;
-      inset-inline: 0;
-      max-inline-size: none;
-      padding: 12px;
-      border-radius: 0;
-      background: none;
-      color: inherit;
-      white-space: normal;
-      text-wrap: pretty;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    li {
-      transition: none;
     }
   }
 </style>

@@ -18,19 +18,18 @@ const { strings } = Astro.props;
 const features: Feature[] = [
   { id: 'popup', screen: 'popup.mp4', title: 'launcher.popupTitle', body: 'launcher.popupBody', alt: 'launcher.popupAlt' },
   { id: 'search', screen: 'search.mp4', title: 'launcher.searchTitle', body: 'launcher.searchBody', alt: 'launcher.searchAlt' },
-  { id: 'day', screen: 'day.webp', title: 'launcher.dayTitle', body: 'launcher.dayBody', alt: 'launcher.dayAlt' },
+  { id: 'day', screen: 'home.webp', title: 'launcher.dayTitle', body: 'launcher.dayBody', alt: 'launcher.dayAlt' },
 ];
 ---
 
-<section id="features" class="part" aria-labelledby="features-title">
+<section id="features" class="part">
   <div class="wrap">
-    <h2 id="features-title">{strings.text('launcher.homeTitle')}</h2>
     <div class="cards">
       {
         features.map((feature) => (
           <article id={feature.id} class="card">
             <div class="words">
-              <h3>{strings.text(feature.title)}</h3>
+              <h2>{strings.text(feature.title)}</h2>
               <p>{strings.text(feature.body)}</p>
             </div>
             <PhoneStage phone={feature.id} screen={feature.screen} alt={strings.text(feature.alt)} />
@@ -45,10 +44,6 @@ const features: Feature[] = [
 <style>
   .wrap {
     gap: 40px;
-  }
-
-  h2 {
-    max-inline-size: 18ch;
   }
 
   .cards {
@@ -99,8 +94,7 @@ const features: Feature[] = [
     padding: 40px;
   }
 
-  h3 {
-    margin: 0;
+  .words h2 {
     font: 600 clamp(1.75rem, 2.8vw, 2.5rem) / 1.1 var(--font-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
