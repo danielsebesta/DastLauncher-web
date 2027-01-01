@@ -111,8 +111,16 @@
   "launcher.certificate": "Nom du package et empreinte SHA-256 du certificat de signature pour AppVerifier",
   "launcher.popupAlt": "Une notification avec un champ de réponse sous une appli dans DastLauncher",
   "launcher.dayAlt": "Horloge, météo, prochain événement et lecteur de musique sur l’écran d’accueil de DastLauncher",
+  "launcher.modesTitle": "Passez en mode Détox",
+  "launcher.modesBody": "Le mode Détox masque les applis que vous choisissez et passe votre écran d’accueil en noir et gris. Avant d’en sortir, vous prenez une respiration. Vous pouvez aussi créer vos propres modes, par exemple pour le travail ou le soir. Activez-les à la main, avec un minuteur de concentration, à des heures précises, avec un tag NFC ou avec le mode Ne pas déranger.",
+  "launcher.modesNormal": "Votre écran d’accueil",
+  "launcher.modesDetox": "En mode Détox",
+  "launcher.modesBreath": "Avant d’en sortir",
+  "launcher.modesNormalAlt": "Écran d’accueil de DastLauncher avec un fond d’écran, un lecteur de musique et des applis favorites",
+  "launcher.modesDetoxAlt": "Le même écran d’accueil en mode Détox, en noir et gris",
+  "launcher.modesBreathAlt": "Une fleur qui s’ouvre et se ferme au rythme de votre respiration, au-dessus du bouton pour quitter le mode",
   "launcher.downloads": "Téléchargements de l’APK : {n}",
   "launcher.stars": "Étoiles GitHub : {n}",
-  "launcher.more": "L’index alphabétique peut se placer sur le bord gauche ou droit. Regroupez vos applis dans des dossiers, empilez des widgets ou choisissez vos polices et vos packs d’icônes. DastLauncher prend en charge le profil professionnel. Les modes, avec leurs propres favoris et applis masquées, s’activent à des heures précises, avec un tag NFC ou avec le mode Ne pas déranger.",
+  "launcher.more": "L’index alphabétique peut se placer sur le bord gauche ou droit. Regroupez vos applis dans des dossiers, empilez des widgets ou choisissez vos polices et vos packs d’icônes. DastLauncher prend en charge le profil professionnel.",
   "launcher.turn": "Téléphone en 3D. Faites-le tourner avec les flèches gauche et droite ou en le faisant glisser. Zoomez avec les touches plus et moins. Appuyez sur 0 pour réinitialiser la vue."
 }

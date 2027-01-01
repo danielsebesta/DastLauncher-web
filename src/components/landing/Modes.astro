@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import breath from '../../assets/launcher/mode-breath.png';
+import detox from '../../assets/launcher/mode-detox.png';
+import normal from '../../assets/launcher/mode-normal.png';
+import type { Translator } from '../../lib/strings';
+
+interface Props {
+  strings: Translator;
+}
+
+const { strings } = Astro.props;
+const phones = [
+  { image: normal, caption: 'launcher.modesNormal', alt: 'launcher.modesNormalAlt' },
+  { image: detox, caption: 'launcher.modesDetox', alt: 'launcher.modesDetoxAlt' },
+  { image: breath, caption: 'launcher.modesBreath', alt: 'launcher.modesBreathAlt' },
+] as const;
+---
+
+<section id="modes" class="part" aria-labelledby="modes-title">
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="modes-title">{strings.text('launcher.modesTitle')}</h2>
+      <p class="lead">{strings.text('launcher.modesBody')}</p>
+    </div>
+    <div class="phones">
+      {
+        phones.map(({ image, caption, alt }) => (
+          <figure>
+            <Image src={image} alt={strings.text(alt)} widths={[360, 540, 720]} sizes="(max-width: 859px) 30vw, 270px" format="webp" />
+            <figcaption>{strings.text(caption)}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    gap: 48px;
+  }
+
+  .copy {
+    justify-self: center;
+    justify-items: center;
+    max-inline-size: 44rem;
+    text-align: center;
+  }
+
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 270px));
+    justify-content: center;
+    gap: 48px;
+  }
+
+  figure {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+  }
+
+  figure :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    border: 6px solid #0b0b0d;
+    border-radius: 32px;
+    box-sizing: border-box;
+    outline: 1px solid var(--md-outline-variant);
+  }
+
+  figcaption {
+    color: var(--md-on-surface-variant);
+    font: var(--title-medium);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 859px) {
+    .wrap {
+      gap: 32px;
+    }
+
+    .copy {
+      justify-self: start;
+      justify-items: start;
+      text-align: start;
+    }
+
+    .phones {
+      gap: 10px;
+    }
+
+    figure {
+      gap: 10px;
+      align-content: start;
+    }
+
+    figure :global(img) {
+      border-width: 3px;
+      border-radius: 16px;
+    }
+
+    figcaption {
+      font: var(--label-large);
+    }
+  }
+</style>

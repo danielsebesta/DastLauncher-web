@@ -111,8 +111,16 @@
   "launcher.certificate": "Nome del pacchetto e impronta SHA-256 del certificato di firma per AppVerifier",
   "launcher.popupAlt": "Una notifica con un campo di risposta sotto un’app in DastLauncher",
   "launcher.dayAlt": "Orologio, meteo, prossimo evento e lettore musicale nella schermata Home di DastLauncher",
+  "launcher.modesTitle": "Passa alla modalità Detox",
+  "launcher.modesBody": "La modalità Detox nasconde le app che scegli e rende la schermata Home nera e grigia. Prima di uscirne, fai un respiro. Puoi anche creare le tue modalità, per esempio per il lavoro o la sera. Attivale a mano, con un timer di concentrazione, a orari prestabiliti, con un tag NFC o con la funzione Non disturbare.",
+  "launcher.modesNormal": "La tua schermata Home",
+  "launcher.modesDetox": "In modalità Detox",
+  "launcher.modesBreath": "Prima di uscirne",
+  "launcher.modesNormalAlt": "Schermata Home di DastLauncher con sfondo, lettore musicale e app preferite",
+  "launcher.modesDetoxAlt": "La stessa schermata Home in modalità Detox, in nero e grigio",
+  "launcher.modesBreathAlt": "Un fiore che si apre e si chiude con il tuo respiro, sopra il pulsante per uscire dalla modalità",
   "launcher.downloads": "Download dell’APK: {n}",
   "launcher.stars": "Stelle su GitHub: {n}",
-  "launcher.more": "L’indice alfabetico può stare sul bordo sinistro o destro. Raggruppa le app in cartelle, impila i widget o scegli i caratteri e i pacchetti di icone che preferisci. DastLauncher supporta i profili di lavoro. Ogni modalità ha i suoi preferiti e le sue app nascoste e si attiva a orari prestabiliti, con un tag NFC o con la funzione Non disturbare.",
+  "launcher.more": "L’indice alfabetico può stare sul bordo sinistro o destro. Raggruppa le app in cartelle, impila i widget o scegli i caratteri e i pacchetti di icone che preferisci. DastLauncher supporta i profili di lavoro.",
   "launcher.turn": "Trascina il telefono 3D o usa i tasti freccia sinistra e destra per ruotarlo. Usa i tasti più e meno per lo zoom e premi 0 per tornare alla vista iniziale."
 }

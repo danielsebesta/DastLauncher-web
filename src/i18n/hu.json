@@ -110,8 +110,16 @@
   "launcher.certificate": "A csomag neve és az aláíró tanúsítvány ujjlenyomata (SHA-256) az AppVerifierhez",
   "launcher.popupAlt": "Értesítés válaszmezővel egy alkalmazás alatt a DastLauncherben",
   "launcher.dayAlt": "Óra, időjárás, következő esemény és zenelejátszó a DastLauncher kezdőképernyőjén",
+  "launcher.modesTitle": "Váltson Detox módra",
+  "launcher.modesBody": "A Detox mód elrejti a kiválasztott alkalmazásokat, a kezdőképernyőt pedig feketére és szürkére váltja. Mielőtt kilépne belőle, vesz egy lélegzetet. Saját módokat is létrehozhat, például munkához vagy estére. Bekapcsolhatja őket kézzel, fókuszidőzítővel, ütemezés szerint, NFC-címkével vagy a Ne zavarjanak móddal együtt.",
+  "launcher.modesNormal": "Az Ön kezdőképernyője",
+  "launcher.modesDetox": "Detox módban",
+  "launcher.modesBreath": "Mielőtt kilép",
+  "launcher.modesNormalAlt": "A DastLauncher kezdőképernyője háttérképpel, zenelejátszóval és kedvenc alkalmazásokkal",
+  "launcher.modesDetoxAlt": "Ugyanaz a kezdőképernyő Detox módban, feketében és szürkében",
+  "launcher.modesBreathAlt": "A légzés ütemére kinyíló és becsukódó virág a módból való kilépés gombja fölött",
   "launcher.downloads": "APK-letöltések: {n}",
   "launcher.stars": "GitHub-csillagok: {n}",
-  "launcher.more": "A betűsáv a bal vagy a jobb szélen is lehet. Mappákba rendezheti az alkalmazásokat, egymásra helyezheti a widgeteket, valamint saját betűtípusokat és ikoncsomagokat választhat. A DastLauncher támogatja a munkahelyi profilt. A módoknak saját kedvenceik és rejtett alkalmazásaik lehetnek. Ütemezés szerint, NFC-címkével vagy a Ne zavarjanak móddal együtt kapcsolnak be.",
+  "launcher.more": "A betűsáv a bal vagy a jobb szélen is lehet. Mappákba rendezheti az alkalmazásokat, egymásra helyezheti a widgeteket, valamint saját betűtípusokat és ikoncsomagokat választhat. A DastLauncher támogatja a munkahelyi profilt.",
   "launcher.turn": "A 3D-s telefont húzással vagy a bal és jobb nyílbillentyűvel forgathatja. A plusz billentyűvel nagyíthat, a mínusz billentyűvel kicsinyíthet, a 0-val pedig visszaállíthatja az eredeti nézetet."
 }

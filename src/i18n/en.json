@@ -110,8 +110,16 @@
   "launcher.certificate": "Package name and signing certificate fingerprint (SHA-256) for AppVerifier",
   "launcher.popupAlt": "A notification with a reply field under an app in DastLauncher",
   "launcher.dayAlt": "Clock, weather, next event, and music player on the DastLauncher home screen",
+  "launcher.modesTitle": "Switch to Detox mode",
+  "launcher.modesBody": "Detox mode hides the apps you choose and turns your home screen black and gray. Before you can leave it, you take one breath. You can also set up your own modes, such as Work or Evening. Start them by hand, with a focus timer, on a schedule, with an NFC tag, or with Do Not Disturb.",
+  "launcher.modesNormal": "Your home screen",
+  "launcher.modesDetox": "In Detox mode",
+  "launcher.modesBreath": "Before you leave it",
+  "launcher.modesNormalAlt": "DastLauncher home screen with a wallpaper, music player, and favorite apps",
+  "launcher.modesDetoxAlt": "The same home screen in Detox mode, black and gray",
+  "launcher.modesBreathAlt": "A flower that opens and closes as you breathe, above the Leave mode button",
   "launcher.downloads": "APK downloads: {n}",
   "launcher.stars": "GitHub stars: {n}",
-  "launcher.more": "The alphabet can be on the left or right edge. Group apps in folders, stack widgets, and choose your own fonts and icon packs. DastLauncher supports work profiles. Modes with their own favorites and hidden apps start on a schedule, with an NFC tag, or with Do Not Disturb.",
+  "launcher.more": "The alphabet can be on the left or right edge. Group apps in folders, stack widgets, and choose your own fonts and icon packs. DastLauncher supports work profiles.",
   "launcher.turn": "Drag or use the left and right arrow keys to rotate the 3D phone. Press plus or minus to zoom and 0 to reset."
 }

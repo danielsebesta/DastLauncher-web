@@ -111,8 +111,16 @@
   "launcher.certificate": "Nombre del paquete y huella digital del certificado de firma (SHA-256) para AppVerifier",
   "launcher.popupAlt": "Una notificación con un campo de respuesta bajo una app en DastLauncher",
   "launcher.dayAlt": "Reloj, tiempo, próximo evento y reproductor de música en la pantalla de inicio de DastLauncher",
+  "launcher.modesTitle": "Cambia al modo Detox",
+  "launcher.modesBody": "El modo Detox oculta las apps que elijas y pone la pantalla de inicio en negro y gris. Antes de salir, respiras una vez. También puedes crear tus propios modos, por ejemplo para el trabajo o la noche. Actívalos a mano, con un temporizador de concentración, según un horario, con una etiqueta NFC o con «No molestar».",
+  "launcher.modesNormal": "Tu pantalla de inicio",
+  "launcher.modesDetox": "En modo Detox",
+  "launcher.modesBreath": "Antes de salir",
+  "launcher.modesNormalAlt": "Pantalla de inicio de DastLauncher con fondo de pantalla, reproductor de música y apps favoritas",
+  "launcher.modesDetoxAlt": "La misma pantalla de inicio en modo Detox, en negro y gris",
+  "launcher.modesBreathAlt": "Una flor que se abre y se cierra con tu respiración, encima del botón para salir del modo",
   "launcher.downloads": "Descargas del APK: {n}",
   "launcher.stars": "Estrellas en GitHub: {n}",
-  "launcher.more": "La barra de letras puede estar en el borde izquierdo o derecho. Agrupa apps en carpetas, apila widgets o elige tus propias fuentes y paquetes de iconos. DastLauncher admite perfiles de trabajo. Los modos, con sus propias apps favoritas y ocultas, se activan según un horario, con una etiqueta NFC o con «No molestar».",
+  "launcher.more": "La barra de letras puede estar en el borde izquierdo o derecho. Agrupa apps en carpetas, apila widgets o elige tus propias fuentes y paquetes de iconos. DastLauncher admite perfiles de trabajo.",
   "launcher.turn": "Teléfono en 3D. Arrástralo o usa las flechas izquierda y derecha para girarlo. Usa las teclas más y menos para acercar o alejar la imagen y pulsa 0 para volver a la vista inicial."
 }

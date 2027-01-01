@@ -110,8 +110,16 @@
   "launcher.certificate": "AppVerifier için paket adı ve imzalama sertifikasının parmak izi (SHA-256)",
   "launcher.popupAlt": "DastLauncher’da bir uygulamanın altında görünen bildirim ve yanıt alanı",
   "launcher.dayAlt": "DastLauncher ana ekranında saat, hava durumu, sıradaki etkinlik ve müzik çalar",
+  "launcher.modesTitle": "Detoks moduna geçin",
+  "launcher.modesBody": "Detoks modu seçtiğiniz uygulamaları gizler ve ana ekranınızı siyah ve griye çevirir. Moddan çıkmadan önce bir kez nefes alıp verirsiniz. İş veya akşam gibi kendi modlarınızı da oluşturabilirsiniz. Modları elle, odak zamanlayıcısıyla, belirlediğiniz saatlerde, bir NFC etiketiyle veya Rahatsız Etmeyin ile birlikte başlatabilirsiniz.",
+  "launcher.modesNormal": "Ana ekranınız",
+  "launcher.modesDetox": "Detoks modunda",
+  "launcher.modesBreath": "Moddan çıkmadan önce",
+  "launcher.modesNormalAlt": "Duvar kâğıdı, müzik çalar ve favori uygulamalarla DastLauncher ana ekranı",
+  "launcher.modesDetoxAlt": "Aynı ana ekran Detoks modunda, siyah ve gri",
+  "launcher.modesBreathAlt": "Moddan çıkma düğmesinin üzerinde, nefesinizle açılıp kapanan bir çiçek",
   "launcher.downloads": "APK indirme sayısı: {n}",
   "launcher.stars": "GitHub yıldız sayısı: {n}",
-  "launcher.more": "Alfabe çubuğu sol veya sağ kenarda olabilir. Uygulamaları klasörlerde gruplayabilir, widget’ları üst üste koyabilir veya kendi yazı tiplerinizi ve simge paketlerinizi seçebilirsiniz. DastLauncher iş profilini destekler. Kendi favorileri ve gizli uygulamaları olan modlar belirlediğiniz saatlerde, bir NFC etiketiyle veya Rahatsız Etmeyin açıldığında devreye girer.",
+  "launcher.more": "Alfabe çubuğu sol veya sağ kenarda olabilir. Uygulamaları klasörlerde gruplayabilir, widget’ları üst üste koyabilir veya kendi yazı tiplerinizi ve simge paketlerinizi seçebilirsiniz. DastLauncher iş profilini destekler.",
   "launcher.turn": "3B telefonu döndürmek için sol ve sağ ok tuşlarını kullanın veya telefonu sürükleyin. Yakınlaştırmak ve uzaklaştırmak için artı ve eksi tuşlarına, sıfırlamak için 0 tuşuna basın."
 }

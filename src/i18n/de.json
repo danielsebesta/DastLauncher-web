@@ -110,8 +110,16 @@
   "launcher.certificate": "Paketname und SHA-256-Fingerabdruck des Signaturzertifikats für AppVerifier",
   "launcher.popupAlt": "Eine Benachrichtigung mit Antwortfeld unter einer App in DastLauncher",
   "launcher.dayAlt": "Uhr, Wetter, nächster Termin und Musikplayer auf dem Startbildschirm von DastLauncher",
+  "launcher.modesTitle": "Wechsle in den Detox-Modus",
+  "launcher.modesBody": "Der Detox-Modus blendet die Apps aus, die du auswählst, und macht deinen Startbildschirm schwarz und grau. Bevor du ihn verlassen kannst, atmest du einmal durch. Du kannst auch eigene Modi einrichten, zum Beispiel für die Arbeit oder den Abend. Sie starten von Hand, mit dem Fokus-Timer, nach Zeitplan, per NFC-Tag oder mit „Bitte nicht stören“.",
+  "launcher.modesNormal": "Dein Startbildschirm",
+  "launcher.modesDetox": "Im Detox-Modus",
+  "launcher.modesBreath": "Bevor du ihn verlässt",
+  "launcher.modesNormalAlt": "Startbildschirm von DastLauncher mit Hintergrundbild, Musikplayer und Favoriten",
+  "launcher.modesDetoxAlt": "Derselbe Startbildschirm im Detox-Modus in Schwarz und Grau",
+  "launcher.modesBreathAlt": "Eine Blüte, die sich mit deinem Atem öffnet und schließt, über der Schaltfläche zum Verlassen des Modus",
   "launcher.downloads": "APK-Downloads: {n}",
   "launcher.stars": "GitHub-Sterne: {n}",
-  "launcher.more": "Die Buchstabenleiste kann am linken oder rechten Rand stehen. Du kannst Apps in Ordnern gruppieren, Widgets stapeln und eigene Schriftarten und Symbolpakete verwenden. DastLauncher unterstützt Arbeitsprofile. Modi mit eigenen Favoriten und ausgeblendeten Apps starten nach Zeitplan, per NFC-Tag oder mit „Bitte nicht stören“.",
+  "launcher.more": "Die Buchstabenleiste kann am linken oder rechten Rand stehen. Du kannst Apps in Ordnern gruppieren, Widgets stapeln und eigene Schriftarten und Symbolpakete verwenden. DastLauncher unterstützt Arbeitsprofile.",
   "launcher.turn": "Ziehe am 3D-Smartphone oder drücke die linke oder rechte Pfeiltaste, um es zu drehen. Mit Plus und Minus zoomst du. Mit 0 setzt du die Ansicht zurück."
 }
