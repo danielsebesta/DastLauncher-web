@@ -110,8 +110,16 @@
   "launcher.certificate": "Pakketnaam en SHA-256-vingerafdruk van het ondertekeningscertificaat voor AppVerifier",
   "launcher.popupAlt": "Een melding met een antwoordveld onder een app in DastLauncher",
   "launcher.dayAlt": "Klok, weer, volgende afspraak en muziekspeler op het startscherm van DastLauncher",
+  "launcher.modesTitle": "Zet de Detox-modus aan",
+  "launcher.modesBody": "De Detox-modus verbergt de apps die je kiest en maakt je startscherm zwart en grijs. Voordat je de modus kunt verlaten, haal je één keer adem. Je kunt ook je eigen modi maken, bijvoorbeeld voor werk of de avond. Start ze met de hand, met een focustimer, volgens een schema, met een NFC-tag of met ‘Niet storen’.",
+  "launcher.modesNormal": "Je startscherm",
+  "launcher.modesDetox": "In de Detox-modus",
+  "launcher.modesBreath": "Voordat je hem verlaat",
+  "launcher.modesNormalAlt": "Startscherm van DastLauncher met een achtergrond, muziekspeler en favoriete apps",
+  "launcher.modesDetoxAlt": "Hetzelfde startscherm in de Detox-modus, in zwart en grijs",
+  "launcher.modesBreathAlt": "Een bloem die met je ademhaling opent en sluit, boven de knop om de modus te verlaten",
   "launcher.downloads": "APK-downloads: {n}",
   "launcher.stars": "GitHub-sterren: {n}",
-  "launcher.more": "De alfabetbalk kan aan de linker- of rechterrand staan. Zet apps in mappen, stapel widgets of kies je eigen lettertypen en pictogrampakketten. DastLauncher ondersteunt werkprofielen. Modi met eigen favorieten en verborgen apps starten volgens een schema, met een NFC-tag of met ‘Niet storen’.",
+  "launcher.more": "De alfabetbalk kan aan de linker- of rechterrand staan. Zet apps in mappen, stapel widgets of kies je eigen lettertypen en pictogrampakketten. DastLauncher ondersteunt werkprofielen.",
   "launcher.turn": "Draai de 3D-telefoon door te slepen of met de pijltoetsen naar links en rechts. Druk op plus of min om te zoomen en op 0 om de weergave te herstellen."
 }

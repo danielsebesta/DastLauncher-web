@@ -112,8 +112,16 @@
   "launcher.certificate": "Názov balíka a odtlačok podpisového certifikátu (SHA-256) pre AppVerifier",
   "launcher.popupAlt": "Oznámenie s poľom na odpoveď pod aplikáciou v DastLauncheri",
   "launcher.dayAlt": "Hodiny, počasie, najbližšia udalosť a prehrávač hudby na ploche DastLaunchera",
+  "launcher.modesTitle": "Prepnite do režimu Detox",
+  "launcher.modesBody": "Detox skryje aplikácie, ktoré si vyberiete, a plochu prepne do čiernej a sivej. Skôr než ho opustíte, raz sa nadýchnete a vydýchnete. Môžete si vytvoriť aj vlastné režimy, napríklad do práce alebo na večer. Zapnete ich ručne, s časovačom sústredenia, podľa plánu, NFC štítkom alebo spolu s režimom Nerušiť.",
+  "launcher.modesNormal": "Vaša plocha",
+  "launcher.modesDetox": "V režime Detox",
+  "launcher.modesBreath": "Skôr než ho opustíte",
+  "launcher.modesNormalAlt": "Plocha DastLaunchera s tapetou, prehrávačom hudby a obľúbenými aplikáciami",
+  "launcher.modesDetoxAlt": "Tá istá plocha v režime Detox, v čiernej a sivej",
+  "launcher.modesBreathAlt": "Kvet, ktorý sa otvára a zatvára podľa dychu, nad tlačidlom na opustenie režimu",
   "launcher.downloads": "Stiahnutia APK: {n}",
   "launcher.stars": "Hviezdy na GitHube: {n}",
-  "launcher.more": "Abeceda môže byť na ľavom aj pravom okraji. Zoskupte aplikácie do priečinkov, pridajte widgety do zásobníkov alebo si vyberte vlastné písma a balíky ikon. DastLauncher podporuje pracovný profil. Režimy s vlastnými obľúbenými a skrytými aplikáciami sa zapínajú podľa plánu, NFC štítkom alebo spolu s režimom Nerušiť.",
+  "launcher.more": "Abeceda môže byť na ľavom aj pravom okraji. Zoskupte aplikácie do priečinkov, pridajte widgety do zásobníkov alebo si vyberte vlastné písma a balíky ikon. DastLauncher podporuje pracovný profil.",
   "launcher.turn": "3D model telefónu otočíte šípkami doľava a doprava alebo ťahaním. Klávesmi plus a mínus ho priblížite a oddialite. Klávesom 0 obnovíte pôvodný pohľad."
 }

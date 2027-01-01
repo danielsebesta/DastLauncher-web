@@ -112,8 +112,16 @@
   "launcher.certificate": "Nazwa pakietu i odcisk certyfikatu podpisu (SHA-256) do weryfikacji w AppVerifier",
   "launcher.popupAlt": "Powiadomienie z polem odpowiedzi pod nazwą aplikacji w DastLauncherze",
   "launcher.dayAlt": "Zegar, pogoda, następne wydarzenie i odtwarzacz muzyki na ekranie głównym DastLaunchera",
+  "launcher.modesTitle": "Włącz tryb Detoks",
+  "launcher.modesBody": "Tryb Detoks ukrywa wybrane aplikacje, a ekran główny staje się czarno-szary. Zanim z niego wyjdziesz, bierzesz jeden oddech. Możesz też tworzyć własne tryby, na przykład do pracy lub na wieczór. Włączysz je ręcznie, minutnikiem skupienia, według harmonogramu, tagiem NFC lub razem z trybem „Nie przeszkadzać”.",
+  "launcher.modesNormal": "Twój ekran główny",
+  "launcher.modesDetox": "W trybie Detoks",
+  "launcher.modesBreath": "Zanim z niego wyjdziesz",
+  "launcher.modesNormalAlt": "Ekran główny DastLaunchera z tapetą, odtwarzaczem muzyki i ulubionymi aplikacjami",
+  "launcher.modesDetoxAlt": "Ten sam ekran główny w trybie Detoks, w czerni i szarości",
+  "launcher.modesBreathAlt": "Kwiat, który otwiera się i zamyka w rytm oddechu, nad przyciskiem wyjścia z trybu",
   "launcher.downloads": "Liczba pobrań pliku APK: {n}",
   "launcher.stars": "Gwiazdki na GitHubie: {n}",
-  "launcher.more": "Pasek liter może być przy lewej lub prawej krawędzi. Grupuj aplikacje w folderach, układaj widgety w stosy i wybieraj własne czcionki oraz pakiety ikon. DastLauncher obsługuje profil służbowy. Tryby z własnymi ulubionymi i ukrytymi aplikacjami można włączać według harmonogramu, tagiem NFC lub razem z trybem „Nie przeszkadzać”.",
+  "launcher.more": "Pasek liter może być przy lewej lub prawej krawędzi. Grupuj aplikacje w folderach, układaj widgety w stosy i wybieraj własne czcionki oraz pakiety ikon. DastLauncher obsługuje profil służbowy.",
   "launcher.turn": "Obracaj model 3D telefonu, przeciągając go lub naciskając klawisze strzałek w lewo i w prawo. Klawisze plus i minus zmieniają powiększenie, a 0 przywraca widok początkowy."
 }

@@ -111,8 +111,16 @@
   "launcher.certificate": "Nome do pacote e impressão digital do certificado de assinatura (SHA-256) para o AppVerifier",
   "launcher.popupAlt": "Uma notificação com um campo de resposta abaixo de um app no DastLauncher",
   "launcher.dayAlt": "Relógio, tempo, próximo evento e player de música na tela inicial do DastLauncher",
+  "launcher.modesTitle": "Ative o modo Detox",
+  "launcher.modesBody": "O modo Detox oculta os apps que você escolher e deixa a tela inicial preta e cinza. Antes de sair dele, você respira fundo uma vez. Você também pode criar seus próprios modos, como para o trabalho ou a noite. Ative-os manualmente, com um temporizador de foco, por horário, com uma tag NFC ou com o Não perturbe.",
+  "launcher.modesNormal": "Sua tela inicial",
+  "launcher.modesDetox": "No modo Detox",
+  "launcher.modesBreath": "Antes de sair dele",
+  "launcher.modesNormalAlt": "Tela inicial do DastLauncher com papel de parede, player de música e apps favoritos",
+  "launcher.modesDetoxAlt": "A mesma tela inicial no modo Detox, em preto e cinza",
+  "launcher.modesBreathAlt": "Uma flor que abre e fecha com a sua respiração, acima do botão para sair do modo",
   "launcher.downloads": "Downloads do APK: {n}",
   "launcher.stars": "Estrelas no GitHub: {n}",
-  "launcher.more": "A barra de letras pode ficar na borda esquerda ou direita. Agrupe apps em pastas, empilhe widgets ou escolha suas fontes e pacotes de ícones. O DastLauncher funciona com perfil de trabalho. Cada modo tem seus próprios favoritos e apps ocultos e é ativado por horário, com uma tag NFC ou com o Não perturbe.",
+  "launcher.more": "A barra de letras pode ficar na borda esquerda ou direita. Agrupe apps em pastas, empilhe widgets ou escolha suas fontes e pacotes de ícones. O DastLauncher funciona com perfil de trabalho.",
   "launcher.turn": "Arraste ou use as setas para a esquerda e para a direita para girar o celular em 3D. Use as teclas de mais e menos para ajustar o zoom e pressione 0 para restaurar a visualização inicial."
 }
