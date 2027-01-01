@@ -7,6 +7,7 @@ import GalleryRow from '../landing/GalleryRow.astro';
 import Hero from '../landing/Hero.astro';
 import Install from '../landing/Install.astro';
 import Looks from '../landing/Looks.astro';
+import Modes from '../landing/Modes.astro';
 import Privacy from '../landing/Privacy.astro';
 import Page from '../../layouts/Page.astro';
 import { popularity } from '../../lib/github';
@@ -68,6 +69,7 @@ const counts = await popularity;
   >
     <Hero locale={locale} strings={strings} counts={counts} />
     <Features strings={strings} />
+    <Modes strings={strings} />
     <Privacy strings={strings} />
     <Looks locale={locale} strings={strings} />
     <GalleryRow locale={locale} strings={strings} />
