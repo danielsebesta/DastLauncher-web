@@ -82,6 +82,7 @@ export function createScreen(poster: string, wake: () => void) {
       if (isLoaded()) t.value = Math.min(1, t.value + seconds * 4);
     },
     isReady: () => Boolean(first.image),
+    isPlaying: () => videos.get(b.value)?.paused === false,
     picture() {
       const video = videos.get(b.value);
       const moment = video && !COUNTS_FRAMES ? video.currentTime : b.value.version;
