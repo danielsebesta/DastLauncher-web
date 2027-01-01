@@ -8,7 +8,6 @@ import Hero from '../landing/Hero.astro';
 import Install from '../landing/Install.astro';
 import Looks from '../landing/Looks.astro';
 import Privacy from '../landing/Privacy.astro';
-import RailDemo from '../landing/RailDemo.astro';
 import Page from '../../layouts/Page.astro';
 import { popularity } from '../../lib/github';
 import { LAUNCHER, RELEASES, absoluteFile, absolutePage, file } from '../../lib/links';
@@ -32,7 +31,7 @@ const counts = await popularity;
   strings={strings}
   title={title}
   description={strings.text('launcher.description')}
-  image={{ src: file('og/launcher.jpg'), alt: strings.text('launcher.homeAlt') }}
+  image={{ src: file('og/launcher.jpg'), alt: title }}
   section="launcher"
 >
   <style is:inline slot="head" set:html={showcaseCss()}></style>
@@ -68,7 +67,6 @@ const counts = await popularity;
     data-turn={strings.text('launcher.turn')}
   >
     <Hero locale={locale} strings={strings} counts={counts} />
-    <RailDemo strings={strings} />
     <Features strings={strings} />
     <Privacy strings={strings} />
     <Looks locale={locale} strings={strings} />
@@ -78,16 +76,8 @@ const counts = await popularity;
 </Page>
 
 <script>
-  const picks = document.querySelectorAll<HTMLButtonElement>('.picks button');
-  for (const button of picks) {
-    const input = (button.previousElementSibling as HTMLLabelElement).control as HTMLInputElement;
-    button.onclick = () => input.click();
-    button.ariaPressed = String(input.checked);
-  }
-
   addEventListener('change', ({ target }) => {
     if (!(target instanceof HTMLInputElement) || target.name !== 'look') return;
-    for (const button of picks) button.ariaPressed = String(button.parentElement?.dataset['pick'] === target.value);
     for (const still of document.querySelectorAll<HTMLImageElement>('.slot:not([data-drawn]) picture img')) {
       still.previousElementSibling?.remove();
       still.src = still.src.replace(/[^/]+(?=\/[^/]+$)/, target.value);
@@ -118,8 +108,7 @@ const counts = await popularity;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    min-block-size: min(100svh, 960px);
-    padding-block: 96px;
+    padding-block: 72px;
     overflow: clip;
   }
 
@@ -132,10 +121,6 @@ const counts = await popularity;
     max-inline-size: calc(1200px + 2 * var(--margin));
     margin-inline: auto;
     padding-inline: var(--margin);
-  }
-
-  .band .wrap {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
 
   .copy {
@@ -165,16 +150,11 @@ const counts = await popularity;
 
   @media (max-width: 859px) {
     .part {
-      min-block-size: 0;
-      padding-block: 64px;
+      padding-block: 48px;
     }
 
     .wrap {
       gap: 32px;
-    }
-
-    .band .wrap {
-      grid-template-columns: minmax(0, 1fr);
     }
 
     .copy {

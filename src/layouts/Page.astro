@@ -6,7 +6,6 @@ import LanguageMenu from '../components/LanguageMenu.astro';
 import OpenGraph from '../components/OpenGraph.astro';
 import { absolutePage, type Section } from '../lib/links';
 import type { Locale } from '../lib/locale';
-import type { Source } from '../lib/sources';
 import type { Translator } from '../lib/strings';
 import navigation from '../scripts/navigation.js?raw';
 import viewTransition from '../styles/view-transition.css?raw';
@@ -19,7 +18,6 @@ interface Props {
   image: { src: string; alt: string };
   slug?: string;
   seed?: string;
-  source?: Source;
   section?: Section;
 }
 
@@ -31,7 +29,6 @@ const {
   image,
   slug = '',
   seed,
-  source,
   section = 'wallpapers',
 } = Astro.props;
 const url = absolutePage(locale, slug, section);
@@ -58,20 +55,10 @@ const url = absolutePage(locale, slug, section);
     <LanguageMenu current={locale} slug={slug} section={section} label={strings.text('language.label')} />
   </header>
   <slot />
-  <Footer locale={locale} strings={strings} section={section} {...source && { source }} />
+  <Footer locale={locale} strings={strings} section={section} />
 </Document>
 
 <style>
-  .bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-inline-size: calc(var(--page, 1200px) + 2 * var(--margin));
-    min-block-size: var(--bar);
-    margin-inline: auto;
-    padding: 8px var(--margin);
-  }
-
   .bar[data-section='launcher'] {
     position: sticky;
     inset-block-start: 0;
@@ -79,12 +66,5 @@ const url = absolutePage(locale, slug, section);
     background: var(--md-surface);
     box-shadow: 0 0 0 100vmax var(--md-surface);
     clip-path: inset(0 -100vmax);
-  }
-
-  @media (max-width: 400px) {
-    .bar {
-      gap: 4px;
-      padding-inline: 8px;
-    }
   }
 </style>

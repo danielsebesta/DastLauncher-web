@@ -1,3 +1,13 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-inline-size: calc(var(--page, 1200px) + 2 * var(--margin));
+  min-block-size: var(--bar);
+  margin-inline: auto;
+  padding: 8px var(--margin);
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -50,7 +60,7 @@
 }
 
 .places + .icon-button {
-  margin-inline: 0 -12px;
+  margin-inline: 0 -8px;
 }
 
 .button {
@@ -97,6 +107,12 @@
   }
 }
 
+@media (min-width: 401px) {
+  .bar .brand {
+    margin-inline-start: -8px;
+  }
+}
+
 @media (max-width: 559px) {
   .bar .brand > span {
     position: absolute;
@@ -112,16 +128,29 @@
 }
 
 @media (max-width: 400px) {
+  .bar {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .places:last-child {
+    margin-inline-end: 8px;
+  }
+
   .places a {
     padding-inline: 8px;
   }
 
   .places + .icon-button {
-    margin-inline-end: -8px;
+    margin-inline-end: 0;
   }
 }
 
 @media (max-width: 359px) {
+  .places + .icon-button {
+    margin-inline-end: -8px;
+  }
+
   .places .get .icon {
     display: none;
   }

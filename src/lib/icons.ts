@@ -4,8 +4,6 @@ export const ICONS = {
     '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5Z"/>',
   check: '<path d="m5.5 12.5 4.3 4.3 8.7-9.3"/>',
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
-  pause: '<path d="M9 6v12M15 6v12"/>',
-  play: '<path fill="currentColor" d="M8.5 6v12l9.5-6Z"/>',
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.8 14.8 5 5"/>',
   star: '<path fill="currentColor" d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1 5.5-4.9-2.7-4.9 2.7 1-5.5L4 9.8l5.6-.7Z"/>',
   settings:

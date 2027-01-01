@@ -42,7 +42,7 @@ export function schemeFrom(seed: string, isDark: boolean) {
   ) as Record<Role, string>;
 }
 
-const declarations = (scheme: Record<Role, string>) =>
+export const declarations = (scheme: Record<Role, string>) =>
   Object.entries(scheme)
     .map(([role, hex]) => `--md-${role}:${hex}`)
     .join(';');
