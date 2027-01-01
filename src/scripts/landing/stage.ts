@@ -32,6 +32,7 @@ const slots = [...main.querySelectorAll<HTMLElement>('[data-phone]')];
 const inputs = [...document.querySelectorAll<HTMLInputElement>('input[name=look]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const compactLooks = matchMedia('(max-width: 859px)');
+const readingDirection = document.documentElement.dir === 'rtl' ? -1 : 1;
 const look = () => inputs.find((input) => input.checked)!.value;
 const media = (wallpaper: string, file: string) => `${main.dataset['media']}${wallpaper}/${file}`;
 
@@ -210,7 +211,7 @@ async function start() {
         other.phones.forEach((phone, index) => (phone.group.visible = other === view && index < phones.length));
       }
       phones.forEach((phone, index) => {
-        const rank = comparison ? index - (phones.length - 1) / 2 : 0;
+        const rank = comparison ? (index - (phones.length - 1) / 2) * readingDirection : 0;
         const wallpaper = comparison ? inputs[index]!.value : current;
         const active = wallpaper === current;
         const zoom = active ? user.zoom : 1;
