@@ -13,8 +13,8 @@ import { file } from '../lib/links';
     <img src={file('icon.svg')} alt="" width="48" height="48" />
     <h1>Page not found</h1>
     <div class="links">
-      <a class="state" href={file('')}>DastLauncher</a>
-      <a class="state" href={file('wallpapers/')}>All wallpapers</a>
+      <a class="button secondary state" href={file('')}>DastLauncher</a>
+      <a class="button secondary state" href={file('wallpapers/')}>All wallpapers</a>
     </div>
   </main>
 </Document>
@@ -39,17 +39,5 @@ import { file } from '../lib/links';
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-  }
-
-  a {
-    display: flex;
-    align-items: center;
-    min-block-size: var(--target);
-    padding: 8px 24px;
-    border-radius: 24px;
-    background: var(--md-secondary-container);
-    color: var(--md-on-secondary-container);
-    font: var(--label-large);
-    text-decoration: none;
   }
 </style>

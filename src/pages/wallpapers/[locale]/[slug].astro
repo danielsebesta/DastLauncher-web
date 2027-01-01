@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import DownloadButton from '../../../components/DownloadButton.astro';
 import HowTo from '../../../components/HowTo.astro';
 import Icon from '../../../components/Icon.astro';
+import Origin from '../../../components/Origin.astro';
 import Preview from '../../../components/Preview.astro';
 import SiteBar from '../../../components/SiteBar.astro';
 import Switch from '../../../components/Switch.astro';
@@ -51,7 +52,6 @@ const shared = await getImage({
   image={{ src: shared.src, alt }}
   slug={wallpaper.slug}
   seed={wallpaper.seed}
-  source={wallpaper.source}
 >
   <StructuredData
     slot="head"
@@ -109,6 +109,7 @@ const shared = await getImage({
       }
     </div>
     <HowTo strings={strings} />
+    <p class="credit"><Origin strings={strings} source={wallpaper.source} /> {strings.text('footer.licence')}</p>
   </main>
 </Page>
 
@@ -148,7 +149,15 @@ const shared = await getImage({
     margin-block: 12px;
   }
 
+  .credit {
+    margin-block-start: 16px;
+    padding-inline: 16px;
+    color: var(--md-on-surface-variant);
+    font: var(--body-medium);
+  }
+
   .actions,
+  .credit,
   main > :global(section) {
     inline-size: 100%;
     max-inline-size: 360px;
@@ -177,6 +186,7 @@ const shared = await getImage({
 
     .title,
     .actions,
+    .credit,
     main > :global(section) {
       grid-column: 2;
       max-inline-size: none;

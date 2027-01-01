@@ -6,8 +6,6 @@ const FOCUS: Record<string, string> = {
   'crown-imperial': '50% 50%',
   'cartwheel-galaxy': '60% 52%',
   'iris-and-roses': '60% 78%',
-  'fly-agaric': '55% 84%',
-  azurite: '45% 66%',
   'sea-nettle': '70% 58%',
 };
 

@@ -16,31 +16,21 @@ const { Content } = await render(policy);
 
 <Document
   lang={locale.lang}
-  title="Privacy Policy – DastLauncher"
-  description="What DastLauncher saves on your phone, which permissions it uses, and why your data never leaves your device."
+  title="Privacy policy – DastLauncher"
+  description="What DastLauncher saves on your phone, what it keeps only in memory, and which permissions it uses."
 >
   <link slot="head" rel="canonical" href={absoluteFile(PRIVACY)} />
-  <header>
+  <header class="bar">
     <a class="skip-link" href="#top">{strings.text('skip.link')}</a>
     <SiteBar locale={locale} strings={strings} section="launcher" />
   </header>
   <main id="top">
     <Content />
   </main>
-  <Footer locale={locale} strings={strings} section="launcher" />
+  <Footer locale={locale} strings={strings} />
 </Document>
 
 <style>
-  header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-inline-size: calc(var(--page, 1200px) + 2 * var(--margin));
-    min-block-size: var(--bar);
-    margin-inline: auto;
-    padding: 8px var(--margin);
-  }
-
   main {
     max-inline-size: calc(44rem + 2 * var(--margin));
     margin-inline: auto;

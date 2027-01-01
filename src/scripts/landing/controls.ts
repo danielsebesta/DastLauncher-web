@@ -6,10 +6,9 @@ const clamp = (value: number, low: number, high: number) => Math.min(high, Math.
 
 export function createControls(slot: HTMLElement, closest: () => number) {
   const goal = { yaw: 0, pitch: 0, zoom: 1 };
-  const now = { ...goal, idle: 1 };
+  const now = { ...goal };
   const pointers = new Map<number, PointerEvent>();
   let spin = 0;
-  let held = false;
   let returnAt = Infinity;
   let returning: { start: number; yaw: number; pitch: number } | undefined;
 
@@ -47,7 +46,6 @@ export function createControls(slot: HTMLElement, closest: () => number) {
     deferReturn();
     slot.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, event);
-    held = true;
     spin = 0;
   });
   slot.addEventListener('pointermove', (event) => {
@@ -65,12 +63,11 @@ export function createControls(slot: HTMLElement, closest: () => number) {
   slot.addEventListener('pointerup', release);
   slot.addEventListener('pointercancel', release);
   slot.addEventListener('lostpointercapture', release);
-  slot.addEventListener('pointerleave', () => (held = pointers.size > 0));
   slot.addEventListener('dblclick', reset);
   slot.addEventListener(
     'wheel',
     (event) => {
-      if (!held && !event.ctrlKey) return;
+      if (!event.ctrlKey) return;
       event.preventDefault();
       deferReturn();
       zoom(Math.exp(-event.deltaY * 0.0015));
@@ -91,7 +88,7 @@ export function createControls(slot: HTMLElement, closest: () => number) {
     action();
   });
 
-  return (seconds: number, time: number) => {
+  const step = (seconds: number, time: number) => {
     if (!pointers.size && time >= returnAt) {
       returning = { start: time, yaw: now.yaw, pitch: now.pitch };
       goal.yaw = front();
@@ -116,8 +113,7 @@ export function createControls(slot: HTMLElement, closest: () => number) {
     }
     goal.zoom = Math.min(goal.zoom, closest());
     now.zoom += (goal.zoom - now.zoom) * follow;
-    const idle = pointers.size ? 0.15 : 1;
-    now.idle += (idle - now.idle) * follow;
     return now;
   };
+  return { step, isReturnPending: () => returnAt !== Infinity };
 }

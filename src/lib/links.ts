@@ -6,6 +6,13 @@ export type Section = 'launcher' | 'wallpapers';
 export const REPOSITORY = 'https://github.com/danielsebesta/DastLauncher-web';
 export const LAUNCHER = 'https://github.com/danielsebesta/DastLauncher';
 export const RELEASES = `${LAUNCHER}/releases/latest`;
+export const RELEASE_NOTES = `${LAUNCHER}/releases`;
+export const LICENSE = `${LAUNCHER}/blob/main/LICENSE`;
+export const LISTS = {
+  'Open Source Android Apps': 'https://github.com/pcqpcq/open-source-android-apps/blob/master/categories/personalization.md',
+  'Awesome Android Root': 'https://github.com/awesome-android-root/awesome-android-root/blob/main/docs/apps-and-modules/customization.md',
+  Xingshu: 'https://github.com/xszn/xszn.github.io/blob/main/src/software/system.md',
+};
 export const VIRUSTOTAL = 'https://www.virustotal.com/gui/file/';
 export const PACKAGE = 'dev.sebesta.dastlauncher';
 export const CERTIFICATE = '9b09716513c6a5b1893cd80c769c30f1f2e9b383e9baeefcf8c96dbf6a738917';

@@ -15,7 +15,6 @@ export const POSES: Record<string, Pose> = {
   search: pose(1.62, 0.24, -0.03, -0.04, 0.29),
   day: pose(1.7, -0.3, 0.06, 0.04, -0.3),
   looks: pose(0.95, 0),
-  get: pose(1.1, 0.3, -0.04, 0.02, 0.07),
 };
 
 export const ENTRANCES: Record<string, Partial<Pose>> = {
@@ -23,5 +22,4 @@ export const ENTRANCES: Record<string, Partial<Pose>> = {
   popup: { scale: -0.1, rz: 0.08 },
   search: { ry: 0.55 },
   day: { y: -0.25 },
-  get: { ry: -0.45, y: -0.08 },
 };

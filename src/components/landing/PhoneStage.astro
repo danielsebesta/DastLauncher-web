@@ -21,9 +21,7 @@ const { phone, screen, poster = screen.replace('.mp4', '.webp'), alt, loading = 
       <div class="art" aria-hidden="true">
         {showcase.map((wallpaper) => (
           <div class="scene" data-art={wallpaper.slug}>
-            {['far', 'near'].map((depth) => (
-              <Image class={depth} src={wallpaper.image} alt="" width={640} format="webp" quality={60} loading="lazy" />
-            ))}
+            <Image src={wallpaper.image} alt="" width={640} format="webp" quality={60} loading="lazy" />
           </div>
         ))}
         <div class="shade" />
@@ -83,32 +81,11 @@ const { phone, screen, poster = screen.replace('.mp4', '.webp'), alt, loading = 
 
   .scene :global(img) {
     position: absolute;
-    object-fit: cover;
-  }
-
-  .scene :global(.far) {
     inset: -18%;
     inline-size: 136%;
     block-size: 136%;
+    object-fit: cover;
     filter: blur(36px) brightness(0.8) saturate(1.15);
-    translate: calc(var(--lean-x, 0) * -34px) calc(var(--lean-y, 0) * -24px);
-    animation: drift linear both;
-    animation-timeline: view();
-    --drift: 11%;
-  }
-
-  .scene :global(.near) {
-    inset: -10% 0;
-    inline-size: 94%;
-    block-size: 120%;
-    margin-inline: auto;
-    object-position: 50% 62%;
-    filter: blur(3px);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    translate: calc(var(--lean-x, 0) * -18px) calc(var(--lean-y, 0) * -12px);
-    animation: drift linear both;
-    animation-timeline: view();
-    --drift: 6%;
   }
 
   .art::after {
@@ -128,17 +105,7 @@ const { phone, screen, poster = screen.replace('.mp4', '.webp'), alt, loading = 
     border-radius: 48px;
     background: rgb(0 0 0 / 0.7);
     filter: blur(34px);
-    translate: calc(-46% + var(--lean-x, 0) * 14px) calc(var(--lean-y, 0) * 10px);
-  }
-
-  @keyframes drift {
-    from {
-      transform: translateY(calc(var(--drift) * -1));
-    }
-
-    to {
-      transform: translateY(var(--drift));
-    }
+    translate: -46%;
   }
 
   canvas {
@@ -175,32 +142,7 @@ const { phone, screen, poster = screen.replace('.mp4', '.webp'), alt, loading = 
     pointer-events: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .slot:not([data-drawn]) :global(picture img) {
-      animation: phone-float 7.5s ease-in-out infinite;
-    }
-  }
-
-  @keyframes phone-float {
-    0%,
-    100% {
-      transform: translate(-2px, 2px) rotate(-0.65deg);
-    }
-
-    30% {
-      transform: translate(3px, -5px) rotate(0.7deg);
-    }
-
-    65% {
-      transform: translate(0, 3px) rotate(-0.25deg);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .scene :global(img) {
-      animation: none;
-    }
-
     .scene {
       transition: none;
     }
