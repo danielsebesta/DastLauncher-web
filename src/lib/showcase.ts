@@ -1,11 +1,10 @@
 import { declarations, schemeFrom } from './scheme';
 import { wallpapers } from './wallpapers';
 
-export const DAY_LOOK = 'comet';
-export const NIGHT_LOOK = 'lighthouse';
+export const DEFAULT_LOOK = 'comet';
 const SHOWN = [
-  { slug: DAY_LOOK },
-  { slug: NIGHT_LOOK, darkSeed: '#77749e' },
+  { slug: DEFAULT_LOOK },
+  { slug: 'lighthouse', darkSeed: '#77749e' },
   { slug: 'torii-in-mist', darkSeed: '#4b6980' },
   { slug: 'amoled-outline-2' },
   { slug: 'goats-beard' },
@@ -23,14 +22,15 @@ export function showcaseCss() {
   const chosen = (part: (slug: string) => string) =>
     showcase.map(({ slug }) => `:root:has(#look-${slug}:checked) ${part(slug)}`).join();
   const beforeChoice = 'html:not(:has([name=look]:checked))';
-  const first = (slug: string, isDark: boolean) =>
+  const first = (isDark: boolean) =>
     showcase
-      .filter((wallpaper) => wallpaper.slug === slug)
-      .map(({ seed }) => `${beforeChoice}{${declarations(schemeFrom(seed, isDark))}}${beforeChoice} [data-art='${slug}']{display:block;opacity:1}`)
+      .filter((wallpaper) => wallpaper.slug === DEFAULT_LOOK)
+      .map(({ seed }) => `${beforeChoice}{${declarations(schemeFrom(seed, isDark))}}`)
       .join('');
   return [
-    `@media(prefers-color-scheme:light){${first(DAY_LOOK, false)}}`,
-    `@media(prefers-color-scheme:dark){${first(NIGHT_LOOK, true)}}`,
+    first(false),
+    `@media(prefers-color-scheme:dark){${first(true)}}`,
+    `${beforeChoice} [data-art='${DEFAULT_LOOK}']{display:block;opacity:1}`,
     rules(false),
     `@media(prefers-color-scheme:dark){${rules(true)}}`,
     `${chosen((slug) => `[data-art='${slug}']`)}{display:block;opacity:1}`,
