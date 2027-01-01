@@ -116,6 +116,6 @@
   "launcher.dayAlt": "Horloge et date sur l’écran d’accueil de DastLauncher",
   "launcher.downloads": "Téléchargements de l’APK : {n}",
   "launcher.stars": "Étoiles GitHub : {n}",
-  "launcher.more": "Regroupez vos applis dans des dossiers, empilez des widgets ou choisissez vos polices et vos packs d’icônes. DastLauncher prend en charge le profil professionnel. Les modes, avec leurs propres favoris et applis masquées, s’activent selon un horaire, avec un tag NFC ou avec le mode Ne pas déranger.",
+  "launcher.more": "Regroupez vos applis dans des dossiers, empilez des widgets ou choisissez vos polices et vos packs d’icônes. DastLauncher prend en charge le profil professionnel. Les modes, avec leurs propres favoris et applis masquées, s’activent à des heures précises, avec un tag NFC ou avec le mode Ne pas déranger.",
   "launcher.turn": "Téléphone en 3D. Faites-le tourner avec les flèches gauche et droite ou en le faisant glisser. Zoomez avec les touches plus et moins. Appuyez sur 0 pour réinitialiser la vue."
 }

@@ -60,7 +60,7 @@
   "detail.previewWallpaper": "Duvar kâğıdı",
   "detail.download": "İndir",
   "detail.howTitle": "Duvar kâğıdı nasıl ayarlanır?",
-  "detail.howOpen": "DastLauncher ana ekranında boş bir yere dokunup basılı tutun. Açılan menüden “Duvar kâğıdı” seçeneğini belirleyin.",
+  "detail.howOpen": "DastLauncher ana ekranında boş bir yere dokunup basılı tutun. Açılan menüde “Duvar kâğıdı” seçeneğine dokunun.",
   "detail.howChoose": "Açılan uygulamada indirdiğiniz görseli seçin.",
   "detail.generated": "Görsel Nano Banana 3 (Google Gemini) ile oluşturuldu, çözünürlüğü Upscayl ile artırıldı.",
   "detail.source": "Kaynak: {source}. Kompozisyon ve renkler duvar kâğıdı için uyarlandı.",
@@ -115,6 +115,6 @@
   "launcher.dayAlt": "DastLauncher ana ekranında saat ve tarih",
   "launcher.downloads": "APK indirme sayısı: {n}",
   "launcher.stars": "GitHub yıldız sayısı: {n}",
-  "launcher.more": "Uygulamaları klasörlerde gruplayabilir, widget’ları üst üste koyabilir veya kendi yazı tiplerinizi ve simge paketlerinizi seçebilirsiniz. DastLauncher iş profilini destekler. Kendi favorileri ve gizli uygulamaları olan modlar belirli saatlerde, bir NFC etiketiyle veya Rahatsız Etmeyin ile başlar.",
+  "launcher.more": "Uygulamaları klasörlerde gruplayabilir, widget’ları üst üste koyabilir veya kendi yazı tiplerinizi ve simge paketlerinizi seçebilirsiniz. DastLauncher iş profilini destekler. Kendi favorileri ve gizli uygulamaları olan modlar belirlediğiniz saatlerde, bir NFC etiketiyle veya Rahatsız Etmeyin açıldığında devreye girer.",
   "launcher.turn": "3B telefonu döndürmek için sol ve sağ ok tuşlarını kullanın veya telefonu sürükleyin. Yakınlaştırmak ve uzaklaştırmak için artı ve eksi tuşlarına, sıfırlamak için 0 tuşuna basın."
 }

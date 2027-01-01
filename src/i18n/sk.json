@@ -97,7 +97,7 @@
   "launcher.galleryBody": "Všetky sú zadarmo (CC0).",
   "launcher.homeAlt": "Domovská obrazovka DastLaunchera s obľúbenými aplikáciami a abecednou lištou",
   "launcher.searchAlt": "DastLauncher našiel aplikáciu aj s preklepom v názve",
-  "launcher.listed": "Nájdete aj v zoznamoch",
+  "launcher.listed": "DastLauncher nájdete v zoznamoch",
   "footer.website": "Zdrojový kód webu",
   "launcher.looksLabel": "Tapeta",
   "launcher.railTitle": "K aplikáciám jedným ťahom",
@@ -117,6 +117,6 @@
   "launcher.dayAlt": "Hodiny a dátum na ploche DastLaunchera",
   "launcher.downloads": "Stiahnutia APK: {n}",
   "launcher.stars": "Hviezdy na GitHube: {n}",
-  "launcher.more": "Zoskupte aplikácie do priečinkov, pridajte widgety do zásobníkov alebo si vyberte vlastné písma a balíky ikon. DastLauncher podporuje pracovný profil. Režimy s vlastnými obľúbenými a skrytými aplikáciami sa zapnú podľa času, štítkom NFC alebo s režimom Nerušiť.",
+  "launcher.more": "Zoskupte aplikácie do priečinkov, pridajte widgety do zásobníkov alebo si vyberte vlastné písma a balíky ikon. DastLauncher podporuje pracovný profil. Režimy s vlastnými obľúbenými a skrytými aplikáciami sa zapínajú podľa plánu, NFC štítkom alebo spolu s režimom Nerušiť.",
   "launcher.turn": "3D model telefónu otočíte šípkami doľava a doprava alebo ťahaním. Klávesmi plus a mínus ho priblížite a oddialite. Klávesom 0 obnovíte pôvodný pohľad."
 }

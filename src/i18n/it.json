@@ -86,7 +86,7 @@
   "launcher.primary": "Scarica l’APK",
   "launcher.searchTitle": "Trova le app anche se sbagli a scrivere",
   "launcher.searchBody": "Bastano poche lettere, le iniziali o parte di un nome per trovare app, scorciatoie e impostazioni. Se lo consenti, puoi cercare anche tra i contatti. Premi Invio per aprire il primo risultato. Puoi anche fare calcoli e convertire unità di misura.",
-  "launcher.privacyLabel": "Nessuna autorizzazione Internet",
+  "launcher.privacyLabel": "Nessuna autorizzazione di accesso a Internet",
   "launcher.privacyBody": "Non serve un account e DastLauncher non ti traccia. I dati restano sul telefono. DastLauncher tiene le notifiche in memoria e non le salva mai. Quando esporti un backup, puoi impostare una password per crittografarlo con AES‑256‑GCM.",
   "launcher.installTitle": "Prova DastLauncher",
   "launcher.installBody": "Scarica l’ultimo APK da GitHub oppure aggiungi DastLauncher a Obtainium per ricevere gli aggiornamenti automatici. Puoi provarlo prima di impostarlo come app Home. La versione 1.0 è ancora in fase di sviluppo, quindi potresti riscontrare qualche problema.",
@@ -116,6 +116,6 @@
   "launcher.dayAlt": "Orologio e data nella schermata Home di DastLauncher",
   "launcher.downloads": "Download dell’APK: {n}",
   "launcher.stars": "Stelle su GitHub: {n}",
-  "launcher.more": "Raggruppa le app in cartelle, impila i widget o scegli i caratteri e i pacchetti di icone che preferisci. DastLauncher supporta i profili di lavoro. Ogni modalità ha i suoi preferiti e le sue app nascoste e si attiva a orario, con un tag NFC o con la funzione Non disturbare.",
+  "launcher.more": "Raggruppa le app in cartelle, impila i widget o scegli i caratteri e i pacchetti di icone che preferisci. DastLauncher supporta i profili di lavoro. Ogni modalità ha i suoi preferiti e le sue app nascoste e si attiva a orari prestabiliti, con un tag NFC o con la funzione Non disturbare.",
   "launcher.turn": "Trascina il telefono 3D o usa i tasti freccia sinistra e destra per ruotarlo. Usa i tasti più e meno per lo zoom e premi 0 per tornare alla vista iniziale."
 }

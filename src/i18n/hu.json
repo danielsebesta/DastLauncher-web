@@ -85,7 +85,7 @@
   "launcher.primary": "Az APK letöltése",
   "launcher.searchTitle": "Elgépelve is megtalálja az alkalmazásokat",
   "launcher.searchBody": "Néhány betű, kezdőbetű vagy névrészlet is elég az alkalmazások, parancsikonok és beállítások kereséséhez. Ha engedélyezi, a névjegyei között is kereshet. A kereső számolni és mértékegységeket átváltani is tud. Az Enterrel az első találatot nyithatja meg.",
-  "launcher.privacyLabel": "Nincs internet-hozzáférés",
+  "launcher.privacyLabel": "Nincs internet-hozzáférési engedély",
   "launcher.privacyBody": "Nincs szükség fiókra, és a DastLauncher nem követi a tevékenységét. Az adatai a telefonján maradnak. A DastLauncher csak a memóriában tartja az értesítéseket, soha nem menti el őket. Ha exportáláskor jelszót ad meg, a DastLauncher AES‑256‑GCM titkosítással védi a biztonsági mentést.",
   "launcher.installTitle": "Próbálja ki a DastLaunchert",
   "launcher.installBody": "Töltse le a legújabb APK-t a GitHubról, vagy adja hozzá a DastLaunchert az Obtainiumhoz az automatikus frissítésekhez. Kipróbálhatja, mielőtt beállítja kezdőalkalmazásként. Az 1.0-s verzió még fejlesztés alatt áll, így előfordulhatnak hibák.",
@@ -115,6 +115,6 @@
   "launcher.dayAlt": "Óra és dátum a DastLauncher kezdőképernyőjén",
   "launcher.downloads": "APK-letöltések: {n}",
   "launcher.stars": "GitHub-csillagok: {n}",
-  "launcher.more": "Mappákba rendezheti az alkalmazásokat, egymásra helyezheti a widgeteket, valamint saját betűtípusokat és ikoncsomagokat választhat. A DastLauncher támogatja a munkahelyi profilt. A saját kedvencekkel és elrejtett alkalmazásokkal beállított módok ütemezés szerint, NFC-címkével vagy a Ne zavarjanak móddal indulnak.",
+  "launcher.more": "Mappákba rendezheti az alkalmazásokat, egymásra helyezheti a widgeteket, valamint saját betűtípusokat és ikoncsomagokat választhat. A DastLauncher támogatja a munkahelyi profilt. A módoknak saját kedvenceik és rejtett alkalmazásaik lehetnek. Ütemezés szerint, NFC-címkével vagy a Ne zavarjanak móddal együtt kapcsolnak be.",
   "launcher.turn": "A 3D-s telefont húzással vagy a bal és jobb nyílbillentyűvel forgathatja. A plusz billentyűvel nagyíthat, a mínusz billentyűvel kicsinyíthet, a 0-val pedig visszaállíthatja az eredeti nézetet."
 }

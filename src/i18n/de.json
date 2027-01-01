@@ -85,7 +85,7 @@
   "launcher.primary": "APK herunterladen",
   "launcher.searchTitle": "Apps auch bei Tippfehlern finden",
   "launcher.searchBody": "Gib ein paar Buchstaben, Initialen oder einen Teil des Namens ein. So findest du Apps, Verknüpfungen, Einstellungen und mit deiner Erlaubnis auch Kontakte. Du kannst auch rechnen und Einheiten umrechnen. Mit der Eingabetaste öffnest du den besten Treffer.",
-  "launcher.privacyLabel": "Keine Internetberechtigung",
+  "launcher.privacyLabel": "Keine Internet­berechtigung",
   "launcher.privacyBody": "Du brauchst kein Konto und es gibt kein Tracking. Deine Daten bleiben auf deinem Smartphone. DastLauncher hält Benachrichtigungen nur im Arbeitsspeicher und speichert sie nie dauerhaft. Wenn du beim Export ein Passwort festlegst, wird deine Sicherung mit AES‑256‑GCM verschlüsselt.",
   "launcher.installTitle": "DastLauncher ausprobieren",
   "launcher.installBody": "Lade die neueste APK von GitHub herunter oder füge DastLauncher für automatische Updates zu Obtainium hinzu. Du kannst die App erst ausprobieren, bevor du sie als Start-App festlegst. Version 1.0 ist noch in Arbeit. Es können also noch Fehler auftreten.",
