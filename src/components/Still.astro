@@ -1,6 +1,6 @@
 ---
 import { file } from '../lib/links';
-import { DAY_LOOK, NIGHT_LOOK } from '../lib/showcase';
+import { DEFAULT_LOOK } from '../lib/showcase';
 
 interface Props {
   screen: string;
@@ -9,12 +9,10 @@ interface Props {
 }
 
 const { screen, alt, loading = 'lazy' } = Astro.props;
-const still = (look: string) => file(`landing/media/${look}/${screen}`);
 ---
 
 <picture>
-  <source srcset={still(NIGHT_LOOK)} media="(prefers-color-scheme: dark) and (scripting: enabled)" />
-  <img src={still(DAY_LOOK)} alt={alt} width="720" height="1600" loading={loading} draggable="false" />
+  <img src={file(`landing/media/${DEFAULT_LOOK}/${screen}`)} alt={alt} width="720" height="1600" loading={loading} draggable="false" />
 </picture>
 
 <style>

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import PhoneStage from './PhoneStage.astro';
 import type { Locale } from '../../lib/locale';
-import { NIGHT_LOOK, showcase } from '../../lib/showcase';
+import { DEFAULT_LOOK, showcase } from '../../lib/showcase';
 import type { Translator } from '../../lib/strings';
 import { nameIn } from '../../lib/wallpapers';
 
@@ -22,9 +22,9 @@ const { locale, strings } = Astro.props;
     </div>
     <div class="picks" role="radiogroup" aria-label={strings.text('launcher.looksLabel')}>
       {
-        showcase.map((wallpaper, index) => (
+        showcase.map((wallpaper) => (
           <label class="pick state" data-pick={wallpaper.slug} title={nameIn(locale, wallpaper)}>
-            <input type="radio" name="look" id={`look-${wallpaper.slug}`} value={wallpaper.slug} aria-label={nameIn(locale, wallpaper)} checked={index === 0} />
+            <input type="radio" name="look" id={`look-${wallpaper.slug}`} value={wallpaper.slug} aria-label={nameIn(locale, wallpaper)} checked={wallpaper.slug === DEFAULT_LOOK} />
             <Image src={wallpaper.image} alt="" widths={[112, 160]} sizes="(max-width: 859px) 72px, 48px" format="webp" />
             <span aria-hidden="true">{nameIn(locale, wallpaper)}</span>
             <i class="selected" aria-hidden="true" />
@@ -32,9 +32,6 @@ const { locale, strings } = Astro.props;
         ))
       }
     </div>
-    <script is:inline define:vars={{ night: `look-${NIGHT_LOOK}` }}>
-      if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById(night).checked = true;
-    </script>
     <div class="preview">
       <div class="backdrop" aria-hidden="true">
         {
