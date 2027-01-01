@@ -100,9 +100,6 @@
   "launcher.listed": "DastLauncher nájdete v zoznamoch",
   "footer.website": "Zdrojový kód webu",
   "launcher.looksLabel": "Tapeta",
-  "launcher.railTitle": "K aplikáciám jedným ťahom",
-  "launcher.railBody": "Prejdite palcom po abecede na okraji obrazovky alebo klepnite na písmeno. Zoznam preskočí na príslušné aplikácie. Môžete si vybrať stranu lišty, veľkosť písmen aj medzery medzi nimi.",
-  "launcher.railVideo": "Prehrať ukážku",
   "launcher.popupTitle": "Odpovedajte priamo z domovskej obrazovky",
   "launcher.popupBody": "Ak povolíte prístup k oznámeniam, pod aplikáciou uvidíte najnovšiu správu. Potiahnutím prsta po riadku aplikácie zobrazíte ďalšie oznámenia a môžete rovno odpovedať, ak to aplikácia podporuje. Podržaním prsta na aplikácii zobrazíte skratky a ďalšie akcie.",
   "launcher.dayTitle": "Vyberte si, čo uvidíte pod hodinami",
@@ -114,9 +111,9 @@
   "launcher.virustotal": "Výsledok kontroly verzie {v} v službe VirusTotal",
   "launcher.certificate": "Názov balíka a odtlačok podpisového certifikátu (SHA-256) pre AppVerifier",
   "launcher.popupAlt": "Oznámenie s poľom na odpoveď pod aplikáciou v DastLauncheri",
-  "launcher.dayAlt": "Hodiny a dátum na ploche DastLaunchera",
+  "launcher.dayAlt": "Hodiny, počasie, najbližšia udalosť a prehrávač hudby na ploche DastLaunchera",
   "launcher.downloads": "Stiahnutia APK: {n}",
   "launcher.stars": "Hviezdy na GitHube: {n}",
-  "launcher.more": "Zoskupte aplikácie do priečinkov, pridajte widgety do zásobníkov alebo si vyberte vlastné písma a balíky ikon. DastLauncher podporuje pracovný profil. Režimy s vlastnými obľúbenými a skrytými aplikáciami sa zapínajú podľa plánu, NFC štítkom alebo spolu s režimom Nerušiť.",
+  "launcher.more": "Abeceda môže byť na ľavom aj pravom okraji. Zoskupte aplikácie do priečinkov, pridajte widgety do zásobníkov alebo si vyberte vlastné písma a balíky ikon. DastLauncher podporuje pracovný profil. Režimy s vlastnými obľúbenými a skrytými aplikáciami sa zapínajú podľa plánu, NFC štítkom alebo spolu s režimom Nerušiť.",
   "launcher.turn": "3D model telefónu otočíte šípkami doľava a doprava alebo ťahaním. Klávesmi plus a mínus ho priblížite a oddialite. Klávesom 0 obnovíte pôvodný pohľad."
 }

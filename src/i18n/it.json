@@ -99,9 +99,6 @@
   "launcher.listed": "Presente in",
   "footer.website": "Codice sorgente del sito",
   "launcher.looksLabel": "Sfondo",
-  "launcher.railTitle": "Trova un’app con un gesto",
-  "launcher.railBody": "Scorri con il pollice sulle lettere a bordo schermo o toccane una per raggiungere le app che iniziano con quella lettera. Puoi scegliere il lato dell’indice, la dimensione delle lettere e la distanza tra loro.",
-  "launcher.railVideo": "Riproduci la demo",
   "launcher.popupTitle": "Rispondi dalla schermata Home",
   "launcher.popupBody": "Se consenti l’accesso alle notifiche, l’ultimo messaggio appare sotto l’app. Scorri di lato sulla riga per vedere altre notifiche e rispondere, se l’app lo permette. Tieni premuta l’app per vedere le scorciatoie e le altre azioni.",
   "launcher.dayTitle": "Scegli cosa vedere sotto l’orologio",
@@ -113,9 +110,9 @@
   "launcher.virustotal": "Rapporto VirusTotal della versione {v}",
   "launcher.certificate": "Nome del pacchetto e impronta SHA-256 del certificato di firma per AppVerifier",
   "launcher.popupAlt": "Una notifica con un campo di risposta sotto un’app in DastLauncher",
-  "launcher.dayAlt": "Orologio e data nella schermata Home di DastLauncher",
+  "launcher.dayAlt": "Orologio, meteo, prossimo evento e lettore musicale nella schermata Home di DastLauncher",
   "launcher.downloads": "Download dell’APK: {n}",
   "launcher.stars": "Stelle su GitHub: {n}",
-  "launcher.more": "Raggruppa le app in cartelle, impila i widget o scegli i caratteri e i pacchetti di icone che preferisci. DastLauncher supporta i profili di lavoro. Ogni modalità ha i suoi preferiti e le sue app nascoste e si attiva a orari prestabiliti, con un tag NFC o con la funzione Non disturbare.",
+  "launcher.more": "L’indice alfabetico può stare sul bordo sinistro o destro. Raggruppa le app in cartelle, impila i widget o scegli i caratteri e i pacchetti di icone che preferisci. DastLauncher supporta i profili di lavoro. Ogni modalità ha i suoi preferiti e le sue app nascoste e si attiva a orari prestabiliti, con un tag NFC o con la funzione Non disturbare.",
   "launcher.turn": "Trascina il telefono 3D o usa i tasti freccia sinistra e destra per ruotarlo. Usa i tasti più e meno per lo zoom e premi 0 per tornare alla vista iniziale."
 }

@@ -98,9 +98,6 @@
   "launcher.listed": "Yer aldığı listeler",
   "footer.website": "Web sitesinin kaynak kodu",
   "launcher.looksLabel": "Duvar kâğıdı",
-  "launcher.railTitle": "Uygulamanızı tek hareketle bulun",
-  "launcher.railBody": "Başparmağınızı ekranın kenarındaki harfler üzerinde kaydırın veya bir harfe dokunun. Liste o harfle başlayan uygulamalara gider. Alfabe çubuğunun yerini, harf boyutunu ve harfler arasındaki boşluğu ayarlayabilirsiniz.",
-  "launcher.railVideo": "Demoyu oynat",
   "launcher.popupTitle": "Ana ekrandan doğrudan yanıtlayın",
   "launcher.popupBody": "Bildirim erişimini açarsanız son mesaj ilgili uygulamanın altında görünür. Ayrıntıları görmek için uygulama satırını yana kaydırın. Uygulama destekliyorsa buradan yanıt verebilirsiniz. Kısayollar ve diğer işlemler için uygulamanın üzerine basılı tutun.",
   "launcher.dayTitle": "Saatin altında ne görüneceğini seçin",
@@ -112,9 +109,9 @@
   "launcher.virustotal": "{v} sürümünün VirusTotal raporu",
   "launcher.certificate": "AppVerifier için paket adı ve imzalama sertifikasının parmak izi (SHA-256)",
   "launcher.popupAlt": "DastLauncher’da bir uygulamanın altında görünen bildirim ve yanıt alanı",
-  "launcher.dayAlt": "DastLauncher ana ekranında saat ve tarih",
+  "launcher.dayAlt": "DastLauncher ana ekranında saat, hava durumu, sıradaki etkinlik ve müzik çalar",
   "launcher.downloads": "APK indirme sayısı: {n}",
   "launcher.stars": "GitHub yıldız sayısı: {n}",
-  "launcher.more": "Uygulamaları klasörlerde gruplayabilir, widget’ları üst üste koyabilir veya kendi yazı tiplerinizi ve simge paketlerinizi seçebilirsiniz. DastLauncher iş profilini destekler. Kendi favorileri ve gizli uygulamaları olan modlar belirlediğiniz saatlerde, bir NFC etiketiyle veya Rahatsız Etmeyin açıldığında devreye girer.",
+  "launcher.more": "Alfabe çubuğu sol veya sağ kenarda olabilir. Uygulamaları klasörlerde gruplayabilir, widget’ları üst üste koyabilir veya kendi yazı tiplerinizi ve simge paketlerinizi seçebilirsiniz. DastLauncher iş profilini destekler. Kendi favorileri ve gizli uygulamaları olan modlar belirlediğiniz saatlerde, bir NFC etiketiyle veya Rahatsız Etmeyin açıldığında devreye girer.",
   "launcher.turn": "3B telefonu döndürmek için sol ve sağ ok tuşlarını kullanın veya telefonu sürükleyin. Yakınlaştırmak ve uzaklaştırmak için artı ve eksi tuşlarına, sıfırlamak için 0 tuşuna basın."
 }

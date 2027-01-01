@@ -98,9 +98,6 @@
   "launcher.listed": "Opgenomen in",
   "footer.website": "Broncode van de website",
   "launcher.looksLabel": "Achtergrond",
-  "launcher.railTitle": "Vind een app met één veeg",
-  "launcher.railBody": "Veeg met je duim langs de letters aan de rand van het scherm of tik op een letter. De lijst springt naar de bijbehorende apps. Kies aan welke kant de alfabetbalk staat, hoe groot de letters zijn en hoeveel ruimte ertussen zit.",
-  "launcher.railVideo": "Speel de demo af",
   "launcher.popupTitle": "Antwoorden vanaf je startscherm",
   "launcher.popupBody": "Geef je toegang tot meldingen, dan zie je het nieuwste bericht onder de app. Veeg over de app om meer te zien en direct te antwoorden als de app dat ondersteunt. Houd de app ingedrukt voor snelkoppelingen en andere acties.",
   "launcher.dayTitle": "Kies wat je onder de klok ziet",
@@ -112,9 +109,9 @@
   "launcher.virustotal": "VirusTotal-rapport van versie {v}",
   "launcher.certificate": "Pakketnaam en SHA-256-vingerafdruk van het ondertekeningscertificaat voor AppVerifier",
   "launcher.popupAlt": "Een melding met een antwoordveld onder een app in DastLauncher",
-  "launcher.dayAlt": "Klok en datum op het startscherm van DastLauncher",
+  "launcher.dayAlt": "Klok, weer, volgende afspraak en muziekspeler op het startscherm van DastLauncher",
   "launcher.downloads": "APK-downloads: {n}",
   "launcher.stars": "GitHub-sterren: {n}",
-  "launcher.more": "Zet apps in mappen, stapel widgets of kies je eigen lettertypen en pictogrampakketten. DastLauncher ondersteunt werkprofielen. Modi met eigen favorieten en verborgen apps starten volgens een schema, met een NFC-tag of met ‘Niet storen’.",
+  "launcher.more": "De alfabetbalk kan aan de linker- of rechterrand staan. Zet apps in mappen, stapel widgets of kies je eigen lettertypen en pictogrampakketten. DastLauncher ondersteunt werkprofielen. Modi met eigen favorieten en verborgen apps starten volgens een schema, met een NFC-tag of met ‘Niet storen’.",
   "launcher.turn": "Draai de 3D-telefoon door te slepen of met de pijltoetsen naar links en rechts. Druk op plus of min om te zoomen en op 0 om de weergave te herstellen."
 }

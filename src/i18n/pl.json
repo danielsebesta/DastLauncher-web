@@ -100,9 +100,6 @@
   "launcher.listed": "DastLauncher jest na listach",
   "footer.website": "Kod źródłowy witryny",
   "launcher.looksLabel": "Tapeta",
-  "launcher.railTitle": "Znajdź aplikację jednym gestem",
-  "launcher.railBody": "Przesuń kciukiem po literach przy krawędzi ekranu lub dotknij litery. Lista przeskoczy do aplikacji, które się od niej zaczynają. Możesz wybrać stronę paska, wielkość liter i odstępy między nimi.",
-  "launcher.railVideo": "Odtwórz pokaz",
   "launcher.popupTitle": "Odpowiadaj prosto z ekranu głównego",
   "launcher.popupBody": "Gdy zezwolisz na dostęp do powiadomień, pod nazwą aplikacji zobaczysz najnowszą wiadomość. Przesuń palcem po wierszu aplikacji, żeby zobaczyć więcej i odpowiedzieć, jeśli aplikacja na to pozwala. Przytrzymaj wiersz, żeby zobaczyć skróty i inne opcje.",
   "launcher.dayTitle": "Wybierz, co widać pod zegarem",
@@ -114,9 +111,9 @@
   "launcher.virustotal": "Raport VirusTotal dla wersji {v}",
   "launcher.certificate": "Nazwa pakietu i odcisk certyfikatu podpisu (SHA-256) do weryfikacji w AppVerifier",
   "launcher.popupAlt": "Powiadomienie z polem odpowiedzi pod nazwą aplikacji w DastLauncherze",
-  "launcher.dayAlt": "Zegar i data na ekranie głównym DastLaunchera",
+  "launcher.dayAlt": "Zegar, pogoda, następne wydarzenie i odtwarzacz muzyki na ekranie głównym DastLaunchera",
   "launcher.downloads": "Liczba pobrań pliku APK: {n}",
   "launcher.stars": "Gwiazdki na GitHubie: {n}",
-  "launcher.more": "Grupuj aplikacje w folderach, układaj widgety w stosy i wybieraj własne czcionki oraz pakiety ikon. DastLauncher obsługuje profil służbowy. Tryby z własnymi ulubionymi i ukrytymi aplikacjami można włączać według harmonogramu, tagiem NFC lub razem z trybem „Nie przeszkadzać”.",
+  "launcher.more": "Pasek liter może być przy lewej lub prawej krawędzi. Grupuj aplikacje w folderach, układaj widgety w stosy i wybieraj własne czcionki oraz pakiety ikon. DastLauncher obsługuje profil służbowy. Tryby z własnymi ulubionymi i ukrytymi aplikacjami można włączać według harmonogramu, tagiem NFC lub razem z trybem „Nie przeszkadzać”.",
   "launcher.turn": "Obracaj model 3D telefonu, przeciągając go lub naciskając klawisze strzałek w lewo i w prawo. Klawisze plus i minus zmieniają powiększenie, a 0 przywraca widok początkowy."
 }

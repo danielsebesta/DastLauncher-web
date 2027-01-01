@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import PhoneStage from './PhoneStage.astro';
 import type { Locale } from '../../lib/locale';
-import { showcase } from '../../lib/showcase';
+import { NIGHT_LOOK, showcase } from '../../lib/showcase';
 import type { Translator } from '../../lib/strings';
 import { nameIn } from '../../lib/wallpapers';
 
@@ -20,19 +20,21 @@ const { locale, strings } = Astro.props;
       <h2 id="wallpapers-title">{strings.text('launcher.wallpapersTitle')}</h2>
       <p class="lead">{strings.text('launcher.wallpapersBody')}</p>
     </div>
-    <div class="picks" role="group" aria-label={strings.text('launcher.looksLabel')}>
+    <div class="picks" role="radiogroup" aria-label={strings.text('launcher.looksLabel')}>
       {
-        showcase.map((wallpaper) => (
-          <div class="pick state" data-pick={wallpaper.slug} title={nameIn(locale, wallpaper)}>
+        showcase.map((wallpaper, index) => (
+          <label class="pick state" data-pick={wallpaper.slug} title={nameIn(locale, wallpaper)}>
+            <input type="radio" name="look" id={`look-${wallpaper.slug}`} value={wallpaper.slug} aria-label={nameIn(locale, wallpaper)} checked={index === 0} />
             <Image src={wallpaper.image} alt="" widths={[112, 160]} sizes="(max-width: 859px) 72px, 48px" format="webp" />
             <span aria-hidden="true">{nameIn(locale, wallpaper)}</span>
             <i class="selected" aria-hidden="true" />
-            <label class="hit" for={`look-${wallpaper.slug}`} aria-hidden="true" />
-            <button type="button" class="hit" aria-label={nameIn(locale, wallpaper)} />
-          </div>
+          </label>
         ))
       }
     </div>
+    <script is:inline define:vars={{ night: `look-${NIGHT_LOOK}` }}>
+      if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById(night).checked = true;
+    </script>
     <div class="preview">
       <div class="backdrop" aria-hidden="true">
         {
@@ -76,6 +78,7 @@ const { locale, strings } = Astro.props;
   }
 
   .pick {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -86,6 +89,7 @@ const { locale, strings } = Astro.props;
     background: var(--look-surface, var(--md-surface-container-high));
     color: var(--look-color, var(--md-on-surface));
     font: var(--title-medium);
+    cursor: pointer;
     transition:
       border-radius var(--spring-expressive-fast-spatial-duration) var(--spring-expressive-fast-spatial),
       background-color var(--spring-default-effects-duration) var(--spring-default-effects);
@@ -98,19 +102,17 @@ const { locale, strings } = Astro.props;
     object-fit: cover;
   }
 
-  .hit {
+  input {
     position: absolute;
     inset: 0;
-    padding: 0;
-    border: 0;
-    border-radius: inherit;
-    background: none;
+    margin: 0;
+    opacity: 0;
     cursor: pointer;
   }
 
-  button:not([aria-pressed]),
-  .pick:has([aria-pressed]) label {
-    display: none;
+  .pick:has(:focus-visible) {
+    outline: 3px solid var(--md-on-surface);
+    outline-offset: 2px;
   }
 
   .backdrop,

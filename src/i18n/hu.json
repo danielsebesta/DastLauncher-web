@@ -98,9 +98,6 @@
   "launcher.listed": "Ezeken a listákon szerepel",
   "footer.website": "A webhely forráskódja",
   "launcher.looksLabel": "Háttérkép",
-  "launcher.railTitle": "Alkalmazások egy mozdulattal",
-  "launcher.railBody": "Húzza végig a hüvelykujját a képernyő szélén lévő betűsávon, vagy koppintson egy betűre. A lista a megfelelő alkalmazásokhoz ugrik. Beállíthatja a sáv oldalát, valamint a betűk méretét és a köztük lévő távolságot.",
-  "launcher.railVideo": "Bemutató lejátszása",
   "launcher.popupTitle": "Válaszoljon egyenesen a kezdőképernyőről",
   "launcher.popupBody": "Ha engedélyezi az értesítések elérését, az alkalmazás neve alatt megjelenik a legújabb üzenet. Húzza oldalra a sort a részletekért. Ha az alkalmazás támogatja, rögtön válaszolhat is. A parancsikonokhoz és a többi művelethez tartsa nyomva az alkalmazást.",
   "launcher.dayTitle": "Mi jelenjen meg az óra alatt?",
@@ -112,9 +109,9 @@
   "launcher.virustotal": "VirusTotal-jelentés: {v} verzió",
   "launcher.certificate": "A csomag neve és az aláíró tanúsítvány ujjlenyomata (SHA-256) az AppVerifierhez",
   "launcher.popupAlt": "Értesítés válaszmezővel egy alkalmazás alatt a DastLauncherben",
-  "launcher.dayAlt": "Óra és dátum a DastLauncher kezdőképernyőjén",
+  "launcher.dayAlt": "Óra, időjárás, következő esemény és zenelejátszó a DastLauncher kezdőképernyőjén",
   "launcher.downloads": "APK-letöltések: {n}",
   "launcher.stars": "GitHub-csillagok: {n}",
-  "launcher.more": "Mappákba rendezheti az alkalmazásokat, egymásra helyezheti a widgeteket, valamint saját betűtípusokat és ikoncsomagokat választhat. A DastLauncher támogatja a munkahelyi profilt. A módoknak saját kedvenceik és rejtett alkalmazásaik lehetnek. Ütemezés szerint, NFC-címkével vagy a Ne zavarjanak móddal együtt kapcsolnak be.",
+  "launcher.more": "A betűsáv a bal vagy a jobb szélen is lehet. Mappákba rendezheti az alkalmazásokat, egymásra helyezheti a widgeteket, valamint saját betűtípusokat és ikoncsomagokat választhat. A DastLauncher támogatja a munkahelyi profilt. A módoknak saját kedvenceik és rejtett alkalmazásaik lehetnek. Ütemezés szerint, NFC-címkével vagy a Ne zavarjanak móddal együtt kapcsolnak be.",
   "launcher.turn": "A 3D-s telefont húzással vagy a bal és jobb nyílbillentyűvel forgathatja. A plusz billentyűvel nagyíthat, a mínusz billentyűvel kicsinyíthet, a 0-val pedig visszaállíthatja az eredeti nézetet."
 }

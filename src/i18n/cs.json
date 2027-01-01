@@ -100,9 +100,6 @@
   "launcher.listed": "DastLauncher najdete v seznamech",
   "footer.website": "Zdrojový kód webu",
   "launcher.looksLabel": "Tapeta",
-  "launcher.railTitle": "K aplikacím jedním tahem",
-  "launcher.railBody": "Přejeďte palcem po abecedě na okraji obrazovky nebo klepněte na písmeno. Seznam přeskočí na odpovídající aplikace. Můžete si vybrat stranu lišty, velikost písmen i rozestupy mezi nimi.",
-  "launcher.railVideo": "Přehrát ukázku",
   "launcher.popupTitle": "Odpovídejte rovnou z plochy",
   "launcher.popupBody": "Když povolíte přístup k oznámením, uvidíte pod aplikací nejnovější zprávu. Přejetím po řádku aplikace zobrazíte další podrobnosti a můžete rovnou odpovědět, pokud to aplikace umožňuje. Podržením prstu na aplikaci zobrazíte zkratky a další akce.",
   "launcher.dayTitle": "Vyberte si, co uvidíte pod hodinami",
@@ -114,9 +111,9 @@
   "launcher.virustotal": "Výsledek kontroly verze {v} ve službě VirusTotal",
   "launcher.certificate": "Název balíčku a otisk podpisového certifikátu (SHA-256) pro AppVerifier",
   "launcher.popupAlt": "Oznámení s polem pro odpověď pod aplikací v DastLauncheru",
-  "launcher.dayAlt": "Hodiny a datum na ploše DastLauncheru",
+  "launcher.dayAlt": "Hodiny, počasí, nejbližší událost a přehrávač hudby na ploše DastLauncheru",
   "launcher.downloads": "Stažení APK: {n}",
   "launcher.stars": "Hvězdy na GitHubu: {n}",
-  "launcher.more": "Aplikace můžete seskupit do složek, widgety skládat do stohů a vybrat si vlastní písma a balíčky ikon. DastLauncher podporuje pracovní profil. Režimy s vlastními oblíbenými a skrytými aplikacemi se zapínají podle plánu, NFC štítkem nebo společně s režimem Nerušit.",
+  "launcher.more": "Abeceda může být na levém i pravém okraji. Aplikace můžete seskupit do složek, widgety skládat do stohů a vybrat si vlastní písma a balíčky ikon. DastLauncher podporuje pracovní profil. Režimy s vlastními oblíbenými a skrytými aplikacemi se zapínají podle plánu, NFC štítkem nebo společně s režimem Nerušit.",
   "launcher.turn": "3D model telefonu otočíte šipkami vlevo a vpravo nebo tažením. Klávesami plus a minus ho přiblížíte a oddálíte. Klávesou 0 obnovíte původní pohled."
 }

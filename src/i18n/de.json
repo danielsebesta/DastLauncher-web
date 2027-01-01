@@ -98,9 +98,6 @@
   "launcher.listed": "Gelistet in",
   "footer.website": "Quellcode der Website",
   "launcher.looksLabel": "Hintergrund",
-  "launcher.railTitle": "Mit einer Bewegung zur App",
-  "launcher.railBody": "Streiche mit dem Daumen über die Buchstaben am Bildschirmrand oder tippe einen an. Die Liste springt zu den passenden Apps. Du kannst die Seite, die Buchstabengröße und die Abstände der Leiste einstellen.",
-  "launcher.railVideo": "Demo abspielen",
   "launcher.popupTitle": "Antworten direkt vom Startbildschirm",
   "launcher.popupBody": "Erlaubst du den Benachrichtigungszugriff, erscheint die neueste Nachricht unter der jeweiligen App. Wische über die App, um mehr zu sehen und zu antworten, sofern die App das unterstützt. Halte die App gedrückt, um Verknüpfungen und weitere Aktionen zu sehen.",
   "launcher.dayTitle": "Was soll unter der Uhr stehen?",
@@ -112,9 +109,9 @@
   "launcher.virustotal": "VirusTotal-Bericht für Version {v}",
   "launcher.certificate": "Paketname und SHA-256-Fingerabdruck des Signaturzertifikats für AppVerifier",
   "launcher.popupAlt": "Eine Benachrichtigung mit Antwortfeld unter einer App in DastLauncher",
-  "launcher.dayAlt": "Uhr und Datum auf dem Startbildschirm von DastLauncher",
+  "launcher.dayAlt": "Uhr, Wetter, nächster Termin und Musikplayer auf dem Startbildschirm von DastLauncher",
   "launcher.downloads": "APK-Downloads: {n}",
   "launcher.stars": "GitHub-Sterne: {n}",
-  "launcher.more": "Du kannst Apps in Ordnern gruppieren, Widgets stapeln und eigene Schriftarten und Symbolpakete verwenden. DastLauncher unterstützt Arbeitsprofile. Modi mit eigenen Favoriten und ausgeblendeten Apps starten nach Zeitplan, per NFC-Tag oder mit „Bitte nicht stören“.",
+  "launcher.more": "Die Buchstabenleiste kann am linken oder rechten Rand stehen. Du kannst Apps in Ordnern gruppieren, Widgets stapeln und eigene Schriftarten und Symbolpakete verwenden. DastLauncher unterstützt Arbeitsprofile. Modi mit eigenen Favoriten und ausgeblendeten Apps starten nach Zeitplan, per NFC-Tag oder mit „Bitte nicht stören“.",
   "launcher.turn": "Ziehe am 3D-Smartphone oder drücke die linke oder rechte Pfeiltaste, um es zu drehen. Mit Plus und Minus zoomst du. Mit 0 setzt du die Ansicht zurück."
 }

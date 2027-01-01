@@ -99,9 +99,6 @@
   "launcher.listed": "Incluído em",
   "footer.website": "Código-fonte do site",
   "launcher.looksLabel": "Papel de parede",
-  "launcher.railTitle": "Encontre um app com um gesto",
-  "launcher.railBody": "Deslize o polegar pelas letras na borda da tela ou toque em uma letra para ir direto aos apps que começam com ela. Você pode escolher o lado da barra, o tamanho das letras e o espaço entre elas.",
-  "launcher.railVideo": "Reproduzir demonstração",
   "launcher.popupTitle": "Responda direto da tela inicial",
   "launcher.popupBody": "Se você permitir o acesso às notificações, a mensagem mais recente aparece abaixo do app que a recebeu. Deslize o dedo sobre o app para ver mais e responder, se o app permitir. Mantenha o app pressionado para ver os atalhos e outras ações.",
   "launcher.dayTitle": "Escolha o que aparece abaixo do relógio",
@@ -113,9 +110,9 @@
   "launcher.virustotal": "Relatório do VirusTotal da versão {v}",
   "launcher.certificate": "Nome do pacote e impressão digital do certificado de assinatura (SHA-256) para o AppVerifier",
   "launcher.popupAlt": "Uma notificação com um campo de resposta abaixo de um app no DastLauncher",
-  "launcher.dayAlt": "Relógio e data na tela inicial do DastLauncher",
+  "launcher.dayAlt": "Relógio, tempo, próximo evento e player de música na tela inicial do DastLauncher",
   "launcher.downloads": "Downloads do APK: {n}",
   "launcher.stars": "Estrelas no GitHub: {n}",
-  "launcher.more": "Agrupe apps em pastas, empilhe widgets ou escolha suas fontes e pacotes de ícones. O DastLauncher funciona com perfil de trabalho. Cada modo tem seus próprios favoritos e apps ocultos e é ativado por horário, com uma tag NFC ou com o Não perturbe.",
+  "launcher.more": "A barra de letras pode ficar na borda esquerda ou direita. Agrupe apps em pastas, empilhe widgets ou escolha suas fontes e pacotes de ícones. O DastLauncher funciona com perfil de trabalho. Cada modo tem seus próprios favoritos e apps ocultos e é ativado por horário, com uma tag NFC ou com o Não perturbe.",
   "launcher.turn": "Arraste ou use as setas para a esquerda e para a direita para girar o celular em 3D. Use as teclas de mais e menos para ajustar o zoom e pressione 0 para restaurar a visualização inicial."
 }

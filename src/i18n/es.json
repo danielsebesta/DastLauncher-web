@@ -99,9 +99,6 @@
   "launcher.listed": "Incluido en",
   "footer.website": "Código fuente del sitio web",
   "launcher.looksLabel": "Fondo de pantalla",
-  "launcher.railTitle": "Encuentra una app con un gesto",
-  "launcher.railBody": "Desliza el pulgar por las letras del borde de la pantalla o toca una letra para ir a las apps que empiezan por ella. Puedes elegir el lado de la barra, el tamaño de las letras y la separación entre ellas.",
-  "launcher.railVideo": "Ver la demostración",
   "launcher.popupTitle": "Responde desde la pantalla principal",
   "launcher.popupBody": "Si das acceso a las notificaciones, verás el último mensaje debajo de cada app. Desliza el dedo sobre la app para ver más y responder si la app lo permite. Mantén pulsada la app para ver sus accesos directos y otras acciones.",
   "launcher.dayTitle": "Elige qué ver debajo del reloj",
@@ -113,9 +110,9 @@
   "launcher.virustotal": "Informe de VirusTotal de la versión {v}",
   "launcher.certificate": "Nombre del paquete y huella digital del certificado de firma (SHA-256) para AppVerifier",
   "launcher.popupAlt": "Una notificación con un campo de respuesta bajo una app en DastLauncher",
-  "launcher.dayAlt": "Reloj y fecha en la pantalla de inicio de DastLauncher",
+  "launcher.dayAlt": "Reloj, tiempo, próximo evento y reproductor de música en la pantalla de inicio de DastLauncher",
   "launcher.downloads": "Descargas del APK: {n}",
   "launcher.stars": "Estrellas en GitHub: {n}",
-  "launcher.more": "Agrupa apps en carpetas, apila widgets o elige tus propias fuentes y paquetes de iconos. DastLauncher admite perfiles de trabajo. Los modos, con sus propias apps favoritas y ocultas, se activan según un horario, con una etiqueta NFC o con «No molestar».",
+  "launcher.more": "La barra de letras puede estar en el borde izquierdo o derecho. Agrupa apps en carpetas, apila widgets o elige tus propias fuentes y paquetes de iconos. DastLauncher admite perfiles de trabajo. Los modos, con sus propias apps favoritas y ocultas, se activan según un horario, con una etiqueta NFC o con «No molestar».",
   "launcher.turn": "Teléfono en 3D. Arrástralo o usa las flechas izquierda y derecha para girarlo. Usa las teclas más y menos para acercar o alejar la imagen y pulsa 0 para volver a la vista inicial."
 }

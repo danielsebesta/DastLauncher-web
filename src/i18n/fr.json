@@ -99,9 +99,6 @@
   "launcher.listed": "Répertorié dans",
   "footer.website": "Code source du site",
   "launcher.looksLabel": "Fond d’écran",
-  "launcher.railTitle": "Trouvez une application d’un geste",
-  "launcher.railBody": "Faites glisser le pouce sur les lettres au bord de l’écran ou touchez une lettre pour accéder aux applications correspondantes. Choisissez le côté de l’index, la taille des lettres et leur espacement.",
-  "launcher.railVideo": "Lancer la démonstration",
   "launcher.popupTitle": "Répondez depuis l’écran d’accueil",
   "launcher.popupBody": "Si vous autorisez l’accès aux notifications, le dernier message s’affiche sous l’appli. Balayez la ligne pour en voir plus et répondre si l’appli le permet. Appuyez longuement sur l’appli pour voir les raccourcis et les autres actions.",
   "launcher.dayTitle": "Choisissez ce qui s’affiche sous l’horloge",
@@ -113,9 +110,9 @@
   "launcher.virustotal": "Rapport VirusTotal de la version {v}",
   "launcher.certificate": "Nom du package et empreinte SHA-256 du certificat de signature pour AppVerifier",
   "launcher.popupAlt": "Une notification avec un champ de réponse sous une appli dans DastLauncher",
-  "launcher.dayAlt": "Horloge et date sur l’écran d’accueil de DastLauncher",
+  "launcher.dayAlt": "Horloge, météo, prochain événement et lecteur de musique sur l’écran d’accueil de DastLauncher",
   "launcher.downloads": "Téléchargements de l’APK : {n}",
   "launcher.stars": "Étoiles GitHub : {n}",
-  "launcher.more": "Regroupez vos applis dans des dossiers, empilez des widgets ou choisissez vos polices et vos packs d’icônes. DastLauncher prend en charge le profil professionnel. Les modes, avec leurs propres favoris et applis masquées, s’activent à des heures précises, avec un tag NFC ou avec le mode Ne pas déranger.",
+  "launcher.more": "L’index alphabétique peut se placer sur le bord gauche ou droit. Regroupez vos applis dans des dossiers, empilez des widgets ou choisissez vos polices et vos packs d’icônes. DastLauncher prend en charge le profil professionnel. Les modes, avec leurs propres favoris et applis masquées, s’activent à des heures précises, avec un tag NFC ou avec le mode Ne pas déranger.",
   "launcher.turn": "Téléphone en 3D. Faites-le tourner avec les flèches gauche et droite ou en le faisant glisser. Zoomez avec les touches plus et moins. Appuyez sur 0 pour réinitialiser la vue."
 }

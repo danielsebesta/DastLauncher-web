@@ -98,9 +98,6 @@
   "launcher.listed": "Listed in",
   "footer.website": "Website source",
   "launcher.looksLabel": "Wallpaper",
-  "launcher.railTitle": "Find an app in one swipe",
-  "launcher.railBody": "Slide your thumb along the letters at the edge of the screen, or tap a letter to jump to those apps. Choose the side, letter size, and spacing that suit your hand.",
-  "launcher.railVideo": "Play the demo",
   "launcher.popupTitle": "Reply from your home screen",
   "launcher.popupBody": "With notification access, the latest message appears under its app. Swipe across the app to see notifications and shortcuts. You can reply there if the app supports it. Touch and hold the app for more options.",
   "launcher.dayTitle": "Choose what’s under the clock",
@@ -112,9 +109,9 @@
   "launcher.virustotal": "VirusTotal report for version {v}",
   "launcher.certificate": "Package name and signing certificate fingerprint (SHA-256) for AppVerifier",
   "launcher.popupAlt": "A notification with a reply field under an app in DastLauncher",
-  "launcher.dayAlt": "Clock and date on the DastLauncher home screen",
+  "launcher.dayAlt": "Clock, weather, next event, and music player on the DastLauncher home screen",
   "launcher.downloads": "APK downloads: {n}",
   "launcher.stars": "GitHub stars: {n}",
-  "launcher.more": "Group apps in folders, stack widgets, and choose your own fonts and icon packs. DastLauncher supports work profiles. Modes with their own favorites and hidden apps start on a schedule, with an NFC tag, or with Do Not Disturb.",
+  "launcher.more": "The alphabet can be on the left or right edge. Group apps in folders, stack widgets, and choose your own fonts and icon packs. DastLauncher supports work profiles. Modes with their own favorites and hidden apps start on a schedule, with an NFC tag, or with Do Not Disturb.",
   "launcher.turn": "Drag or use the left and right arrow keys to rotate the 3D phone. Press plus or minus to zoom and 0 to reset."
 }
