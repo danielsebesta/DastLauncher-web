@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dastlauncher.app/sitemap-index.xml
+Sitemap: https://dastlauncher.app/sitemap.xml

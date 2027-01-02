@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, renameSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { LOCALES } from './src/lib/locales.mjs';
@@ -16,6 +17,20 @@ const wallpapers = new Map(
       return [slug, { name: data.name.en, dark: files.includes(`${slug}.dark.webp`) }];
     }),
 );
+
+function sitemapAtRoot() {
+  return {
+    name: 'sitemap-at-root',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        renameSync(
+          fileURLToPath(new URL('sitemap-index.xml', dir)),
+          fileURLToPath(new URL('sitemap.xml', dir)),
+        );
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: SITE,
@@ -50,6 +65,7 @@ export default defineConfig({
         return { ...item, img };
       },
     }),
+    sitemapAtRoot(),
   ],
   vite: {
     build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
