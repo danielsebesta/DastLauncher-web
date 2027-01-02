@@ -1,0 +1,31 @@
+# DastLauncher
+
+> DastLauncher is a one-handed Android launcher and its official CC0 wallpaper gallery.
+> The website offers a localized landing page for the app and a gallery of 486 wallpapers
+> in 15 languages, each downloadable as a 1440 × 3200 WebP image.
+
+## Pages
+
+- [Launcher landing page](https://dastlauncher.app/): intro, features, privacy, install options (GitHub, Obtainium, Zapstore, Uptodown)
+- [Wallpaper gallery](https://dastlauncher.app/wallpapers/): all wallpapers grouped by collection and filterable by color
+- [Wallpaper detail](https://dastlauncher.app/wallpapers/en/aleutian-trench/): per-wallpaper page with preview, source, and download
+
+Every page exists in 15 locales: en, cs, sk, de, es, fr, hu, it, nl, pl, pt-br, tr, uk, ar, he.
+Locale prefixes: `/<locale>/` for the launcher page, `/wallpapers/<locale>/` for the gallery,
+`/wallpapers/<locale>/<slug>/` for a wallpaper detail.
+
+## Downloads
+
+- Wallpapers are served byte-identical from `wallpapers/` as WebP, 1440 × 3200 (9:20).
+- The app APK is distributed via GitHub Releases, Obtainium, Zapstore, and Uptodown.
+
+## Licenses
+
+- Wallpapers and their JSON files: CC0 1.0 (public domain, no attribution required).
+- Code and texts: Apache-2.0.
+- Each wallpaper page names its source; only public domain or CC0 works are used.
+
+## Repository
+
+- Website source: https://github.com/danielsebesta/DastLauncher-web
+- Launcher app: https://github.com/danielsebesta/DastLauncher
